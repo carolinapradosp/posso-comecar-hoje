@@ -8,6 +8,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import mockData from "@/mock/data.json";
+import Footer from "@/components/Footer";
 
 type DateFilter = "all" | "today" | "tomorrow" | "custom";
 
@@ -264,30 +265,6 @@ function SiteHeader() {
   );
 }
 
-function SiteFooter() {
-  return (
-    <footer className="border-t border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-4 py-6 sm:flex-row sm:items-center sm:px-6">
-        <p className="text-sm font-semibold text-slate-500">
-          Posso Começar Hoje
-        </p>
-
-        <nav
-          aria-label="Informações legais"
-          className="flex gap-5 text-sm text-slate-500"
-        >
-          <Link href="/termos" className="hover:text-emerald-700">
-            Termos de uso
-          </Link>
-
-          <Link href="/privacidade" className="hover:text-emerald-700">
-            Privacidade
-          </Link>
-        </nav>
-      </div>
-    </footer>
-  );
-}
 
 function LoadingContent() {
   return (
@@ -335,7 +312,7 @@ export default function HomePage() {
 
       {hydrated ? <HomeContent /> : <LoadingContent />}
 
-      <SiteFooter />
+      <Footer />
     </div>
   );
 }

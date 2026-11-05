@@ -1,5 +1,6 @@
 "use client";
 
+import Footer from "@/components/Footer";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -294,25 +295,7 @@ export default function MyAdvertisementsPage() {
                 )}
             </main>
 
-            <footer className="border-t border-slate-200 bg-white">
-                <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-4 py-6 sm:px-6">
-                    <p className="text-sm font-semibold text-slate-500">
-                        Posso Começar Hoje
-                    </p>
-
-                    <nav
-                        aria-label="Informações legais"
-                        className="flex gap-5 text-sm text-slate-500"
-                    >
-                        <Link href="/termos" className="hover:text-emerald-700">
-                            Termos de uso
-                        </Link>
-                        <Link href="/privacidade" className="hover:text-emerald-700">
-                            Privacidade
-                        </Link>
-                    </nav>
-                </div>
-            </footer>
+            <Footer />
         </div>
     );
 }
@@ -576,8 +559,8 @@ function MyAdvertisementsContent() {
                         aria-pressed={filter === item.value}
                         onClick={() => setFilter(item.value)}
                         className={`min-h-11 cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition ${filter === item.value
-                                ? "border-emerald-700 bg-emerald-700 text-white"
-                                : "border-slate-200 bg-white text-slate-600 hover:border-emerald-300"
+                            ? "border-emerald-700 bg-emerald-700 text-white"
+                            : "border-slate-200 bg-white text-slate-600 hover:border-emerald-300"
                             }`}
                     >
                         {item.label}

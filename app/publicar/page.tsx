@@ -9,6 +9,7 @@ import {
 } from "react";
 import type { FormEvent } from "react";
 import mockData from "../../mock/data.json";
+import Footer from "@/components/Footer";
 
 type PaymentUnit = "por hora" | "pela diária" | "pelo serviço";
 type DateOption = "today" | "tomorrow" | "custom";
@@ -262,25 +263,7 @@ export default function PublishPage() {
                 </main>
             )}
 
-            <footer className="border-t border-slate-200 bg-white">
-                <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-6">
-                    <p className="text-sm font-semibold text-slate-500">
-                        Posso Começar Hoje
-                    </p>
-
-                    <nav
-                        aria-label="Informações legais"
-                        className="flex gap-5 text-sm text-slate-500"
-                    >
-                        <Link href="/termos" className="hover:text-emerald-700">
-                            Termos de uso
-                        </Link>
-                        <Link href="/privacidade" className="hover:text-emerald-700">
-                            Privacidade
-                        </Link>
-                    </nav>
-                </div>
-            </footer>
+            <Footer />
         </div>
     );
 }
@@ -604,8 +587,8 @@ function PublishForm() {
                                     aria-pressed={dateOption === value}
                                     onClick={() => selectDate(value)}
                                     className={`min-h-11 cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition ${dateOption === value
-                                            ? "border-emerald-700 bg-emerald-700 text-white"
-                                            : "border-slate-200 text-slate-600 hover:border-emerald-300 hover:bg-emerald-50"
+                                        ? "border-emerald-700 bg-emerald-700 text-white"
+                                        : "border-slate-200 text-slate-600 hover:border-emerald-300 hover:bg-emerald-50"
                                         }`}
                                 >
                                     {label}

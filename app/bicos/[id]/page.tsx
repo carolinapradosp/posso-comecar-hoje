@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import mockData from "../../../mock/data.json";
+import Footer from "@/components/Footer";
 
 type OpportunityStatus = "open" | "filled" | "cancelled" | "expired";
 
@@ -399,8 +400,8 @@ function OpportunityDetails({
 
                                 <span
                                     className={`inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold ${isOpen
-                                            ? "bg-emerald-50 text-emerald-800"
-                                            : "bg-amber-50 text-amber-900"
+                                        ? "bg-emerald-50 text-emerald-800"
+                                        : "bg-amber-50 text-amber-900"
                                         }`}
                                 >
                                     <span
@@ -620,25 +621,7 @@ function OpportunityDetails({
                 </Link>
             </main>
 
-            <footer className="border-t border-slate-200 bg-white">
-                <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6 sm:px-6">
-                    <p className="text-sm font-semibold text-slate-500">
-                        Posso Começar Hoje
-                    </p>
-
-                    <nav
-                        aria-label="Informações legais"
-                        className="flex gap-5 text-sm text-slate-500"
-                    >
-                        <Link href="/termos" className="hover:text-emerald-700">
-                            Termos de uso
-                        </Link>
-                        <Link href="/privacidade" className="hover:text-emerald-700">
-                            Privacidade
-                        </Link>
-                    </nav>
-                </div>
-            </footer>
+            <Footer />
 
             {/* Barra no fluxo da página: fica acessível sem cobrir o conteúdo. */}
             {isOpen && (
