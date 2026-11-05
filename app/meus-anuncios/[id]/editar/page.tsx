@@ -6,6 +6,7 @@ import {
     useEffect,
     useState,
     useSyncExternalStore,
+    Suspense
 } from "react";
 import type { FormEvent } from "react";
 import mockData from "../../../../mock/data.json";
@@ -14,6 +15,8 @@ import Header from "@/components/Header";
 import { getToday } from "@/lib/utils";
 import { OPPORTUNITIES_KEY, SESSION_KEY } from "@/lib/constants";
 import Arrow from "@/components/Arrow";
+import FormAnuncio from "@/components/FormAnuncio";
+import type { AnuncioFormValues } from "@/components/FormAnuncio";
 
 type Status = "open" | "filled" | "cancelled" | "expired";
 type PaymentUnit = "por hora" | "pela diária" | "pelo serviço";
@@ -234,6 +237,30 @@ function FieldError({
 }
 
 export default function EditOpportunityPage() {
+    return (
+        <Suspense
+            fallback={
+                <main
+                    aria-busy="true"
+                    className="mx-auto max-w-3xl px-4 py-12 sm:px-6"
+                >
+                    <p role="status" className="text-sm text-slate-600">
+                        Carregando edição do anúncio...
+                    </p>
+
+                    <div
+                        aria-hidden="true"
+                        className="mt-6 h-96 animate-pulse rounded-2xl bg-slate-100 motion-reduce:animate-none"
+                    />
+                </main>
+            }
+        >
+            <EditOpportunityPageContent />
+        </Suspense>
+    );
+}
+
+function EditOpportunityPageContent() {
     const params = useParams<{ id: string }>();
 
     const hydrated = useSyncExternalStore(
@@ -340,7 +367,7 @@ function EditForm({
 }) {
     const router = useRouter();
 
-    const [form, setForm] = useState<FormValues>(() => ({
+    const [form, setForm] = useState<AnuncioFormValues>(() => ({
         title: initialOpportunity.title,
         category: initialOpportunity.category,
         date: initialOpportunity.date,
@@ -351,14 +378,14 @@ function EditForm({
         city: initialOpportunity.city,
         neighborhood: initialOpportunity.neighborhood,
         description: initialOpportunity.description,
+        advertiser: initialOpportunity.advertiser,
+        whatsapp: initialOpportunity.whatsapp,
     }));
 
-    const [errors, setErrors] = useState<Errors>({});
     const [saveError, setSaveError] = useState("");
     const [saving, setSaving] = useState(false);
     const [saved, setSaved] = useState(false);
     const [now, setNow] = useState(() => Date.now());
-    const [today] = useState(getToday);
 
     useEffect(() => {
         const interval = window.setInterval(() => {
@@ -370,122 +397,15 @@ function EditForm({
 
     const expired = getStartTime(initialOpportunity) <= now;
 
-    const endsNextDay =
-        isValidTime(form.startTime) &&
-        isValidTime(form.endTime) &&
-        form.endTime < form.startTime;
-
-    function updateField<K extends keyof FormValues>(
-        field: K,
-        value: FormValues[K],
-    ) {
-        setForm((current) => ({ ...current, [field]: value }));
-        setErrors((current) => ({ ...current, [field]: undefined }));
+    function handleChange(values: AnuncioFormValues) {
+        setForm(values);
         setSaveError("");
     }
 
-    function fieldProps(field: keyof FormValues) {
-        return {
-            id: field,
-            "aria-invalid": Boolean(errors[field]),
-            "aria-describedby": errors[field] ? `${field}-error` : undefined,
-            className: `${INPUT_CLASS} ${errors[field] ? "border-red-400" : "border-slate-200"
-                }`,
-        };
-    }
-
-    function validate(): Errors {
-        const next: Errors = {};
-
-        if (!form.title.trim()) {
-            next.title = "Informe o que você precisa.";
-        } else if (form.title.trim().length > 100) {
-            next.title = "Use até 100 caracteres.";
-        }
-
-        if (form.category && !mockData.categories.includes(form.category)) {
-            next.category = "Selecione uma categoria válida.";
-        }
-
-        if (!isValidDate(form.date)) {
-            next.date = "Escolha uma data válida.";
-        } else if (form.date < getToday()) {
-            next.date = "Escolha hoje ou uma data futura.";
-        }
-
-        if (!isValidTime(form.startTime)) {
-            next.startTime = "Informe o horário de início.";
-        }
-
-        if (!isValidTime(form.endTime)) {
-            next.endTime = "Informe o horário de término.";
-        }
-
-        if (
-            isValidTime(form.startTime) &&
-            isValidTime(form.endTime) &&
-            form.startTime === form.endTime
-        ) {
-            next.endTime = "O término deve ser diferente do início.";
-        }
-
-        if (
-            !next.date &&
-            !next.startTime &&
-            new Date(`${form.date}T${form.startTime}:00-03:00`).getTime() <=
-            Date.now()
-        ) {
-            next.startTime = "Escolha um horário de início que ainda não passou.";
-        }
-
-        const value = Number(form.value);
-
-        if (!form.value || !Number.isFinite(value) || value <= 0) {
-            next.value = "Informe um valor maior que zero.";
-        } else if (
-            Math.abs(value * 100 - Math.round(value * 100)) > 0.000001
-        ) {
-            next.value = "Use no máximo duas casas decimais.";
-        }
-
-        if (!UNITS.includes(form.unit)) {
-            next.unit = "Selecione uma unidade de pagamento.";
-        }
-
-        if (!mockData.cities.includes(form.city)) {
-            next.city = "Selecione a cidade.";
-        }
-
-        if (!form.neighborhood.trim()) {
-            next.neighborhood = "Informe o bairro.";
-        } else if (form.neighborhood.trim().length > 100) {
-            next.neighborhood = "Use até 100 caracteres.";
-        }
-
-        if (form.description.length > 2000) {
-            next.description = "Use até 2.000 caracteres.";
-        }
-
-        return next;
-    }
-
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
-        event.preventDefault();
-
+    function handleSave(values: AnuncioFormValues) {
         if (saving || saved) return;
 
         setSaveError("");
-
-        const nextErrors = validate();
-        setErrors(nextErrors);
-
-        const firstError = Object.keys(nextErrors)[0];
-
-        if (firstError) {
-            document.getElementById(firstError)?.focus();
-            return;
-        }
-
         setSaving(true);
 
         try {
@@ -498,7 +418,6 @@ function EditForm({
                 return;
             }
 
-            // Relê a lista antes de salvar para preservar os demais anúncios.
             const latest = readOpportunities();
 
             const current = latest.find(
@@ -522,7 +441,6 @@ function EditForm({
                 return;
             }
 
-            // Evita sobrescrever uma edição feita em outra aba.
             if (
                 JSON.stringify(current) !== JSON.stringify(initialOpportunity)
             ) {
@@ -534,17 +452,21 @@ function EditForm({
 
             const updated: Opportunity = {
                 ...current,
-                title: form.title.trim(),
-                category: form.category || "Serviços gerais",
-                date: form.date,
-                startTime: form.startTime,
-                endTime: form.endTime,
-                value: Number(form.value),
-                unit: form.unit,
-                city: form.city,
-                neighborhood: form.neighborhood.trim(),
-                description: form.description.trim(),
+                title: values.title,
+                category: values.category || "Serviços gerais",
+                date: values.date,
+                startTime: values.startTime,
+                endTime: values.endTime,
+                value: Number(values.value),
+                unit: values.unit,
+                city: values.city,
+                neighborhood: values.neighborhood,
+                description: values.description,
                 updatedAt: new Date().toISOString(),
+
+                // Identidade e contato são preservados a partir do registro atual.
+                advertiser: current.advertiser,
+                whatsapp: current.whatsapp,
             };
 
             localStorage.setItem(
@@ -567,14 +489,7 @@ function EditForm({
     if (saved) {
         return (
             <section className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-8">
-                <span
-                    aria-hidden="true"
-                    className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-3xl text-emerald-700"
-                >
-                    ✓
-                </span>
-
-                <h1 className="mt-5 text-2xl font-extrabold tracking-tight">
+                <h1 className="text-2xl font-extrabold tracking-tight">
                     Alterações salvas!
                 </h1>
 
@@ -585,10 +500,9 @@ function EditForm({
                 <button
                     type="button"
                     onClick={() => router.push("/meus-anuncios")}
-                    className={`${PRIMARY_BUTTON} mt-6 w-full sm:w-auto`}
+                    className="mt-6 inline-flex min-h-12 cursor-pointer items-center justify-center rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white hover:bg-emerald-800"
                 >
                     Voltar para meus anúncios
-                    <Arrow />
                 </button>
             </section>
         );
@@ -623,307 +537,23 @@ function EditForm({
                     role="alert"
                     className="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-950"
                 >
-                    O horário de início deste anúncio passou enquanto a página estava
-                    aberta. Volte para Meus anúncios e use “Duplicar” para criar um
-                    novo bico.
+                    O horário de início deste anúncio passou. Volte para Meus
+                    anúncios e use “Duplicar” para criar um novo bico.
                 </p>
             )}
 
-            <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                <fieldset
-                    disabled={saving || expired}
-                    className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm disabled:opacity-60 sm:p-7"
-                >
-                    <legend className="sr-only">Dados do anúncio</legend>
-
-                    <h2 className="text-lg font-bold">Sobre o trabalho</h2>
-
-                    <div className="mt-6">
-                        <label htmlFor="title" className="mb-2 block text-sm font-semibold">
-                            O que você precisa?
-                        </label>
-                        <input
-                            {...fieldProps("title")}
-                            type="text"
-                            required
-                            maxLength={100}
-                            value={form.title}
-                            onChange={(event) => updateField("title", event.target.value)}
-                        />
-                        <FieldError field="title" message={errors.title} />
-                    </div>
-
-                    <div className="mt-5">
-                        <label
-                            htmlFor="category"
-                            className="mb-2 block text-sm font-semibold"
-                        >
-                            Categoria{" "}
-                            <span className="font-normal text-slate-500">(opcional)</span>
-                        </label>
-
-                        <select
-                            {...fieldProps("category")}
-                            value={form.category}
-                            onChange={(event) =>
-                                updateField("category", event.target.value)
-                            }
-                        >
-                            <option value="">Selecione uma categoria</option>
-                            {mockData.categories.map((category) => (
-                                <option key={category} value={category}>
-                                    {category}
-                                </option>
-                            ))}
-                        </select>
-                        <FieldError field="category" message={errors.category} />
-                    </div>
-
-                    <div className="mt-6 border-t border-slate-100 pt-6">
-                        <h3 className="text-sm font-semibold">Quando será?</h3>
-
-                        <label
-                            htmlFor="date"
-                            className="mb-2 mt-4 block text-sm text-slate-600"
-                        >
-                            Data do bico
-                        </label>
-
-                        <input
-                            {...fieldProps("date")}
-                            type="date"
-                            required
-                            min={today}
-                            value={form.date}
-                            onChange={(event) => updateField("date", event.target.value)}
-                        />
-                        <FieldError field="date" message={errors.date} />
-
-                        <div className="mt-5 grid grid-cols-2 gap-4">
-                            <div>
-                                <label
-                                    htmlFor="startTime"
-                                    className="mb-2 block text-sm font-semibold"
-                                >
-                                    Início
-                                </label>
-                                <input
-                                    {...fieldProps("startTime")}
-                                    type="time"
-                                    required
-                                    value={form.startTime}
-                                    onChange={(event) =>
-                                        updateField("startTime", event.target.value)
-                                    }
-                                />
-                                <FieldError field="startTime" message={errors.startTime} />
-                            </div>
-
-                            <div>
-                                <label
-                                    htmlFor="endTime"
-                                    className="mb-2 block text-sm font-semibold"
-                                >
-                                    Término
-                                </label>
-                                <input
-                                    {...fieldProps("endTime")}
-                                    type="time"
-                                    required
-                                    value={form.endTime}
-                                    onChange={(event) =>
-                                        updateField("endTime", event.target.value)
-                                    }
-                                />
-                                <FieldError field="endTime" message={errors.endTime} />
-                            </div>
-                        </div>
-
-                        {endsNextDay && (
-                            <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm leading-6 text-emerald-800">
-                                O término será às {form.endTime} do dia seguinte.
-                            </p>
-                        )}
-                    </div>
-
-                    <div className="mt-6 border-t border-slate-100 pt-6">
-                        <h3 className="text-sm font-semibold">Quanto vai pagar?</h3>
-
-                        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                            <div>
-                                <label
-                                    htmlFor="value"
-                                    className="mb-2 block text-sm text-slate-600"
-                                >
-                                    Valor em reais
-                                </label>
-
-                                <div className="relative">
-                                    <span className="pointer-events-none absolute left-4 top-3 text-sm text-slate-500">
-                                        R$
-                                    </span>
-                                    <input
-                                        {...fieldProps("value")}
-                                        className={`${fieldProps("value").className} pl-11`}
-                                        type="number"
-                                        inputMode="decimal"
-                                        min="0.01"
-                                        step="0.01"
-                                        required
-                                        value={form.value}
-                                        onChange={(event) =>
-                                            updateField("value", event.target.value)
-                                        }
-                                    />
-                                </div>
-                                <FieldError field="value" message={errors.value} />
-                            </div>
-
-                            <div>
-                                <label
-                                    htmlFor="unit"
-                                    className="mb-2 block text-sm text-slate-600"
-                                >
-                                    Esse valor é
-                                </label>
-                                <select
-                                    {...fieldProps("unit")}
-                                    value={form.unit}
-                                    onChange={(event) =>
-                                        updateField("unit", event.target.value as PaymentUnit)
-                                    }
-                                >
-                                    <option value="pelo serviço">Pelo serviço</option>
-                                    <option value="pela diária">Pela diária</option>
-                                    <option value="por hora">Por hora</option>
-                                </select>
-                                <FieldError field="unit" message={errors.unit} />
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="mt-6 border-t border-slate-100 pt-6">
-                        <h3 className="text-sm font-semibold">Onde será?</h3>
-
-                        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                            <div>
-                                <label
-                                    htmlFor="city"
-                                    className="mb-2 block text-sm text-slate-600"
-                                >
-                                    Cidade
-                                </label>
-                                <select
-                                    {...fieldProps("city")}
-                                    required
-                                    value={form.city}
-                                    onChange={(event) => updateField("city", event.target.value)}
-                                >
-                                    <option value="">Selecione a cidade</option>
-                                    {mockData.cities.map((city) => (
-                                        <option key={city} value={city}>
-                                            {city}
-                                        </option>
-                                    ))}
-                                </select>
-                                <FieldError field="city" message={errors.city} />
-                            </div>
-
-                            <div>
-                                <label
-                                    htmlFor="neighborhood"
-                                    className="mb-2 block text-sm text-slate-600"
-                                >
-                                    Bairro
-                                </label>
-                                <input
-                                    {...fieldProps("neighborhood")}
-                                    type="text"
-                                    required
-                                    maxLength={100}
-                                    value={form.neighborhood}
-                                    onChange={(event) =>
-                                        updateField("neighborhood", event.target.value)
-                                    }
-                                />
-                                <FieldError
-                                    field="neighborhood"
-                                    message={errors.neighborhood}
-                                />
-                            </div>
-                        </div>
-
-                        <p className="mt-3 text-xs leading-6 text-slate-500">
-                            Combine o endereço exato diretamente com a pessoa escolhida.
-                        </p>
-                    </div>
-
-                    <div className="mt-6">
-                        <label
-                            htmlFor="description"
-                            className="mb-2 block text-sm font-semibold"
-                        >
-                            Detalhes adicionais{" "}
-                            <span className="font-normal text-slate-500">(opcional)</span>
-                        </label>
-
-                        <textarea
-                            {...fieldProps("description")}
-                            rows={5}
-                            maxLength={2000}
-                            value={form.description}
-                            onChange={(event) =>
-                                updateField("description", event.target.value)
-                            }
-                            placeholder="Atividades, experiência necessária, alimentação..."
-                        />
-                        <FieldError field="description" message={errors.description} />
-                    </div>
-                </fieldset>
-
-                <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
-                    <h2 className="text-lg font-bold">Anunciante</h2>
-                    <p className="mt-3 text-sm font-semibold">
-                        {initialOpportunity.advertiser}
-                    </p>
-                    <p className="mt-2 text-sm leading-6 text-slate-500">
-                        O contato permanece vinculado ao telefone usado na publicação.
-                    </p>
-                </section>
-
-                {Object.values(errors).some(Boolean) && (
-                    <p role="alert" className="text-sm font-medium text-red-700">
-                        Confira os campos destacados antes de salvar.
-                    </p>
-                )}
-
-                {saveError && (
-                    <p
-                        role="alert"
-                        className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm leading-7 text-red-800"
-                    >
-                        {saveError}
-                    </p>
-                )}
-
-                <div className="flex flex-col-reverse gap-3 pb-5 sm:flex-row sm:justify-end">
-                    <Link
-                        href="/meus-anuncios"
-                        className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50"
-                    >
-                        Voltar sem salvar
-                    </Link>
-
-                    <button
-                        type="submit"
-                        disabled={saving || expired}
-                        className={PRIMARY_BUTTON}
-                    >
-                        {saving ? "Salvando..." : "Salvar alterações"}
-                        <Arrow />
-                    </button>
-                </div>
-            </form>
+            <FormAnuncio
+                mode="edit"
+                values={form}
+                categories={mockData.categories}
+                cities={mockData.cities}
+                onChange={handleChange}
+                onSubmit={handleSave}
+                submitting={saving}
+                disabled={expired}
+                error={saveError}
+                cancelHref="/meus-anuncios"
+            />
         </>
     );
 }

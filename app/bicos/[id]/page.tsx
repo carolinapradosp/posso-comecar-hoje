@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useRef, useState } from "react";
+import { useRef, useState, Suspense } from "react";
 import type { FormEvent } from "react";
 import mockData from "../../../mock/data.json";
 import Footer from "@/components/Footer";
@@ -148,6 +148,30 @@ function Icon({
 
 
 export default function OpportunityPage() {
+    return (
+        <Suspense
+            fallback={
+                <main
+                    aria-busy="true"
+                    className="mx-auto max-w-6xl px-4 py-12 sm:px-6"
+                >
+                    <p role="status" className="text-sm text-slate-600">
+                        Carregando anúncio...
+                    </p>
+
+                    <div
+                        aria-hidden="true"
+                        className="mt-6 h-80 animate-pulse rounded-2xl bg-slate-100 motion-reduce:animate-none"
+                    />
+                </main>
+            }
+        >
+            <OpportunityPageContent />
+        </Suspense>
+    );
+}
+
+function OpportunityPageContent() {
     const params = useParams<{ id: string }>();
 
     const opportunity = OPPORTUNITIES.find(
