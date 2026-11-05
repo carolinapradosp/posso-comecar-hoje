@@ -10,6 +10,7 @@ import {
 import type { FormEvent } from "react";
 import mockData from "../../mock/data.json";
 import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 
 type PaymentUnit = "por hora" | "pela diária" | "pelo serviço";
 type DateOption = "today" | "tomorrow" | "custom";
@@ -218,32 +219,7 @@ export default function PublishPage() {
 
     return (
         <div className="min-h-screen bg-[#f7f8fa] font-sans text-slate-900">
-            <div className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-xs leading-relaxed text-amber-900">
-                <strong>Versão demonstrativa.</strong> Nenhum anúncio será publicado
-                e nenhum código será enviado nesta etapa.
-            </div>
-
-            <header className="border-b border-slate-200 bg-white">
-                <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-5 sm:px-6">
-                    <Link href="/" className="flex items-center gap-2.5">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-700 text-white">
-                            <Arrow className="h-6 w-6 -rotate-45" />
-                        </span>
-
-                        <span className="text-sm font-extrabold leading-tight tracking-tight sm:text-base">
-                            Posso Começar
-                            <span className="block text-emerald-700">Hoje</span>
-                        </span>
-                    </Link>
-
-                    <Link
-                        href="/meus-anuncios"
-                        className="inline-flex min-h-11 items-center text-sm font-semibold text-slate-600 hover:text-emerald-700"
-                    >
-                        Meus anúncios
-                    </Link>
-                </div>
-            </header>
+            <Header />
 
             {hydrated ? (
                 <PublishForm />

@@ -1,6 +1,7 @@
 "use client";
 
 import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -255,29 +256,8 @@ export default function MyAdvertisementsPage() {
 
     return (
         <div className="flex min-h-screen flex-col bg-[#f7f8fa] font-sans text-slate-900">
-            <div className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-xs leading-relaxed text-amber-900">
-                <strong>Versão demonstrativa.</strong> Acesso e anúncios salvos
-                somente neste navegador.
-            </div>
 
-            <header className="border-b border-slate-200 bg-white">
-                <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6">
-                    <Link href="/" className="flex items-center gap-2.5">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-700 text-white">
-                            <Arrow className="h-6 w-6 -rotate-45" />
-                        </span>
-
-                        <span className="text-sm font-extrabold leading-tight tracking-tight sm:text-base">
-                            Posso Começar
-                            <span className="block text-emerald-700">Hoje</span>
-                        </span>
-                    </Link>
-
-                    <Link href="/publicar" className={PRIMARY_BUTTON}>
-                        Publicar um bico
-                    </Link>
-                </div>
-            </header>
+            <Header />
 
             <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
                 {hydrated ? (
