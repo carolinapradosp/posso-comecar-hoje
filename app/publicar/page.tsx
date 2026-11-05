@@ -11,6 +11,7 @@ import type { FormEvent } from "react";
 import mockData from "../../mock/data.json";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import { addDays, getToday } from "@/lib/utils";
 
 type PaymentUnit = "por hora" | "pela diária" | "pelo serviço";
 type DateOption = "today" | "tomorrow" | "custom";
@@ -61,27 +62,8 @@ const INPUT_CLASS =
 const BUTTON_CLASS =
     "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700";
 
-function getToday() {
-    const parts = new Intl.DateTimeFormat("en-US", {
-        timeZone: "America/Sao_Paulo",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-    }).formatToParts(new Date());
 
-    const get = (type: string) =>
-        parts.find((part) => part.type === type)?.value ?? "";
 
-    return `${get("year")}-${get("month")}-${get("day")}`;
-}
-
-function addDays(date: string, days: number) {
-    const result = new Date(`${date}T12:00:00Z`);
-
-    result.setUTCDate(result.getUTCDate() + days);
-
-    return result.toISOString().slice(0, 10);
-}
 
 function isValidDate(value: string) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;

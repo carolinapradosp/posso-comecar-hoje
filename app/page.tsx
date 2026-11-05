@@ -11,6 +11,7 @@ import mockData from "@/mock/data.json";
 import Footer from "@/components/Footer";
 import Icon from "@/components/Icon";
 import Header from "@/components/Header";
+import { addDays, getToday } from "@/lib/utils";
 
 type DateFilter = "all" | "today" | "tomorrow" | "custom";
 
@@ -72,27 +73,6 @@ function normalize(value: string) {
     .toLowerCase();
 }
 
-function getToday() {
-  const parts = new Intl.DateTimeFormat("en-US", {
-    timeZone: "America/Sao_Paulo",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(new Date());
-
-  const get = (type: string) =>
-    parts.find((part) => part.type === type)?.value ?? "";
-
-  return `${get("year")}-${get("month")}-${get("day")}`;
-}
-
-function addDays(date: string, days: number) {
-  const result = new Date(`${date}T12:00:00Z`);
-
-  result.setUTCDate(result.getUTCDate() + days);
-
-  return result.toISOString().slice(0, 10);
-}
 
 function formatDate(date: string, today: string, tomorrow: string) {
   if (date === today) return "Hoje";

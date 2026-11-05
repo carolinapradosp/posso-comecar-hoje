@@ -11,6 +11,7 @@ import type { FormEvent } from "react";
 import mockData from "../../../../mock/data.json";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import { getToday } from "@/lib/utils";
 
 type Status = "open" | "filled" | "cancelled" | "expired";
 type PaymentUnit = "por hora" | "pela diária" | "pelo serviço";
@@ -88,19 +89,6 @@ function normalizePhone(value: string) {
     return value.replace(/\D/g, "");
 }
 
-function getToday() {
-    const parts = new Intl.DateTimeFormat("en-US", {
-        timeZone: "America/Sao_Paulo",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-    }).formatToParts(new Date());
-
-    const get = (type: string) =>
-        parts.find((part) => part.type === type)?.value ?? "";
-
-    return `${get("year")}-${get("month")}-${get("day")}`;
-}
 
 function isValidDate(value: string) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
