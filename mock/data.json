@@ -1,0 +1,103 @@
+{
+    "cities": [
+        "Itaquaquecetuba",
+        "Poá",
+        "Suzano",
+        "Mogi das Cruzes"
+    ],
+    "categories": [
+        "Atendimento",
+        "Limpeza",
+        "Carga e mudança",
+        "Cozinha",
+        "Eventos",
+        "Serviços gerais"
+    ],
+    "opportunities": [
+        {
+            "id": "1",
+            "title": "Atendimento em bar",
+            "category": "Atendimento",
+            "description": "Ajuda no atendimento das mesas e organização do salão durante a noite.",
+            "value": 120,
+            "unit": "pelo serviço",
+            "date": "2026-11-05",
+            "startTime": "18:00",
+            "endTime": "23:00",
+            "neighborhood": "Centro",
+            "city": "Itaquaquecetuba",
+            "advertiser": "Bar do João"
+        },
+        {
+            "id": "2",
+            "title": "Ajuda para descarregar mudança",
+            "category": "Carga e mudança",
+            "description": "Preciso de uma pessoa para ajudar a descarregar móveis e caixas.",
+            "value": 150,
+            "unit": "pelo serviço",
+            "date": "2026-11-06",
+            "startTime": "09:00",
+            "endTime": "13:00",
+            "neighborhood": "Vila Monte Belo",
+            "city": "Itaquaquecetuba",
+            "advertiser": "Marcos",
+            "status": "filled"
+        },
+        {
+            "id": "3",
+            "title": "Limpeza de loja",
+            "category": "Limpeza",
+            "description": "Limpeza e organização de uma loja pequena. Material disponível no local.",
+            "value": 140,
+            "unit": "pela diária",
+            "date": "2026-11-06",
+            "startTime": "08:00",
+            "endTime": "16:00",
+            "neighborhood": "Centro",
+            "city": "Poá",
+            "advertiser": "Loja Primavera"
+        },
+        {
+            "id": "4",
+            "title": "Auxiliar de cozinha",
+            "category": "Cozinha",
+            "description": "Apoio no preparo dos ingredientes e na organização da cozinha.",
+            "value": 18,
+            "unit": "por hora",
+            "date": "2026-11-05",
+            "startTime": "17:00",
+            "endTime": "23:00",
+            "neighborhood": "Vila Amorim",
+            "city": "Suzano",
+            "advertiser": "Restaurante da Praça"
+        },
+        {
+            "id": "5",
+            "title": "Apoio na organização de evento",
+            "category": "Eventos",
+            "description": "Recepção dos convidados e apoio à equipe durante um evento.",
+            "value": 180,
+            "unit": "pelo serviço",
+            "date": "2026-11-07",
+            "startTime": "14:00",
+            "endTime": "22:00",
+            "neighborhood": "Centro",
+            "city": "Mogi das Cruzes",
+            "advertiser": "Espaço Celebra"
+        },
+        {
+            "id": "6",
+            "title": "Organização de estoque",
+            "category": "Serviços gerais",
+            "description": "Separação de produtos, organização das prateleiras e conferência de caixas.",
+            "value": 130,
+            "unit": "pela diária",
+            "date": "2026-11-08",
+            "startTime": "08:00",
+            "endTime": "17:00",
+            "neighborhood": "Jardim Caiuby",
+            "city": "Itaquaquecetuba",
+            "advertiser": "Mercado do Bairro"
+        }
+    ]
+}
