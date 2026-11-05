@@ -1,12 +1,12 @@
 "use client";
 
+import Arrow from "@/components/Arrow";
 import Footer from "@/components/Footer";
+import { ACCESS_PHONE_KEY } from "@/lib/constants";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { FormEvent } from "react";
-
-const ACCESS_PHONE_KEY = "posso-comecar-hoje:access-phone";
 
 function formatPhone(value: string) {
     const digits = value.replace(/\D/g, "").slice(0, 11);
@@ -22,26 +22,6 @@ function formatPhone(value: string) {
     return `(${digits.slice(0, 2)}) ${digits.slice(2, split)}-${digits.slice(split)}`;
 }
 
-function Arrow({
-    className = "h-4 w-4",
-}: {
-    className?: string;
-}) {
-    return (
-        <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={className}
-        >
-            <path d="M5 12h14m-6-6 6 6-6 6" />
-        </svg>
-    );
-}
 
 export default function AdvertiserAccessPage() {
     const router = useRouter();

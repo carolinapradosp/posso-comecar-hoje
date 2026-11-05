@@ -1,13 +1,10 @@
 "use client";
 
+import { ACCESS_PHONE_KEY, DEMO_CODE, SESSION_KEY } from "@/lib/constants";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
-
-const ACCESS_PHONE_KEY = "posso-comecar-hoje:access-phone";
-const SESSION_KEY = "posso-comecar-hoje:advertiser-session";
-const DEMO_CODE = "123456";
 
 function readAccessPhone() {
     try {

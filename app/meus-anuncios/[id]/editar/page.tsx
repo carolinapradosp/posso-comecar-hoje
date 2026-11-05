@@ -12,6 +12,8 @@ import mockData from "../../../../mock/data.json";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { getToday } from "@/lib/utils";
+import { OPPORTUNITIES_KEY, SESSION_KEY } from "@/lib/constants";
+import Arrow from "@/components/Arrow";
 
 type Status = "open" | "filled" | "cancelled" | "expired";
 type PaymentUnit = "por hora" | "pela diária" | "pelo serviço";
@@ -57,9 +59,6 @@ type LoadResult =
     | { kind: "missing" }
     | { kind: "closed" }
     | { kind: "error" };
-
-const SESSION_KEY = "posso-comecar-hoje:advertiser-session";
-const OPPORTUNITIES_KEY = "posso-comecar-hoje:local-opportunities";
 
 const UNITS: PaymentUnit[] = [
     "por hora",
@@ -217,26 +216,6 @@ function loadOpportunity(id: string): LoadResult {
     }
 }
 
-function Arrow({
-    className = "h-4 w-4",
-}: {
-    className?: string;
-}) {
-    return (
-        <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={className}
-        >
-            <path d="M5 12h14m-6-6 6 6-6 6" />
-        </svg>
-    );
-}
 
 function FieldError({
     field,

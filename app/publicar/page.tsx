@@ -12,6 +12,8 @@ import mockData from "../../mock/data.json";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { addDays, getToday } from "@/lib/utils";
+import { DRAFT_STORAGE_KEY } from "@/lib/constants";
+import Arrow from "@/components/Arrow";
 
 type PaymentUnit = "por hora" | "pela diária" | "pelo serviço";
 type DateOption = "today" | "tomorrow" | "custom";
@@ -32,8 +34,6 @@ type Draft = {
 };
 
 type Errors = Partial<Record<keyof Draft, string>>;
-
-const DRAFT_STORAGE_KEY = "posso-comecar-hoje:publication-draft";
 
 const EMPTY_DRAFT: Draft = {
     title: "",
@@ -153,27 +153,6 @@ function getClientSnapshot() {
 
 function getServerSnapshot() {
     return false;
-}
-
-function Arrow({
-    className = "h-4 w-4",
-}: {
-    className?: string;
-}) {
-    return (
-        <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={className}
-        >
-            <path d="M5 12h14m-6-6 6 6-6 6" />
-        </svg>
-    );
 }
 
 function FieldError({

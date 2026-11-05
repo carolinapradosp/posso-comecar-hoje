@@ -11,6 +11,8 @@ import type { FormEvent } from "react";
 import AccessVerification from "./access-verification";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import { DEMO_CODE, DRAFT_STORAGE_KEY, OPPORTUNITIES_STORAGE_KEY } from "@/lib/constants";
+import Arrow from "@/components/Arrow";
 
 type Draft = {
     title: string;
@@ -46,10 +48,7 @@ type LocalOpportunity = {
     createdAt: string;
 };
 
-const DRAFT_STORAGE_KEY = "posso-comecar-hoje:publication-draft";
-const OPPORTUNITIES_STORAGE_KEY = "posso-comecar-hoje:local-opportunities";
 
-const DEMO_CODE = "123456";
 const RESEND_SECONDS = 30;
 
 const PRIMARY_BUTTON =
@@ -152,26 +151,6 @@ function readDraft(): Draft | null {
     }
 }
 
-function Arrow({
-    className = "h-4 w-4",
-}: {
-    className?: string;
-}) {
-    return (
-        <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={className}
-        >
-            <path d="M5 12h14m-6-6 6 6-6 6" />
-        </svg>
-    );
-}
 
 function StatusIcon({ success = false }: { success?: boolean }) {
     return (

@@ -7,6 +7,7 @@ import type { FormEvent } from "react";
 import mockData from "../../../mock/data.json";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import { NAME_STORAGE_KEY } from "@/lib/constants";
 
 type OpportunityStatus = "open" | "filled" | "cancelled" | "expired";
 
@@ -39,7 +40,7 @@ type IconName =
 
 const OPPORTUNITIES = mockData.opportunities as Opportunity[];
 
-const NAME_STORAGE_KEY = "posso-comecar-hoje:candidate-name";
+
 
 const STATUS_LABELS: Record<OpportunityStatus, string> = {
     open: "Aberto para interessados",
