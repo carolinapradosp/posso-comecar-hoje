@@ -1,4 +1,4 @@
-type IconName = "search" | "pin" | "clock" | "arrow" | "plus" | "calendar";
+type IconName = "search" | "pin" | "clock" | "arrow" | "plus" | "calendar" | "flag" | "share" | "message" | "close" | "check";
 
 export default function Icon({
     name,
@@ -34,6 +34,26 @@ export default function Icon({
                 <path d="M16 3v4M8 3v4M3 11h18" />
             </>
         ),
+        flag: (
+            <path d="M5 21V4m0 0c5-4 9 4 14 0v10c-5 4-9-4-14 0" />
+        ),
+        share: (
+            <>
+                <circle cx="18" cy="5" r="3" />
+                <circle cx="6" cy="12" r="3" />
+                <circle cx="18" cy="19" r="3" />
+                <path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4" />
+            </>
+        ),
+        message: (
+            <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-2 2v-9.5A8.5 8.5 0 0 1 10.5 4h2a8.5 8.5 0 0 1 8.5 7.5Z" />
+        ),
+        close: (
+            <path d="m6 6 12 12M18 6 6 18" />
+        ),
+        check: (
+            <path d="m5 12 4 4L19 6" />
+        )
     };
 
     return (

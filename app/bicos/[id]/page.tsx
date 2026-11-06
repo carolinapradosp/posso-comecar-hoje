@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { useRef, useState, Suspense } from "react";
+import { Suspense, useRef, useState } from "react";
 import type { FormEvent } from "react";
+
 import mockData from "../../../mock/data.json";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { NAME_STORAGE_KEY } from "@/lib/constants";
+import Icon from "@/components/Icon";
 
 type OpportunityStatus = "open" | "filled" | "cancelled" | "expired";
 
@@ -24,23 +26,13 @@ type Opportunity = {
     neighborhood: string;
     city: string;
     advertiser: string;
+    whatsapp?: string;
     status?: OpportunityStatus;
 };
 
-type IconName =
-    | "arrow"
-    | "calendar"
-    | "clock"
-    | "pin"
-    | "share"
-    | "flag"
-    | "close"
-    | "check"
-    | "message";
+
 
 const OPPORTUNITIES = mockData.opportunities as Opportunity[];
-
-
 
 const STATUS_LABELS: Record<OpportunityStatus, string> = {
     open: "Aberto para interessados",
@@ -82,67 +74,30 @@ function formatCurrency(value: number) {
     }).format(value);
 }
 
-function Icon({
-    name,
-    className = "h-5 w-5",
-}: {
-    name: IconName;
-    className?: string;
-}) {
-    const paths = {
-        arrow: <path d="M5 12h14m-6-6 6 6-6 6" />,
-        calendar: (
-            <>
-                <rect x="3" y="5" width="18" height="16" rx="2" />
-                <path d="M16 3v4M8 3v4M3 11h18" />
-            </>
-        ),
-        clock: (
-            <>
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7v5l3 2" />
-            </>
-        ),
-        pin: (
-            <>
-                <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z" />
-                <circle cx="12" cy="10" r="2.5" />
-            </>
-        ),
-        share: (
-            <>
-                <circle cx="18" cy="5" r="3" />
-                <circle cx="6" cy="12" r="3" />
-                <circle cx="18" cy="19" r="3" />
-                <path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4" />
-            </>
-        ),
-        flag: (
-            <>
-                <path d="M5 21V4m0 0c5-4 9 4 14 0v10c-5 4-9-4-14 0" />
-            </>
-        ),
-        close: <path d="m6 6 12 12M18 6 6 18" />,
-        check: <path d="m5 12 4 4L19 6" />,
-        message: (
-            <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-2 2v-9.5A8.5 8.5 0 0 1 10.5 4h2a8.5 8.5 0 0 1 8.5 7.5Z" />
-        ),
-    };
+function normalizeWhatsApp(value?: string): string | null {
+    if (!value) return null;
 
-    return (
-        <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={className}
-        >
-            {paths[name]}
-        </svg>
-    );
+    const trimmed = value.trim();
+
+    // Aceita dígitos e os caracteres comuns de formatação de telefone.
+    if (!/^[+\d\s().-]+$/.test(trimmed)) return null;
+
+    let digits = trimmed.replace(/\D/g, "");
+
+    // Número brasileiro com DDD, ainda sem o código do país.
+    if (digits.length === 10 || digits.length === 11) {
+        digits = `55${digits}`;
+    }
+
+    // Neste projeto, os contatos são brasileiros.
+    if (!/^55[1-9]\d{9,10}$/.test(digits)) return null;
+
+    const nationalNumber = digits.slice(2);
+
+    if (/^(\d)\1+$/.test(nationalNumber)) return null;
+
+    // Valida apenas o formato. Não confirma se a conta existe no WhatsApp.
+    return digits;
 }
 
 
@@ -203,11 +158,18 @@ function OpportunityPageContent() {
                         Buscar outros bicos
                     </Link>
                 </main>
+
+                <Footer />
             </div>
         );
     }
 
-    return <OpportunityDetails key={opportunity.id} opportunity={opportunity} />;
+    return (
+        <OpportunityDetails
+            key={opportunity.id}
+            opportunity={opportunity}
+        />
+    );
 }
 
 function OpportunityDetails({
@@ -217,12 +179,11 @@ function OpportunityDetails({
 }) {
     const interestDialog = useRef<HTMLDialogElement>(null);
     const reportDialog = useRef<HTMLDialogElement>(null);
+    const nameInput = useRef<HTMLInputElement>(null);
 
     const [name, setName] = useState("");
     const [nameError, setNameError] = useState("");
-    const [message, setMessage] = useState("");
-    const [contactStep, setContactStep] = useState<"name" | "preview">("name");
-    const [contactNotice, setContactNotice] = useState("");
+    const [contactError, setContactError] = useState("");
 
     const [shareNotice, setShareNotice] = useState("");
     const [shareFallback, setShareFallback] = useState("");
@@ -231,16 +192,15 @@ function OpportunityDetails({
     const [reportObservation, setReportObservation] = useState("");
     const [reportSubmitted, setReportSubmitted] = useState(false);
 
-    // Os mocks atuais não possuem status: nesse caso, consideramos aberto.
-    // A validade por horário será conectada à regra real posteriormente.
+    // Mantém a regra atual dos mocks.
+    // A disponibilidade real será validada pelo backend posteriormente.
     const status = opportunity.status ?? "open";
     const isOpen = status === "open";
 
-    const endsNextDay =
-        opportunity.endTime <= opportunity.startTime;
+    const endsNextDay = opportunity.endTime < opportunity.startTime;
 
     const inputClass =
-        "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10";
+        "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-900 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 sm:text-sm";
 
     const primaryButtonClass =
         "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700";
@@ -251,22 +211,34 @@ function OpportunityDetails({
         try {
             setName(sessionStorage.getItem(NAME_STORAGE_KEY) ?? "");
         } catch {
-            // Mantém o valor em memória se o navegador bloquear o armazenamento.
+            // Mantém o nome em memória caso o armazenamento esteja bloqueado.
         }
 
         setNameError("");
-        setContactNotice("");
-        setContactStep("name");
-        setMessage("");
+        setContactError("");
 
         interestDialog.current?.showModal();
+        nameInput.current?.focus();
     }
 
-    function previewContact(event: FormEvent<HTMLFormElement>) {
+    function continueToWhatsApp(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
-        if (!isOpen) {
-            setNameError("Este bico não está mais disponível.");
+        setNameError("");
+        setContactError("");
+
+        // Verificação limitada aos dados disponíveis no mock.
+        const currentOpportunity = OPPORTUNITIES.find(
+            (item) => item.id === opportunity.id,
+        );
+
+        if (
+            !currentOpportunity ||
+            (currentOpportunity.status ?? "open") !== "open"
+        ) {
+            setContactError(
+                "Este bico não está mais disponível. Volte à lista para encontrar outras oportunidades.",
+            );
             return;
         }
 
@@ -274,42 +246,65 @@ function OpportunityDetails({
 
         if (!trimmedName) {
             setNameError("Informe seu nome para continuar.");
+            nameInput.current?.focus();
+            return;
+        }
+
+        if (trimmedName.length > 100) {
+            setNameError("Use até 100 caracteres para informar seu nome.");
+            nameInput.current?.focus();
+            return;
+        }
+
+        const phone = normalizeWhatsApp(currentOpportunity.whatsapp);
+
+        if (!phone) {
+            setContactError(
+                "Este anúncio está sem um número de WhatsApp válido para contato.",
+            );
             return;
         }
 
         setName(trimmedName);
-        setNameError("");
 
         try {
             sessionStorage.setItem(NAME_STORAGE_KEY, trimmedName);
         } catch {
-            // Não impede a continuação do fluxo.
+            // O armazenamento do nome não é obrigatório para abrir o WhatsApp.
         }
 
-        const timeDescription = endsNextDay
-            ? `${opportunity.endTime} do dia seguinte`
-            : opportunity.endTime;
+        const finishesNextDay =
+            currentOpportunity.endTime < currentOpportunity.startTime;
 
-        const generatedMessage =
+        const endTimeDescription = finishesNextDay
+            ? `${currentOpportunity.endTime} do dia seguinte`
+            : currentOpportunity.endTime;
+
+        // Usa apenas o caminho do anúncio, sem parâmetros ou fragmentos da URL.
+        const announcementUrl = new URL(
+            `/bicos/${encodeURIComponent(currentOpportunity.id)}`,
+            window.location.origin,
+        ).href;
+
+        const message =
             `Olá! Meu nome é ${trimmedName}. ` +
-            `Vi seu anúncio ‘${opportunity.title}’ no Posso Começar Hoje, ` +
-            `para ${formatDate(opportunity.date)}, ` +
-            `das ${opportunity.startTime} às ${timeDescription}. ` +
+            `Vi seu anúncio ‘${currentOpportunity.title}’ no Posso Começar Hoje, ` +
+            `para ${formatDate(currentOpportunity.date)}, ` +
+            `das ${currentOpportunity.startTime} às ${endTimeDescription}. ` +
             `Tenho interesse e gostaria de combinar os detalhes. ` +
-            `Ainda está disponível? ${window.location.href}`;
+            `Ainda está disponível? ${announcementUrl}`;
 
-        setMessage(generatedMessage);
-        setContactStep("preview");
-    }
+        const whatsappUrl =
+            `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 
-    async function copyMessage() {
+        // Abre diretamente a conversa em outra aba/janela.
+        // A chamada permanece síncrona dentro do envio do formulário.
         try {
-            await navigator.clipboard.writeText(message);
-            setContactNotice("Mensagem copiada.");
+            window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+            interestDialog.current?.close();
         } catch {
-            setContactNotice(
-                "Não foi possível copiar automaticamente. Selecione e copie o texto acima.",
-            );
+            // Alternativa caso o navegador impeça a abertura de uma nova janela.
+            window.location.assign(whatsappUrl);
         }
     }
 
@@ -326,6 +321,7 @@ function OpportunityDetails({
                     text: `Confira este anúncio demonstrativo: ${opportunity.title}`,
                     url,
                 });
+
                 return;
             } catch (error) {
                 if (error instanceof Error && error.name === "AbortError") {
@@ -356,7 +352,7 @@ function OpportunityDetails({
 
         if (!reportReason) return;
 
-        // Apenas demonstra o estado de conclusão. Não envia nem salva denúncia.
+        // A denúncia continua simulada.
         setReportSubmitted(true);
     }
 
@@ -401,7 +397,10 @@ function OpportunityDetails({
                             </h1>
 
                             <p className="mt-3 flex items-start gap-2 text-sm leading-6 text-slate-500">
-                                <Icon name="pin" className="mt-0.5 h-5 w-5 shrink-0" />
+                                <Icon
+                                    name="pin"
+                                    className="mt-0.5 h-5 w-5 shrink-0"
+                                />
                                 {opportunity.neighborhood} · {opportunity.city}
                             </p>
 
@@ -428,6 +427,7 @@ function OpportunityDetails({
                                         <dt className="text-xs font-medium text-slate-500">
                                             Data
                                         </dt>
+
                                         <dd className="mt-1 text-sm font-semibold">
                                             {formatDate(opportunity.date)}
                                         </dd>
@@ -443,8 +443,10 @@ function OpportunityDetails({
                                         <dt className="text-xs font-medium text-slate-500">
                                             Horário
                                         </dt>
+
                                         <dd className="mt-1 text-sm font-semibold">
                                             {opportunity.startTime} às {opportunity.endTime}
+
                                             {endsNextDay && (
                                                 <span className="mt-1 block text-xs font-normal text-slate-500">
                                                     Término no dia seguinte
@@ -538,11 +540,13 @@ function OpportunityDetails({
                             <div className="mt-6 border-t border-slate-100 pt-5">
                                 {isOpen ? (
                                     <>
-                                        <h3 className="font-bold">Esse bico combina com você?</h3>
+                                        <h3 className="font-bold">
+                                            Esse bico combina com você?
+                                        </h3>
 
                                         <p className="mt-2 text-sm leading-6 text-slate-500">
-                                            Informe seu nome e combine os detalhes diretamente com
-                                            o anunciante. Não precisa criar uma conta.
+                                            Informe seu nome e converse com o anunciante pelo
+                                            WhatsApp. Não precisa criar uma conta.
                                         </p>
 
                                         <button
@@ -555,12 +559,14 @@ function OpportunityDetails({
                                         </button>
 
                                         <p className="mt-3 text-center text-xs leading-5 text-slate-500">
-                                            Neste protótipo, você verá uma prévia da mensagem.
+                                            A mensagem será preenchida para você confirmar o
+                                            envio no WhatsApp.
                                         </p>
                                     </>
                                 ) : (
                                     <>
                                         <h3 className="font-bold">{STATUS_LABELS[status]}</h3>
+
                                         <p className="mt-2 text-sm leading-6 text-slate-500">
                                             {CLOSED_MESSAGES[status]}
                                         </p>
@@ -606,7 +612,6 @@ function OpportunityDetails({
 
             <Footer />
 
-            {/* Barra no fluxo da página: fica acessível sem cobrir o conteúdo. */}
             {isOpen && (
                 <div className="sticky bottom-0 z-20 border-t border-slate-200 bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-lg lg:hidden">
                     <div className="mx-auto flex max-w-6xl items-center gap-4">
@@ -614,7 +619,9 @@ function OpportunityDetails({
                             <p className="text-lg font-extrabold text-emerald-800">
                                 {formatCurrency(opportunity.value)}
                             </p>
-                            <p className="text-xs text-slate-500">{opportunity.unit}</p>
+                            <p className="text-xs text-slate-500">
+                                {opportunity.unit}
+                            </p>
                         </div>
 
                         <button
@@ -637,18 +644,14 @@ function OpportunityDetails({
                     <div className="flex items-start justify-between gap-4">
                         <div>
                             <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                                {contactStep === "name"
-                                    ? "Fale com o anunciante"
-                                    : "Contato demonstrativo"}
+                                Fale com o anunciante
                             </p>
 
                             <h2
                                 id="interest-title"
                                 className="mt-2 text-2xl font-extrabold tracking-tight"
                             >
-                                {contactStep === "name"
-                                    ? "Como você se chama?"
-                                    : "Sua mensagem está pronta"}
+                                Como você se chama?
                             </h2>
                         </div>
 
@@ -662,116 +665,78 @@ function OpportunityDetails({
                         </button>
                     </div>
 
-                    {contactStep === "name" ? (
-                        <form onSubmit={previewContact} className="mt-6">
-                            <label
-                                htmlFor="candidate-name"
-                                className="mb-2 block text-sm font-semibold"
-                            >
-                                Seu nome
-                            </label>
+                    <form
+                        onSubmit={continueToWhatsApp}
+                        noValidate
+                        className="mt-6"
+                    >
+                        <label
+                            htmlFor="candidate-name"
+                            className="mb-2 block text-sm font-semibold"
+                        >
+                            Seu nome
+                        </label>
 
-                            <input
-                                id="candidate-name"
-                                name="candidateName"
-                                type="text"
-                                autoComplete="given-name"
-                                required
-                                maxLength={100}
-                                value={name}
-                                aria-invalid={Boolean(nameError)}
-                                aria-describedby={
-                                    nameError ? "name-help name-error" : "name-help"
-                                }
-                                onChange={(event) => {
-                                    setName(event.target.value);
-                                    setNameError("");
-                                }}
-                                placeholder="Como prefere ser chamado?"
-                                className={inputClass}
-                            />
+                        <input
+                            ref={nameInput}
+                            id="candidate-name"
+                            name="candidateName"
+                            type="text"
+                            autoComplete="given-name"
+                            required
+                            maxLength={100}
+                            value={name}
+                            aria-invalid={Boolean(nameError)}
+                            aria-describedby={
+                                nameError ? "name-help name-error" : "name-help"
+                            }
+                            onChange={(event) => {
+                                setName(event.target.value);
+                                setNameError("");
+                            }}
+                            placeholder="Como prefere ser chamado?"
+                            className={inputClass}
+                        />
 
-                            <p id="name-help" className="mt-2 text-sm leading-6 text-slate-500">
-                                Seu nome será incluído na mensagem para o anunciante.
-                            </p>
+                        <p
+                            id="name-help"
+                            className="mt-2 text-sm leading-6 text-slate-500"
+                        >
+                            Seu nome será incluído na mensagem para o anunciante.
+                        </p>
 
-                            {nameError && (
-                                <p
-                                    id="name-error"
-                                    role="alert"
-                                    className="mt-2 text-sm text-red-700"
-                                >
-                                    {nameError}
-                                </p>
-                            )}
-
-                            <button
-                                type="submit"
-                                className={`${primaryButtonClass} mt-6 w-full`}
-                            >
-                                Continuar no WhatsApp
-                                <Icon name="arrow" className="h-4 w-4" />
-                            </button>
-
-                            <p className="mt-3 text-center text-xs leading-5 text-slate-500">
-                                Simulação: o próximo passo mostra a mensagem, sem abrir o
-                                WhatsApp ou enviar dados.
-                            </p>
-                        </form>
-                    ) : (
-                        <div className="mt-5">
-                            <p className="text-sm leading-6 text-slate-500">
-                                Esta é a mensagem que será preenchida no WhatsApp quando
-                                conectarmos o contato real do anunciante.
-                            </p>
-
-                            <label
-                                htmlFor="contact-message"
-                                className="mb-2 mt-5 block text-sm font-semibold"
-                            >
-                                Prévia da mensagem
-                            </label>
-
-                            <textarea
-                                id="contact-message"
-                                readOnly
-                                value={message}
-                                rows={8}
-                                className={`${inputClass} resize-y leading-6`}
-                            />
-
-                            <p className="mt-3 rounded-xl bg-amber-50 p-3 text-xs leading-5 text-amber-900">
-                                Nenhuma mensagem foi enviada. No fluxo real, o envio só
-                                acontece quando você confirmar no próprio WhatsApp.
-                            </p>
-
-                            <button
-                                type="button"
-                                onClick={copyMessage}
-                                className={`${primaryButtonClass} mt-5 w-full`}
-                            >
-                                Copiar mensagem
-                            </button>
-
+                        {nameError && (
                             <p
-                                role="status"
-                                className="mt-2 text-sm leading-6 text-slate-600"
+                                id="name-error"
+                                role="alert"
+                                className="mt-2 text-sm text-red-700"
                             >
-                                {contactNotice}
+                                {nameError}
                             </p>
+                        )}
 
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    setContactStep("name");
-                                    setContactNotice("");
-                                }}
-                                className="mt-2 min-h-11 w-full cursor-pointer text-sm font-semibold text-slate-600 hover:text-emerald-700"
+                        {contactError && (
+                            <p
+                                role="alert"
+                                className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm leading-6 text-red-800"
                             >
-                                Alterar meu nome
-                            </button>
-                        </div>
-                    )}
+                                {contactError}
+                            </p>
+                        )}
+
+                        <button
+                            type="submit"
+                            className={`${primaryButtonClass} mt-6 w-full`}
+                        >
+                            Continuar no WhatsApp
+                            <Icon name="arrow" className="h-4 w-4" />
+                        </button>
+
+                        <p className="mt-3 text-center text-xs leading-5 text-slate-500">
+                            O WhatsApp será aberto com a mensagem preenchida. Você
+                            poderá editar o texto e confirmar o envio por lá.
+                        </p>
+                    </form>
                 </div>
             </dialog>
 
@@ -786,7 +751,9 @@ function OpportunityDetails({
                             id="report-title"
                             className="text-2xl font-extrabold tracking-tight"
                         >
-                            {reportSubmitted ? "Simulação concluída" : "Denunciar anúncio"}
+                            {reportSubmitted
+                                ? "Simulação concluída"
+                                : "Denunciar anúncio"}
                         </h2>
 
                         <button
@@ -805,7 +772,10 @@ function OpportunityDetails({
                                 <Icon name="check" className="h-6 w-6" />
                             </span>
 
-                            <p role="status" className="mt-4 text-sm leading-7 text-slate-600">
+                            <p
+                                role="status"
+                                className="mt-4 text-sm leading-7 text-slate-600"
+                            >
                                 O fluxo de denúncia foi testado. Nenhuma denúncia foi
                                 enviada ou armazenada nesta versão.
                             </p>
@@ -835,10 +805,13 @@ function OpportunityDetails({
                                 id="report-reason"
                                 required
                                 value={reportReason}
-                                onChange={(event) => setReportReason(event.target.value)}
+                                onChange={(event) =>
+                                    setReportReason(event.target.value)
+                                }
                                 className={inputClass}
                             >
                                 <option value="">Selecione um motivo</option>
+
                                 {REPORT_REASONS.map((reason) => (
                                     <option key={reason} value={reason}>
                                         {reason}
@@ -851,7 +824,9 @@ function OpportunityDetails({
                                 className="mb-2 mt-5 block text-sm font-semibold"
                             >
                                 Observação{" "}
-                                <span className="font-normal text-slate-500">(opcional)</span>
+                                <span className="font-normal text-slate-500">
+                                    (opcional)
+                                </span>
                             </label>
 
                             <textarea
