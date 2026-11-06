@@ -1,6 +1,6 @@
-import Arrow from "@/components/Arrow";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import Icon from "@/components/Icon";
 import Link from "next/link";
 
 const SECTIONS = [
@@ -164,7 +164,7 @@ export default function PrivacyPage() {
                     href="/"
                     className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-600 hover:text-emerald-700"
                 >
-                    <Arrow className="h-4 w-4 rotate-180" />
+                    <Icon name="arrow" className="h-4 w-4 rotate-180" />
                     Voltar para os bicos
                 </Link>
 
@@ -382,7 +382,7 @@ export default function PrivacyPage() {
                                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800"
                             >
                                 Voltar para os bicos
-                                <Arrow />
+                                <Icon name="arrow" className="h-4 w-4" />
                             </Link>
 
                             <Link

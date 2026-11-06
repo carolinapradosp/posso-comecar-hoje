@@ -1,7 +1,7 @@
 "use client";
 
-import Arrow from "@/components/Arrow";
 import Footer from "@/components/Footer";
+import Icon from "@/components/Icon";
 import { ACCESS_PHONE_KEY } from "@/lib/constants";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -73,7 +73,7 @@ export default function AdvertiserAccessPage() {
                 <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6">
                     <Link href="/" className="flex items-center gap-2.5">
                         <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-700 text-white">
-                            <Arrow className="h-6 w-6 -rotate-45" />
+                            <Icon name="arrow" className="h-4 w-4" />
                         </span>
 
                         <span className="text-sm font-extrabold leading-tight tracking-tight sm:text-base">
@@ -96,7 +96,7 @@ export default function AdvertiserAccessPage() {
                     href="/"
                     className="mb-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-600 hover:text-emerald-700"
                 >
-                    <Arrow className="h-4 w-4 rotate-180" />
+                    <Icon name="arrow" className="h-4 w-4 rotate-180" />
                     Voltar para os bicos
                 </Link>
 
@@ -183,7 +183,7 @@ export default function AdvertiserAccessPage() {
                             className="mt-6 inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800 disabled:cursor-wait disabled:opacity-60"
                         >
                             {submitting ? "Continuando..." : "Continuar"}
-                            <Arrow />
+                            <Icon name="arrow" className="h-4 w-4" />
                         </button>
 
                         <p className="mt-3 text-center text-xs leading-6 text-slate-500">
@@ -201,7 +201,7 @@ export default function AdvertiserAccessPage() {
                             className="mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-emerald-700 hover:underline"
                         >
                             Criar meu primeiro anúncio
-                            <Arrow />
+                            <Icon name="arrow" className="h-4 w-4" />
                         </Link>
                     </div>
                 </section>

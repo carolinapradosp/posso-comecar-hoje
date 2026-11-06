@@ -17,3 +17,14 @@ export function addDays(date: string, days: number) {
     result.setUTCDate(result.getUTCDate() + days);
     return result.toISOString().slice(0, 10);
 }
+
+export function formatDate(date: string, today: string, tomorrow: string) {
+  if (date === today) return "Hoje";
+  if (date === tomorrow) return "Amanhã";
+
+  return new Intl.DateTimeFormat("pt-BR", {
+    day: "2-digit",
+    month: "short",
+    timeZone: "UTC",
+  }).format(new Date(`${date}T12:00:00Z`));
+}

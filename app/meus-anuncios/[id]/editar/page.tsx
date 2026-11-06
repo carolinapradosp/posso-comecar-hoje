@@ -12,11 +12,10 @@ import type { FormEvent } from "react";
 import mockData from "../../../../mock/data.json";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import { getToday } from "@/lib/utils";
 import { OPPORTUNITIES_KEY, SESSION_KEY } from "@/lib/constants";
-import Arrow from "@/components/Arrow";
 import FormAnuncio from "@/components/FormAnuncio";
 import type { AnuncioFormValues } from "@/components/FormAnuncio";
+import Icon from "@/components/Icon";
 
 type Status = "open" | "filled" | "cancelled" | "expired";
 type PaymentUnit = "por hora" | "pela diária" | "pelo serviço";
@@ -514,7 +513,7 @@ function EditForm({
                 href="/meus-anuncios"
                 className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-600 hover:text-emerald-700"
             >
-                <Arrow className="h-4 w-4 rotate-180" />
+                <Icon name="arrow" className="h-4 w-4 rotate-180" />
                 Voltar para meus anúncios
             </Link>
 

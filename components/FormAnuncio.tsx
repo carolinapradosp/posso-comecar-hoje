@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
-import Arrow from "@/components/Arrow";
 import { addDays, getToday } from "@/lib/utils";
+import Icon from "./Icon";
 
 export type PaymentUnit = "por hora" | "pela diária" | "pelo serviço";
 
@@ -418,8 +418,8 @@ export default function FormAnuncio({
                                         );
                                     }}
                                     className={`min-h-11 cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition ${values.date === option.date
-                                            ? "border-emerald-700 bg-emerald-700 text-white"
-                                            : "border-slate-200 text-slate-600 hover:bg-emerald-50"
+                                        ? "border-emerald-700 bg-emerald-700 text-white"
+                                        : "border-slate-200 text-slate-600 hover:bg-emerald-50"
                                         }`}
                                 >
                                     {option.label}
@@ -739,7 +739,7 @@ export default function FormAnuncio({
                             : isCreate
                                 ? "Continuar para verificação"
                                 : "Salvar alterações"}
-                        <Arrow />
+                        <Icon name="arrow" className="h-4 w-4" />
                     </button>
                 </div>
 

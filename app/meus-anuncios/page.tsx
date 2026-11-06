@@ -1,6 +1,5 @@
 "use client";
 
-import Arrow from "@/components/Arrow";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Icon from "@/components/Icon";
@@ -10,7 +9,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
     useEffect,
-    useRef,
     useState,
     useSyncExternalStore,
 } from "react";
@@ -511,7 +509,7 @@ function MyAdvertisementsContent() {
 
                 <Link href="/acessar" className={`${PRIMARY_BUTTON} mt-6 w-full`}>
                     Acessar com meu telefone
-                    <Arrow />
+                    <Icon name="arrow" className="h-4 w-4" />
                 </Link>
 
                 <Link
@@ -635,7 +633,7 @@ function MyAdvertisementsContent() {
                     {myOpportunities.length === 0 ? (
                         <Link href="/publicar" className={`${PRIMARY_BUTTON} mt-6`}>
                             Publicar um bico
-                            <Arrow />
+                            <Icon name="arrow" className="h-4 w-4" />
                         </Link>
                     ) : (
                         <button

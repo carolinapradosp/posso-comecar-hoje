@@ -12,7 +12,7 @@ import AccessVerification from "./access-verification";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { DEMO_CODE, DRAFT_STORAGE_KEY, OPPORTUNITIES_STORAGE_KEY } from "@/lib/constants";
-import Arrow from "@/components/Arrow";
+import Icon from "@/components/Icon";
 
 type Draft = {
     title: string;
@@ -406,7 +406,7 @@ function PublicationVerificationFlow() {
                     className={`${PRIMARY_BUTTON} mt-6 w-full`}
                 >
                     Preencher anúncio
-                    <Arrow />
+                    <Icon name="arrow" className="h-4 w-4" />
                 </Link>
             </section>
         );
@@ -457,7 +457,7 @@ function PublicationVerificationFlow() {
                     className={`${PRIMARY_BUTTON} mt-6 w-full`}
                 >
                     Meus anúncios
-                    <Arrow />
+                    <Icon name="arrow" className="h-4 w-4" />
                 </Link>
 
                 <Link
@@ -476,7 +476,7 @@ function PublicationVerificationFlow() {
                 href="/publicar"
                 className="mb-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-600 hover:text-emerald-700"
             >
-                <Arrow className="h-4 w-4 rotate-180" />
+                <Icon name="arrow" className="h-4 w-4 rotate-180" />
                 Voltar ao anúncio
             </Link>
 
@@ -599,7 +599,7 @@ function PublicationVerificationFlow() {
                         {submitting
                             ? "Salvando anúncio..."
                             : "Confirmar e salvar anúncio de teste"}
-                        <Arrow />
+                        <Icon name="arrow" className="h-4 w-4" />
                     </button>
                 </form>
 

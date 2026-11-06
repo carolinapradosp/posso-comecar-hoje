@@ -10,3 +10,9 @@ export const OPPORTUNITIES_KEY = "posso-comecar-hoje:local-opportunities";
 export const DRAFT_KEY = "posso-comecar-hoje:publication-draft";
 
 export const NAME_STORAGE_KEY = "posso-comecar-hoje:candidate-name";
+
+export const CURRENCY_FORMATTER = new Intl.NumberFormat("pt-BR", {
+  style: "currency",
+  currency: "BRL",
+  maximumFractionDigits: 0,
+});

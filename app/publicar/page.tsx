@@ -7,12 +7,12 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import mockData from "../../mock/data.json";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import Arrow from "@/components/Arrow";
 
 
 import { getToday } from "@/lib/utils";
 import { DRAFT_STORAGE_KEY } from "@/lib/constants";
 import FormAnuncio, { AnuncioFormValues, EMPTY_ANUNCIO, formatPhone, isValidDate, PAYMENT_UNITS } from "@/components/FormAnuncio";
+import Icon from "@/components/Icon";
 
 function readDraft(): AnuncioFormValues {
     const initial: AnuncioFormValues = {
@@ -156,7 +156,7 @@ function PublishContent() {
                 href="/"
                 className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-600 hover:text-emerald-700"
             >
-                <Arrow className="h-4 w-4 rotate-180" />
+                <Icon name="arrow" className="h-4 w-4 rotate-180" />
                 Voltar para os bicos
             </Link>
 
