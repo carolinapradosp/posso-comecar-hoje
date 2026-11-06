@@ -1,3 +1,4 @@
+// app\verificar-telefone\page.tsx
 "use client";
 
 import Link from "next/link";
@@ -15,46 +16,14 @@ import { DEMO_CODE, DRAFT_STORAGE_KEY, OPPORTUNITIES_STORAGE_KEY } from "@/lib/c
 import Icon from "@/components/Icon";
 import { getClientSnapshot, getServerSnapshot, subscribeToHydration } from "@/lib/utils";
 
-type Draft = {
-    title: string;
-    category: string;
-    date: string;
-    startTime: string;
-    endTime: string;
-    value: string;
-    unit: "por hora" | "pela diária" | "pelo serviço";
-    city: string;
-    neighborhood: string;
-    description: string;
-    advertiser: string;
-    whatsapp: string;
-};
-
-type LocalOpportunity = {
-    id: string;
-    title: string;
-    category: string;
-    date: string;
-    startTime: string;
-    endTime: string;
-    value: number;
-    unit: Draft["unit"];
-    city: string;
-    neighborhood: string;
-    description: string;
-    advertiser: string;
-    whatsapp: string;
-    status: "open";
-    isDemo: true;
-    createdAt: string;
-};
+import { isAnuncioFormValues, type AnuncioFormValues, type LocalOpportunity } from "@/types/Opportunity";
 
 const RESEND_SECONDS = 30;
 
 const PRIMARY_BUTTON =
     "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-50";
 
-function readDraft(): Draft | null {
+function readDraft(): AnuncioFormValues | null {
     try {
         const saved = localStorage.getItem(DRAFT_STORAGE_KEY);
 
@@ -62,51 +31,21 @@ function readDraft(): Draft | null {
 
         const parsed: unknown = JSON.parse(saved);
 
-        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-            return null;
-        }
-
-        const data = parsed as Record<string, unknown>;
-
-        const requiredFields = [
-            "title",
-            "category",
-            "date",
-            "startTime",
-            "endTime",
-            "value",
-            "unit",
-            "city",
-            "neighborhood",
-            "description",
-            "advertiser",
-            "whatsapp",
-        ];
-
-        if (requiredFields.some((field) => typeof data[field] !== "string")) {
-            return null;
-        }
+        if (!isAnuncioFormValues(parsed)) return null;
+        const data = parsed;
 
         if (
-            !["por hora", "pela diária", "pelo serviço"].includes(
-                data.unit as string,
-            )
-        ) {
-            return null;
-        }
-
-        if (
-            !(data.title as string).trim() ||
-            !(data.advertiser as string).trim() ||
-            !(data.city as string).trim() ||
-            !(data.neighborhood as string).trim() ||
+            !data.title.trim() ||
+            !data.advertiser.trim() ||
+            !data.city.trim() ||
+            !data.neighborhood.trim() ||
             !Number.isFinite(Number(data.value)) ||
             Number(data.value) <= 0
         ) {
             return null;
         }
 
-        const date = data.date as string;
+        const date = data.date;
         const parsedDate = new Date(`${date}T12:00:00Z`);
 
         if (
@@ -120,20 +59,20 @@ function readDraft(): Draft | null {
         const timePattern = /^([01]\d|2[0-3]):[0-5]\d$/;
 
         if (
-            !timePattern.test(data.startTime as string) ||
-            !timePattern.test(data.endTime as string) ||
+            !timePattern.test(data.startTime) ||
+            !timePattern.test(data.endTime) ||
             data.startTime === data.endTime
         ) {
             return null;
         }
 
-        const phone = (data.whatsapp as string).replace(/\D/g, "");
+        const phone = data.whatsapp.replace(/\D/g, "");
 
         if (!/^[1-9]\d{9,10}$/.test(phone)) {
             return null;
         }
 
-        return data as unknown as Draft;
+        return data;
     } catch {
         return null;
     }
@@ -216,7 +155,7 @@ function VerificationFlow() {
 }
 
 function PublicationVerificationFlow() {
-    const [draft] = useState<Draft | null>(readDraft);
+    const [draft] = useState<AnuncioFormValues | null>(readDraft);
     const [code, setCode] = useState("");
     const [error, setError] = useState("");
     const [notice, setNotice] = useState("");

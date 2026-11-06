@@ -1,3 +1,4 @@
+// app\page.tsx
 "use client";
 
 import {
@@ -12,7 +13,7 @@ import Icon from "@/components/Icon";
 import Header from "@/components/Header";
 import { addDays, getClientSnapshot, getServerSnapshot, getToday, subscribeToHydration } from "@/lib/utils";
 import CardBico from "@/components/CardBico";
-import { Opportunity } from "@/types/Opportunity";
+import { readOpportunityList } from "@/types/Opportunity";
 
 type DateFilter = "all" | "today" | "tomorrow" | "custom";
 
@@ -42,7 +43,7 @@ const STORAGE_KEY = "posso-comecar-hoje:filters";
 
 const CITIES = mockData.cities;
 const CATEGORIES = mockData.categories;
-const OPPORTUNITIES = mockData.opportunities as Opportunity[];
+const OPPORTUNITIES = readOpportunityList(mockData.opportunities);
 
 const DATE_FILTERS: { value: DateFilter; label: string }[] = [
   { value: "all", label: "Todos" },

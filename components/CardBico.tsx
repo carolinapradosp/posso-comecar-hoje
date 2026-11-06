@@ -1,8 +1,9 @@
+// components\CardBico.tsx
 import Link from "next/link";
 import Icon from "./Icon";
 import { formatDateDays } from "@/lib/utils";
 import { CURRENCY_FORMATTER } from "@/lib/constants";
-import { Opportunity } from "@/types/Opportunity";
+import type { Opportunity } from "@/types/Opportunity";
 
 type CardBicoProps = {
     opportunity: Opportunity;
@@ -10,14 +11,9 @@ type CardBicoProps = {
     tomorrow: string;
 };
 
-export default function CardBico({
-    opportunity,
-    today,
-    tomorrow,
-}: CardBicoProps) {
+export default function CardBico({ opportunity, today, tomorrow }: CardBicoProps) {
     return (
         <article
-            key={opportunity.id}
             className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-emerald-300 hover:shadow-md"
         >
             <div className="flex items-center justify-between gap-2">
@@ -96,5 +92,5 @@ export default function CardBico({
                 </Link>
             </div>
         </article>
-    )
+    );
 }

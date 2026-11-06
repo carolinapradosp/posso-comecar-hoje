@@ -1,3 +1,4 @@
+// app\bicos\[id]\page.tsx
 "use client";
 
 import Link from "next/link";
@@ -13,28 +14,9 @@ import Icon from "@/components/Icon";
 import ModalStructure from "@/components/ModalStructure";
 import { formatCurrency, formatDate } from "@/lib/utils";
 
-type OpportunityStatus = "open" | "filled" | "cancelled" | "expired";
+import { readOpportunityList, type Opportunity, type OpportunityStatus } from "@/types/Opportunity";
 
-type Opportunity = {
-    id: string;
-    title: string;
-    category: string;
-    description: string;
-    value: number;
-    unit: "por hora" | "pela diária" | "pelo serviço";
-    date: string;
-    startTime: string;
-    endTime: string;
-    neighborhood: string;
-    city: string;
-    advertiser: string;
-    whatsapp?: string;
-    status?: OpportunityStatus;
-};
-
-
-
-const OPPORTUNITIES = mockData.opportunities as Opportunity[];
+const OPPORTUNITIES = readOpportunityList(mockData.opportunities);
 
 const STATUS_LABELS: Record<OpportunityStatus, string> = {
     open: "Aberto para interessados",

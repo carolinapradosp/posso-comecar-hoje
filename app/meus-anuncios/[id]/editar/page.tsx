@@ -1,3 +1,4 @@
+// app\meus-anuncios\[id]\editar\page.tsx
 "use client";
 
 import Link from "next/link";
@@ -8,87 +9,27 @@ import {
     useSyncExternalStore,
     Suspense
 } from "react";
-import type { FormEvent } from "react";
 import mockData from "../../../../mock/data.json";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { OPPORTUNITIES_KEY, SESSION_KEY } from "@/lib/constants";
 import FormAnuncio from "@/components/FormAnuncio";
-import type { AnuncioFormValues } from "@/components/FormAnuncio";
+import { isLocalOpportunity, type AnuncioFormValues, type LocalOpportunity } from "@/types/Opportunity";
 import Icon from "@/components/Icon";
 import { getClientSnapshot, getServerSnapshot, normalizePhone, subscribeToHydration } from "@/lib/utils";
 
-type Status = "open" | "filled" | "cancelled" | "expired";
-type PaymentUnit = "por hora" | "pela diária" | "pelo serviço";
-
-type Opportunity = {
-    id: string;
-    title: string;
-    category: string;
-    date: string;
-    startTime: string;
-    endTime: string;
-    value: number;
-    unit: PaymentUnit;
-    city: string;
-    neighborhood: string;
-    description: string;
-    advertiser: string;
-    whatsapp: string;
-    status: Status;
-    isDemo: true;
-    createdAt: string;
-    updatedAt?: string;
-};
-
-type FormValues = {
-    title: string;
-    category: string;
-    date: string;
-    startTime: string;
-    endTime: string;
-    value: string;
-    unit: PaymentUnit;
-    city: string;
-    neighborhood: string;
-    description: string;
-};
-
-type Errors = Partial<Record<keyof FormValues, string>>;
-
 type LoadResult =
-    | { kind: "ready"; opportunity: Opportunity; phone: string }
+    | { kind: "ready"; opportunity: LocalOpportunity; phone: string }
     | { kind: "login" }
     | { kind: "missing" }
     | { kind: "closed" }
     | { kind: "error" };
 
-const UNITS: PaymentUnit[] = [
-    "por hora",
-    "pela diária",
-    "pelo serviço",
-];
-
 const PRIMARY_BUTTON =
     "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50";
 
 
-function isValidDate(value: string) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-
-    const date = new Date(`${value}T12:00:00Z`);
-
-    return (
-        !Number.isNaN(date.getTime()) &&
-        date.toISOString().slice(0, 10) === value
-    );
-}
-
-function isValidTime(value: string) {
-    return /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
-}
-
-function getStartTime(opportunity: Opportunity) {
+function getStartTime(opportunity: LocalOpportunity) {
     return new Date(
         `${opportunity.date}T${opportunity.startTime}:00-03:00`,
     ).getTime();
@@ -118,51 +59,14 @@ function readSessionPhone() {
     }
 }
 
-function isOpportunity(value: unknown): value is Opportunity {
-    if (!value || typeof value !== "object") return false;
-
-    const item = value as Record<string, unknown>;
-
-    const stringFields = [
-        "id",
-        "title",
-        "category",
-        "date",
-        "startTime",
-        "endTime",
-        "city",
-        "neighborhood",
-        "description",
-        "advertiser",
-        "whatsapp",
-        "createdAt",
-    ];
-
-    return (
-        stringFields.every((field) => typeof item[field] === "string") &&
-        isValidDate(item.date as string) &&
-        isValidTime(item.startTime as string) &&
-        isValidTime(item.endTime as string) &&
-        typeof item.value === "number" &&
-        Number.isFinite(item.value) &&
-        item.value > 0 &&
-        UNITS.includes(item.unit as PaymentUnit) &&
-        ["open", "filled", "cancelled", "expired"].includes(
-            item.status as string,
-        ) &&
-        item.isDemo === true &&
-        (item.updatedAt === undefined || typeof item.updatedAt === "string")
-    );
-}
-
-function readOpportunities(): Opportunity[] {
+function readOpportunities(): LocalOpportunity[] {
     const saved = localStorage.getItem(OPPORTUNITIES_KEY);
 
     if (!saved) return [];
 
     const parsed: unknown = JSON.parse(saved);
 
-    if (!Array.isArray(parsed) || !parsed.every(isOpportunity)) {
+    if (!Array.isArray(parsed) || !parsed.every(isLocalOpportunity)) {
         throw new Error("Dados locais inválidos.");
     }
 
@@ -200,22 +104,6 @@ function loadOpportunity(id: string): LoadResult {
     }
 }
 
-
-function FieldError({
-    field,
-    message,
-}: {
-    field: string;
-    message?: string;
-}) {
-    if (!message) return null;
-
-    return (
-        <p id={`${field}-error`} className="mt-2 text-sm text-red-700">
-            {message}
-        </p>
-    );
-}
 
 export default function EditOpportunityPage() {
     return (
@@ -343,7 +231,7 @@ function EditForm({
     initialOpportunity,
     phone,
 }: {
-    initialOpportunity: Opportunity;
+    initialOpportunity: LocalOpportunity;
     phone: string;
 }) {
     const router = useRouter();
@@ -431,7 +319,7 @@ function EditForm({
                 return;
             }
 
-            const updated: Opportunity = {
+            const updated: LocalOpportunity = {
                 ...current,
                 title: values.title,
                 category: values.category || "Serviços gerais",

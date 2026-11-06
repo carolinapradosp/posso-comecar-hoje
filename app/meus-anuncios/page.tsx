@@ -1,3 +1,4 @@
+// app\meus-anuncios\page.tsx
 "use client";
 
 import Footer from "@/components/Footer";
@@ -14,27 +15,9 @@ import {
     useSyncExternalStore,
 } from "react";
 
-type Status = "open" | "filled" | "cancelled" | "expired";
-type Filter = "all" | Status;
+import { isLocalOpportunity, type LocalOpportunity, type OpportunityStatus } from "@/types/Opportunity";
 
-type Opportunity = {
-    id: string;
-    title: string;
-    category: string;
-    date: string;
-    startTime: string;
-    endTime: string;
-    value: number;
-    unit: "por hora" | "pela diária" | "pelo serviço";
-    city: string;
-    neighborhood: string;
-    description: string;
-    advertiser: string;
-    whatsapp: string;
-    status: Status;
-    isDemo: true;
-    createdAt: string;
-};
+type Filter = "all" | OpportunityStatus;
 
 type AdvertiserSession = {
     phone: string;
@@ -43,19 +26,17 @@ type AdvertiserSession = {
 
 type PendingAction = {
     type: "filled" | "cancelled" | "duplicate" | "delete";
-    opportunity: Opportunity;
+    opportunity: LocalOpportunity;
 };
 
-const STATUSES: Status[] = ["open", "filled", "cancelled", "expired"];
-
-const STATUS_LABELS: Record<Status, string> = {
+const STATUS_LABELS: Record<OpportunityStatus, string> = {
     open: "Aberto",
     filled: "Preenchido",
     cancelled: "Cancelado",
     expired: "Expirado",
 };
 
-const STATUS_CLASSES: Record<Status, string> = {
+const STATUS_CLASSES: Record<OpportunityStatus, string> = {
     open: "bg-emerald-50 text-emerald-800",
     filled: "bg-blue-50 text-blue-800",
     cancelled: "bg-rose-50 text-rose-800",
@@ -139,58 +120,14 @@ function readSession(): AdvertiserSession | null {
     }
 }
 
-function isOpportunity(value: unknown): value is Opportunity {
-    if (!value || typeof value !== "object") return false;
-
-    const item = value as Record<string, unknown>;
-
-    const stringFields = [
-        "id",
-        "title",
-        "category",
-        "date",
-        "startTime",
-        "endTime",
-        "city",
-        "neighborhood",
-        "description",
-        "advertiser",
-        "whatsapp",
-        "createdAt",
-    ];
-
-    if (stringFields.some((field) => typeof item[field] !== "string")) {
-        return false;
-    }
-
-    const date = item.date as string;
-    const parsedDate = new Date(`${date}T12:00:00Z`);
-
-    return (
-        /^\d{4}-\d{2}-\d{2}$/.test(date) &&
-        !Number.isNaN(parsedDate.getTime()) &&
-        parsedDate.toISOString().slice(0, 10) === date &&
-        /^([01]\d|2[0-3]):[0-5]\d$/.test(item.startTime as string) &&
-        /^([01]\d|2[0-3]):[0-5]\d$/.test(item.endTime as string) &&
-        typeof item.value === "number" &&
-        Number.isFinite(item.value) &&
-        item.value > 0 &&
-        ["por hora", "pela diária", "pelo serviço"].includes(
-            item.unit as string,
-        ) &&
-        STATUSES.includes(item.status as Status) &&
-        item.isDemo === true
-    );
-}
-
-function readOpportunities(): Opportunity[] {
+function readOpportunities(): LocalOpportunity[] {
     const saved = localStorage.getItem(OPPORTUNITIES_KEY);
 
     if (!saved) return [];
 
     const parsed: unknown = JSON.parse(saved);
 
-    if (!Array.isArray(parsed) || !parsed.every(isOpportunity)) {
+    if (!Array.isArray(parsed) || !parsed.every(isLocalOpportunity)) {
         throw new Error("Dados locais inválidos.");
     }
 
@@ -205,14 +142,14 @@ function loadData() {
         };
     } catch {
         return {
-            opportunities: [] as Opportunity[],
+            opportunities: [] as LocalOpportunity[],
             error:
                 "Não foi possível ler os anúncios deste navegador. Nenhum dado foi alterado.",
         };
     }
 }
 
-function effectiveStatus(opportunity: Opportunity, now: number): Status {
+function effectiveStatus(opportunity: LocalOpportunity, now: number): OpportunityStatus {
     if (opportunity.status !== "open") return opportunity.status;
 
     const start = new Date(
@@ -318,7 +255,7 @@ function MyAdvertisementsContent() {
 
     function openAction(
         type: PendingAction["type"],
-        opportunity: Opportunity,
+        opportunity: LocalOpportunity,
     ) {
         setActionError("");
         setNotice("");
