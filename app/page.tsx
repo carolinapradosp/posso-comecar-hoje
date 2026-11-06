@@ -47,6 +47,12 @@ const INITIAL_FILTERS: Filters = {
   customDate: "",
 };
 
+const CARDS_PER_PAGE = 12;
+const PAGE_BUTTON_CLASS =
+  "min-h-11 min-w-11 rounded-xl border px-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700";
+const PAGE_CONTROL_CLASS =
+  PAGE_BUTTON_CLASS + " border-slate-200 bg-white text-slate-700 enabled:hover:border-emerald-600 disabled:cursor-not-allowed disabled:opacity-50";
+
 const STORAGE_KEY = "posso-comecar-hoje:filters";
 
 const CITIES = mockData.cities;
@@ -145,10 +151,6 @@ function getServerSnapshot() {
 }
 
 
-
-
-
-
 function LoadingContent() {
   return (
     <main
@@ -203,6 +205,8 @@ export default function HomePage() {
 function HomeContent() {
   const [filters, setFilters] = useState<Filters>(readSavedFilters);
 
+  const [page, setPage] = useState(1);
+
   // Inicializados uma vez, após a hidratação no navegador.
   const [referenceDates] = useState(() => {
     const today = getToday();
@@ -226,6 +230,7 @@ function HomeContent() {
   }, [filters]);
 
   function updateFilter<K extends keyof Filters>(key: K, value: Filters[K]) {
+    setPage(1);
     setFilters((current) => ({
       ...current,
       [key]: value,
@@ -233,6 +238,7 @@ function HomeContent() {
   }
 
   function clearFilters() {
+    setPage(1);
     setFilters({ ...INITIAL_FILTERS });
   }
 
@@ -274,6 +280,20 @@ function HomeContent() {
         ),
       );
   }, [opportunities, filters, today, tomorrow]);
+
+  const totalPages = Math.ceil(results.length / CARDS_PER_PAGE);
+  const currentPage = Math.min(page, Math.max(1, totalPages));
+  const startIndex = (currentPage - 1) * CARDS_PER_PAGE;
+  const pageResults = results.slice(startIndex, startIndex + CARDS_PER_PAGE);
+
+  function goToPage(nextPage: number) {
+    if (nextPage < 1 || nextPage > totalPages || nextPage === currentPage) return;
+
+    setPage(nextPage);
+    const heading = document.getElementById("opportunities-title");
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: "start" });
+  }
 
   const hasFilters =
     filters.search !== "" ||
@@ -445,6 +465,7 @@ function HomeContent() {
           <div>
             <h2
               id="opportunities-title"
+              tabIndex={-1}
               className="text-xl font-bold tracking-tight sm:text-2xl"
             >
               {filters.city
@@ -457,6 +478,7 @@ function HomeContent() {
               aria-live="polite"
               className="mt-1 text-sm text-slate-500"
             >
+              {totalPages > 1 && `Exibindo ${startIndex + 1} a ${startIndex + pageResults.length} de `}
               {results.length}{" "}
               {results.length === 1
                 ? "oportunidade demonstrativa"
@@ -493,7 +515,7 @@ function HomeContent() {
           </div>
         ) : (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {results.map((opportunity) => (
+            {pageResults.map((opportunity) => (
               <article
                 key={opportunity.id}
                 className="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:border-emerald-300 hover:shadow-md"
@@ -576,6 +598,50 @@ function HomeContent() {
               </article>
             ))}
           </div>
+        )}
+        {totalPages > 1 && (
+          <nav
+            aria-label="Paginação das oportunidades"
+            className="mt-7 flex flex-wrap items-center justify-center gap-2"
+          >
+            <button
+              type="button"
+              onClick={() => goToPage(currentPage - 1)}
+              disabled={currentPage === 1}
+              className={PAGE_CONTROL_CLASS}
+            >
+              Anterior
+            </button>
+
+            {Array.from({ length: totalPages }, (_, index) => {
+              const number = index + 1;
+              const active = number === currentPage;
+
+              return (
+                <button
+                  key={number}
+                  type="button"
+                  aria-label={`Página ${number}`}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => goToPage(number)}
+                  className={active
+                    ? `${PAGE_BUTTON_CLASS} border-emerald-700 bg-emerald-700 text-white`
+                    : PAGE_CONTROL_CLASS}
+                >
+                  {number}
+                </button>
+              );
+            })}
+
+            <button
+              type="button"
+              onClick={() => goToPage(currentPage + 1)}
+              disabled={currentPage === totalPages}
+              className={PAGE_CONTROL_CLASS}
+            >
+              Próxima
+            </button>
+          </nav>
         )}
       </section>
 
