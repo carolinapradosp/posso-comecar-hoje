@@ -1,3 +1,4 @@
+// components\FormAnuncio.tsx
 "use client";
 
 import Link from "next/link";
@@ -198,7 +199,7 @@ function Field({
             >
                 {label}{" "}
                 {optional && (
-                    <span className="font-normal text-slate-500">(opcional)</span>
+                    <span className="font-normal text-foreground-muted">(opcional)</span>
                 )}
             </label>
 
@@ -207,14 +208,14 @@ function Field({
             {help && (
                 <p
                     id={`${name}-help`}
-                    className="mt-2 text-xs leading-6 text-slate-500"
+                    className="mt-2 text-xs leading-6 text-foreground-muted"
                 >
                     {help}
                 </p>
             )}
 
             {error && (
-                <p id={`${name}-error`} className="mt-2 text-sm text-red-700">
+                <p id={`${name}-error`} className="mt-2 text-sm text-danger-soft-foreground">
                     {error}
                 </p>
             )}
@@ -290,8 +291,8 @@ export default function FormAnuncio({
             "aria-invalid": Boolean(errors[key]),
             "aria-describedby": describedBy || undefined,
             className:
-                "w-full rounded-xl border bg-white px-4 py-3 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 sm:text-sm " +
-                (errors[key] ? "border-red-400" : "border-slate-200"),
+                "w-full rounded-xl border bg-surface px-4 py-3 text-base text-foreground outline-none transition placeholder:text-foreground-muted focus:ring-4 sm:text-sm " +
+                (errors[key] ? "border-danger focus:border-danger focus:ring-danger/10" : "border-border focus:border-focus focus:ring-focus/10"),
         };
     }
 
@@ -327,16 +328,16 @@ export default function FormAnuncio({
     }
 
     return (
-        <form onSubmit={handleSubmit} noValidate className="space-y-5">
+        <form onSubmit={handleSubmit} noValidate className="space-y-5 text-foreground">
             <fieldset disabled={blocked} className="min-w-0 space-y-5">
                 <legend className="sr-only">
                     {isCreate ? "Criar anúncio" : "Editar anúncio"}
                 </legend>
 
-                <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+                <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-7">
                     <h2 className="text-lg font-bold">Sobre o trabalho</h2>
 
-                    <p className="mt-1 text-sm leading-6 text-slate-500">
+                    <p className="mt-1 text-sm leading-6 text-foreground-muted">
                         Os campos opcionais estão identificados.
                     </p>
 
@@ -404,9 +405,9 @@ export default function FormAnuncio({
                                                 : addDays(currentToday, 1),
                                         );
                                     }}
-                                    className={`min-h-11 cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition ${values.date === option.date
-                                        ? "border-emerald-700 bg-emerald-700 text-white"
-                                        : "border-slate-200 text-slate-600 hover:bg-emerald-50"
+                                    className={`min-h-11 cursor-pointer focus-visible:outline-focus rounded-full border px-4 py-2 text-sm font-semibold transition ${values.date === option.date
+                                        ? "border-primary bg-primary text-primary-foreground"
+                                        : "border-border text-foreground-secondary hover:bg-primary-soft"
                                         }`}
                                 >
                                     {option.label}
@@ -416,7 +417,7 @@ export default function FormAnuncio({
                             <button
                                 type="button"
                                 onClick={() => dateInput.current?.focus()}
-                                className="min-h-11 cursor-pointer rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-emerald-50"
+                                className="min-h-11 cursor-pointer focus-visible:outline-focus rounded-full border border-border px-4 py-2 text-sm font-semibold text-foreground-secondary hover:bg-primary-soft"
                             >
                                 Escolher data
                             </button>
@@ -471,13 +472,13 @@ export default function FormAnuncio({
                         </div>
 
                         {endsNextDay && (
-                            <p className="mt-3 rounded-lg bg-emerald-50 p-3 text-sm leading-6 text-emerald-800">
+                            <p className="mt-3 rounded-lg bg-primary-soft p-3 text-sm leading-6 text-primary-soft-foreground">
                                 O término será às {values.endTime} do dia seguinte.
                             </p>
                         )}
                     </div>
 
-                    <div className="mt-6 border-t border-slate-100 pt-6">
+                    <div className="mt-6 border-t border-border-subtle pt-6">
                         <h3 className="text-sm font-semibold">Quanto vai pagar?</h3>
 
                         <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -487,7 +488,7 @@ export default function FormAnuncio({
                                 error={errors.value}
                             >
                                 <div className="relative">
-                                    <span className="pointer-events-none absolute left-4 top-3 text-sm text-slate-500">
+                                    <span className="pointer-events-none absolute left-4 top-3 text-sm text-foreground-muted">
                                         R$
                                     </span>
 
@@ -528,7 +529,7 @@ export default function FormAnuncio({
                         </div>
                     </div>
 
-                    <div className="mt-6 border-t border-slate-100 pt-6">
+                    <div className="mt-6 border-t border-border-subtle pt-6">
                         <h3 className="text-sm font-semibold">Onde será?</h3>
 
                         <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -569,7 +570,7 @@ export default function FormAnuncio({
                             </Field>
                         </div>
 
-                        <p className="mt-3 text-xs leading-6 text-slate-500">
+                        <p className="mt-3 text-xs leading-6 text-foreground-muted">
                             Não informe o endereço completo. Combine o local exato
                             diretamente com a pessoa escolhida.
                         </p>
@@ -597,7 +598,7 @@ export default function FormAnuncio({
                     </div>
                 </section>
 
-                <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+                <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-7">
                     <h2 className="text-lg font-bold">
                         {isCreate ? "Como podem falar com você?" : "Anunciante"}
                     </h2>
@@ -646,10 +647,10 @@ export default function FormAnuncio({
                     ) : (
                         <div className="mt-4">
                             <p className="text-sm font-semibold">{values.advertiser}</p>
-                            <p className="mt-2 text-sm text-slate-600">
+                            <p className="mt-2 text-sm text-foreground-secondary">
                                 {formatPhone(values.whatsapp)}
                             </p>
-                            <p className="mt-3 text-xs leading-6 text-slate-500">
+                            <p className="mt-3 text-xs leading-6 text-foreground-muted">
                                 O contato permanece vinculado ao telefone utilizado na
                                 publicação.
                             </p>
@@ -659,8 +660,8 @@ export default function FormAnuncio({
             </fieldset>
 
             {isCreate && (
-                <div className="rounded-xl border border-emerald-100 bg-emerald-50/70 p-4">
-                    <p className="text-sm leading-6 text-emerald-900">
+                <div className="rounded-xl border border-primary-border bg-primary-soft/70 p-4">
+                    <p className="text-sm leading-6 text-primary-soft-foreground">
                         <strong>Você combina os detalhes diretamente.</strong> A
                         plataforma não recebe pagamentos pelos bicos e não garante
                         contratação ou pagamento.
@@ -669,7 +670,7 @@ export default function FormAnuncio({
             )}
 
             {Object.values(errors).some(Boolean) && (
-                <p role="alert" className="text-sm font-medium text-red-700">
+                <p role="alert" className="text-sm font-medium text-danger-soft-foreground">
                     Confira os campos destacados antes de continuar.
                 </p>
             )}
@@ -677,26 +678,26 @@ export default function FormAnuncio({
             {error && (
                 <p
                     role="alert"
-                    className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm leading-6 text-red-800"
+                    className="rounded-xl border border-danger-border bg-danger-soft p-4 text-sm leading-6 text-danger-soft-foreground"
                 >
                     {error}
                 </p>
             )}
 
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
+            <div className="rounded-2xl border border-border bg-surface p-5 sm:p-7">
                 {isCreate && (
-                    <p className="mb-5 text-sm leading-6 text-slate-500">
+                    <p className="mb-5 text-sm leading-6 text-foreground-muted">
                         Ao continuar, você concorda com os{" "}
                         <Link
                             href="/termos"
-                            className="font-semibold text-emerald-700 underline"
+                            className="font-semibold text-primary underline focus-visible:outline-focus"
                         >
                             Termos de uso
                         </Link>{" "}
                         e declara ter lido o{" "}
                         <Link
                             href="/privacidade"
-                            className="font-semibold text-emerald-700 underline"
+                            className="font-semibold text-primary underline focus-visible:outline-focus"
                         >
                             Aviso de privacidade
                         </Link>
@@ -708,7 +709,7 @@ export default function FormAnuncio({
                     {cancelHref && !submitting && (
                         <Link
                             href={cancelHref}
-                            className="inline-flex min-h-12 items-center justify-center rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50"
+                            className="inline-flex min-h-12 items-center justify-center rounded-xl border border-border px-5 py-3 text-sm font-semibold text-foreground-secondary hover:bg-surface-subtle"
                         >
                             Voltar sem salvar
                         </Link>
@@ -717,7 +718,7 @@ export default function FormAnuncio({
                     <button
                         type="submit"
                         disabled={blocked}
-                        className="inline-flex min-h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="inline-flex min-h-12 flex-1 cursor-pointer focus-visible:outline-focus items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         {submitting
                             ? isCreate
@@ -731,7 +732,7 @@ export default function FormAnuncio({
                 </div>
 
                 {isCreate && (
-                    <p className="mt-3 text-center text-xs leading-6 text-slate-500">
+                    <p className="mt-3 text-center text-xs leading-6 text-foreground-muted">
                         Seu anúncio ainda não será publicado.
                     </p>
                 )}
