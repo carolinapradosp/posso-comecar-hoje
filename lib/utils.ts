@@ -19,7 +19,7 @@ export function addDays(date: string, days: number) {
     return result.toISOString().slice(0, 10);
 }
 
-export function formatDate(date: string, today: string, tomorrow: string) {
+export function formatDateDays(date: string, today: string, tomorrow: string) {
   if (date === today) return "Hoje";
   if (date === tomorrow) return "Amanhã";
 
@@ -55,4 +55,17 @@ export function formatPhone(value: string) {
     const split = digits.length > 10 ? 7 : 6;
 
     return `(${digits.slice(0, 2)}) ${digits.slice(2, split)}-${digits.slice(split)}`;
+}
+
+export function normalizePhone(phone: string) {
+    return phone.replace(/\D/g, "");
+}
+
+export function formatDate(date: string) {
+    return new Intl.DateTimeFormat("pt-BR", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        timeZone: "UTC",
+    }).format(new Date(`${date}T12:00:00Z`));
 }

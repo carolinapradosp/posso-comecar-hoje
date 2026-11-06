@@ -3,12 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
-
 import mockData from "../../mock/data.json";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-
-
 import { formatPhone, getClientSnapshot, getServerSnapshot, getToday, subscribeToHydration } from "@/lib/utils";
 import { DRAFT_STORAGE_KEY } from "@/lib/constants";
 import FormAnuncio, { AnuncioFormValues, EMPTY_ANUNCIO, isValidDate, PAYMENT_UNITS } from "@/components/FormAnuncio";
@@ -64,8 +61,6 @@ function readDraft(): AnuncioFormValues {
         return initial;
     }
 }
-
-
 
 export default function PublishPage() {
     const hydrated = useSyncExternalStore(

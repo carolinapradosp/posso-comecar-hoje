@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Icon from "./Icon";
-import { formatDate } from "@/lib/utils";
+import { formatDateDays } from "@/lib/utils";
 import { CURRENCY_FORMATTER } from "@/lib/constants";
 import { Opportunity } from "@/types/Opportunity";
 
@@ -50,7 +50,7 @@ export default function CardBico({
                     />
 
                     <span className="font-semibold text-slate-800">
-                        {formatDate(opportunity.date, today, tomorrow)}
+                        {formatDateDays(opportunity.date, today, tomorrow)}
                     </span>
                 </p>
 

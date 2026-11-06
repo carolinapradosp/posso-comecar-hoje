@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import Icon from "@/components/Icon";
 import ModalStructure from "@/components/ModalStructure";
 import { ACCESS_PHONE_KEY, DRAFT_KEY, OPPORTUNITIES_KEY, SESSION_KEY } from "@/lib/constants";
-import { formatPhone, getClientSnapshot, getServerSnapshot, subscribeToHydration } from "@/lib/utils";
+import { formatDate, formatPhone, getClientSnapshot, getServerSnapshot, normalizePhone, subscribeToHydration } from "@/lib/utils";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -114,19 +114,6 @@ const ACTION_CONTENT: Record<
 };
 
 
-function normalizePhone(phone: string) {
-    return phone.replace(/\D/g, "");
-}
-
-
-function formatDate(date: string) {
-    return new Intl.DateTimeFormat("pt-BR", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        timeZone: "UTC",
-    }).format(new Date(`${date}T12:00:00Z`));
-}
 
 function formatCurrency(value: number) {
     return new Intl.NumberFormat("pt-BR", {

@@ -145,7 +145,6 @@ const STORAGE_ITEMS = [
 ];
 
 
-
 export default function PrivacyPage() {
     return (
         <div className="flex min-h-screen flex-col bg-[#f7f8fa] font-sans text-slate-900">

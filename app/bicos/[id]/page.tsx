@@ -11,6 +11,7 @@ import Header from "@/components/Header";
 import { NAME_STORAGE_KEY } from "@/lib/constants";
 import Icon from "@/components/Icon";
 import ModalStructure from "@/components/ModalStructure";
+import { formatDate } from "@/lib/utils";
 
 type OpportunityStatus = "open" | "filled" | "cancelled" | "expired";
 
@@ -58,15 +59,6 @@ const REPORT_REASONS = [
     "Conteúdo inadequado",
     "Outro motivo",
 ];
-
-function formatDate(date: string) {
-    return new Intl.DateTimeFormat("pt-BR", {
-        day: "2-digit",
-        month: "long",
-        year: "numeric",
-        timeZone: "UTC",
-    }).format(new Date(`${date}T12:00:00Z`));
-}
 
 function formatCurrency(value: number) {
     return new Intl.NumberFormat("pt-BR", {
