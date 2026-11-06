@@ -3,6 +3,7 @@
 import Arrow from "@/components/Arrow";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import Icon from "@/components/Icon";
 import { ACCESS_PHONE_KEY, DRAFT_KEY, OPPORTUNITIES_KEY, SESSION_KEY } from "@/lib/constants";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -41,7 +42,7 @@ type AdvertiserSession = {
 };
 
 type PendingAction = {
-    type: "filled" | "cancelled" | "duplicate";
+    type: "filled" | "cancelled" | "duplicate" | "delete";
     opportunity: Opportunity;
 };
 
@@ -75,6 +76,42 @@ const PRIMARY_BUTTON =
 const SECONDARY_BUTTON =
     "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50";
 
+const DANGER_BUTTON =
+    "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-red-700 px-4 py-3 text-sm font-bold text-white transition hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-700";
+
+const ACTION_CONTENT: Record<
+    PendingAction["type"],
+    {
+        title: string;
+        description: string;
+        confirmLabel: string;
+    }
+> = {
+    filled: {
+        title: "Já encontrou alguém?",
+        description:
+            "O anúncio será marcado como preenchido e não aceitará novos interessados.",
+        confirmLabel: "Marcar como preenchido",
+    },
+    cancelled: {
+        title: "Cancelar este anúncio?",
+        description:
+            "O anúncio será encerrado como cancelado. Ele continuará no seu histórico.",
+        confirmLabel: "Confirmar cancelamento",
+    },
+    duplicate: {
+        title: "Duplicar este bico?",
+        description:
+            "Vamos copiar os dados para o formulário. Confira a nova data antes de continuar. Se houver outro rascunho, ele será substituído.",
+        confirmLabel: "Duplicar e revisar",
+    },
+    delete: {
+        title: "Excluir este anúncio?",
+        description:
+            "Este anúncio será removido permanentemente dos dados deste navegador, inclusive do seu histórico. Essa ação não pode ser desfeita.",
+        confirmLabel: "Excluir definitivamente",
+    },
+};
 function subscribeToHydration() {
     return () => { };
 }
@@ -329,6 +366,8 @@ function MyAdvertisementsContent() {
     function confirmAction() {
         if (!pending || !session) return;
 
+
+
         try {
             const currentSession = readSession();
 
@@ -348,6 +387,33 @@ function MyAdvertisementsContent() {
 
             if (!opportunity) {
                 setActionError("Este anúncio não está mais disponível nesta conta.");
+                return;
+            }
+
+            if (pending.type === "delete") {
+                const updated = latest.filter(
+                    (item) =>
+                        !(
+                            item.id === opportunity.id &&
+                            normalizePhone(item.whatsapp) === currentSession.phone
+                        ),
+                );
+
+                // Só atualiza a interface depois que a gravação tiver sucesso.
+                localStorage.setItem(
+                    OPPORTUNITIES_KEY,
+                    JSON.stringify(updated),
+                );
+
+                setData({
+                    opportunities: updated,
+                    error: "",
+                });
+
+                setNotice("Anúncio excluído.");
+                dialog.current?.close();
+                setPending(null);
+
                 return;
             }
 
@@ -680,6 +746,16 @@ function MyAdvertisementsContent() {
                                             Cancelar anúncio
                                         </button>
                                     )}
+
+                                    <button
+                                        type="button"
+                                        onClick={() => openAction("delete", opportunity)}
+                                        aria-label={`Excluir anúncio: ${opportunity.title}`}
+                                        className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-red-200 px-4 py-2 text-sm font-semibold text-red-700 transition hover:border-red-300 hover:bg-red-50"
+                                    >
+                                        <Icon name="delete" />
+                                        Excluir
+                                    </button>
                                 </div>
                             </article>
                         );
@@ -690,30 +766,37 @@ function MyAdvertisementsContent() {
             <dialog
                 ref={dialog}
                 aria-labelledby="action-title"
+                aria-describedby="action-description"
                 className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border-0 bg-white p-6 text-slate-900 shadow-2xl backdrop:bg-slate-950/50 sm:p-7"
             >
                 {pending && (
                     <>
-                        <h2 id="action-title" className="text-2xl font-extrabold tracking-tight">
-                            {pending.type === "filled"
-                                ? "Já encontrou alguém?"
-                                : pending.type === "cancelled"
-                                    ? "Cancelar este anúncio?"
-                                    : "Duplicar este bico?"}
+                        <h2
+                            id="action-title"
+                            className="text-2xl font-extrabold tracking-tight"
+                        >
+                            {ACTION_CONTENT[pending.type].title}
                         </h2>
 
-                        <p className="mt-3 font-semibold">{pending.opportunity.title}</p>
+                        <p className="mt-3 font-semibold">
+                            {pending.opportunity.title}
+                        </p>
 
-                        <p className="mt-3 text-sm leading-7 text-slate-600">
-                            {pending.type === "filled"
-                                ? "O anúncio será marcado como preenchido e não aceitará novos interessados."
-                                : pending.type === "cancelled"
-                                    ? "O anúncio será encerrado como cancelado. Ele continuará no seu histórico."
-                                    : "Vamos copiar os dados para o formulário. Confira a nova data antes de continuar. Se houver outro rascunho, ele será substituído."}
+                        <p
+                            id="action-description"
+                            className={`mt-3 text-sm leading-7 ${pending.type === "delete"
+                                    ? "text-red-800"
+                                    : "text-slate-600"
+                                }`}
+                        >
+                            {ACTION_CONTENT[pending.type].description}
                         </p>
 
                         {actionError && (
-                            <p role="alert" className="mt-4 text-sm leading-6 text-red-700">
+                            <p
+                                role="alert"
+                                className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm leading-6 text-red-800"
+                            >
                                 {actionError}
                             </p>
                         )}
@@ -724,19 +807,18 @@ function MyAdvertisementsContent() {
                                 onClick={() => dialog.current?.close()}
                                 className={`${SECONDARY_BUTTON} flex-1`}
                             >
-                                Voltar
+                                {pending.type === "delete" ? "Manter anúncio" : "Voltar"}
                             </button>
 
                             <button
                                 type="button"
                                 onClick={confirmAction}
-                                className={`${PRIMARY_BUTTON} flex-1`}
+                                className={`${pending.type === "delete"
+                                        ? DANGER_BUTTON
+                                        : PRIMARY_BUTTON
+                                    } flex-1`}
                             >
-                                {pending.type === "filled"
-                                    ? "Marcar como preenchido"
-                                    : pending.type === "cancelled"
-                                        ? "Confirmar cancelamento"
-                                        : "Duplicar e revisar"}
+                                {ACTION_CONTENT[pending.type].confirmLabel}
                             </button>
                         </div>
                     </>

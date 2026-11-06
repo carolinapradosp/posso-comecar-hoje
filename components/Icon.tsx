@@ -1,4 +1,4 @@
-type IconName = "search" | "pin" | "clock" | "arrow" | "plus" | "calendar" | "flag" | "share" | "message" | "close" | "check";
+type IconName = "search" | "pin" | "clock" | "arrow" | "plus" | "calendar" | "flag" | "share" | "message" | "close" | "check" | "delete";
 
 export default function Icon({
     name,
@@ -53,6 +53,22 @@ export default function Icon({
         ),
         check: (
             <path d="m5 12 4 4L19 6" />
+        ),
+        delete: (
+            <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4"
+            >
+                <path d="M3 6h18M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                <path d="m5 6 1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14" />
+                <path d="M10 10v7M14 10v7" />
+            </svg>
         )
     };
 
