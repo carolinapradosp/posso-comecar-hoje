@@ -21,7 +21,7 @@ import { isAnuncioFormValues, type AnuncioFormValues, type LocalOpportunity } fr
 const RESEND_SECONDS = 30;
 
 const PRIMARY_BUTTON =
-    "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-50";
+    "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50";
 
 function readDraft(): AnuncioFormValues | null {
     try {
@@ -80,7 +80,7 @@ function readDraft(): AnuncioFormValues | null {
 
 function StatusIcon({ success = false }: { success?: boolean }) {
     return (
-        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
+        <span className={`mx-auto flex h-16 w-16 items-center justify-center rounded-2xl ${success ? "bg-success-soft text-success-foreground" : "bg-primary-soft text-primary-soft-foreground"}`}>
             <svg
                 aria-hidden="true"
                 viewBox="0 0 24 24"
@@ -112,7 +112,7 @@ export default function VerifyPhonePage() {
     );
 
     return (
-        <div className="flex min-h-screen flex-col bg-[#f7f8fa] font-sans text-slate-900">
+        <div className="flex min-h-screen flex-col bg-background font-sans text-foreground">
             <Header />
 
             <main className="mx-auto w-full max-w-xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
@@ -121,15 +121,15 @@ export default function VerifyPhonePage() {
                 ) : (
                     <div
                         aria-busy="true"
-                        className="rounded-2xl border border-slate-200 bg-white p-7"
+                        className="rounded-2xl border border-border bg-surface p-7"
                     >
-                        <p role="status" className="text-sm text-slate-600">
+                        <p role="status" className="text-sm text-foreground-secondary">
                             Carregando verificação...
                         </p>
 
                         <div
                             aria-hidden="true"
-                            className="mt-6 h-56 animate-pulse rounded-xl bg-slate-100 motion-reduce:animate-none"
+                            className="mt-6 h-56 animate-pulse rounded-xl bg-surface-muted motion-reduce:animate-none"
                         />
                     </div>
                 )}
@@ -315,14 +315,14 @@ function PublicationVerificationFlow() {
 
     if (!draft) {
         return (
-            <section className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-8">
+            <section className="rounded-2xl border border-border bg-surface p-6 text-center shadow-sm sm:p-8">
                 <StatusIcon />
 
                 <h1 className="mt-5 text-2xl font-extrabold tracking-tight">
                     Primeiro, conte sobre o bico.
                 </h1>
 
-                <p className="mt-3 text-sm leading-7 text-slate-600">
+                <p className="mt-3 text-sm leading-7 text-foreground-secondary">
                     Não encontramos um rascunho válido neste navegador. Preencha os
                     dados do anúncio para continuar com a verificação.
                 </p>
@@ -340,11 +340,11 @@ function PublicationVerificationFlow() {
 
     if (completed) {
         return (
-            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <section className="rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-8">
                 <StatusIcon success />
 
                 <div className="mt-5 text-center">
-                    <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                    <p className="text-xs font-bold uppercase tracking-wider text-primary">
                         Fluxo concluído
                     </p>
 
@@ -352,24 +352,24 @@ function PublicationVerificationFlow() {
                         Seu anúncio foi salvo no protótipo!
                     </h1>
 
-                    <p role="status" className="mt-3 text-sm leading-7 text-slate-600">
+                    <p role="status" className="mt-3 text-sm leading-7 text-foreground-secondary">
                         A verificação foi simulada. O anúncio está salvo somente neste
                         navegador e não foi publicado para outras pessoas.
                     </p>
                 </div>
 
-                <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <div className="mt-6 rounded-xl border border-border bg-surface-subtle p-4">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-foreground-muted">
                         Seu bico
                     </p>
 
                     <h2 className="mt-2 font-bold">{draft.title}</h2>
 
-                    <p className="mt-2 text-sm text-slate-600">
+                    <p className="mt-2 text-sm text-foreground-secondary">
                         {draft.neighborhood} · {draft.city}
                     </p>
 
-                    <p className="mt-2 text-sm font-semibold text-emerald-800">
+                    <p className="mt-2 text-sm font-semibold text-primary-soft-foreground">
                         {new Intl.NumberFormat("pt-BR", {
                             style: "currency",
                             currency: "BRL",
@@ -388,7 +388,7 @@ function PublicationVerificationFlow() {
 
                 <Link
                     href="/"
-                    className="mt-3 flex min-h-11 items-center justify-center text-sm font-semibold text-slate-600 hover:text-emerald-700"
+                    className="mt-3 flex min-h-11 items-center justify-center text-sm font-semibold text-foreground-secondary hover:text-primary focus-visible:outline-focus"
                 >
                     Voltar para o início
                 </Link>
@@ -400,7 +400,7 @@ function PublicationVerificationFlow() {
         <>
             <Link
                 href="/publicar"
-                className="mb-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-600 hover:text-emerald-700"
+                className="mb-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground-secondary hover:text-primary focus-visible:outline-focus"
             >
                 <Icon name="arrow" className="h-4 w-4 rotate-180" />
                 Voltar ao anúncio
@@ -410,8 +410,8 @@ function PublicationVerificationFlow() {
                 aria-label="Etapas da publicação"
                 className="mb-6 grid grid-cols-2 gap-3"
             >
-                <li className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 text-sm font-medium text-slate-600">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-xs font-bold text-emerald-700">
+                <li className="flex items-center gap-3 rounded-xl border border-border bg-surface p-3 text-sm font-medium text-foreground-secondary">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-success-soft text-xs font-bold text-success-foreground">
                         ✓
                     </span>
                     Detalhes do bico
@@ -419,16 +419,16 @@ function PublicationVerificationFlow() {
 
                 <li
                     aria-current="step"
-                    className="flex items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm font-semibold text-emerald-800"
+                    className="flex items-center gap-3 rounded-xl border border-primary-border bg-primary-soft p-3 text-sm font-semibold text-primary-soft-foreground"
                 >
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-xs text-white">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs text-primary-foreground">
                         2
                     </span>
                     Verificar telefone
                 </li>
             </ol>
 
-            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <section className="rounded-2xl border border-border bg-surface p-6 shadow-sm sm:p-8">
                 <StatusIcon />
 
                 <div className="mt-5 text-center">
@@ -436,7 +436,7 @@ function PublicationVerificationFlow() {
                         Confirme seu telefone
                     </h1>
 
-                    <p className="mt-3 text-sm leading-7 text-slate-600">
+                    <p className="mt-3 text-sm leading-7 text-foreground-secondary">
                         Este é o número que será usado para receber o contato dos
                         interessados:
                     </p>
@@ -447,22 +447,22 @@ function PublicationVerificationFlow() {
 
                     <Link
                         href="/publicar#whatsapp"
-                        className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-emerald-700 hover:underline"
+                        className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline focus-visible:outline-focus"
                     >
                         Corrigir telefone
                     </Link>
                 </div>
 
-                <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-center">
-                    <p className="text-sm font-bold text-amber-950">
+                <div className="mt-4 rounded-xl border border-warning-border bg-warning-soft p-4 text-center">
+                    <p className="text-sm font-bold text-warning-foreground">
                         Código de demonstração
                     </p>
 
-                    <p className="mt-2 font-mono text-2xl font-bold tracking-[0.3em] text-amber-950">
+                    <p className="mt-2 font-mono text-2xl font-bold tracking-[0.3em] text-warning-foreground">
                         {DEMO_CODE}
                     </p>
 
-                    <p className="mt-2 text-xs leading-6 text-amber-900">
+                    <p className="mt-2 text-xs leading-6 text-warning-foreground">
                         Nenhum SMS ou WhatsApp foi enviado. Use esse código para testar
                         a próxima etapa.
                     </p>
@@ -499,11 +499,11 @@ function PublicationVerificationFlow() {
                         aria-describedby={
                             error ? "code-help code-error" : "code-help"
                         }
-                        className={`min-h-16 w-full rounded-xl border bg-white px-4 py-4 text-center font-mono text-2xl tracking-[0.35em] text-slate-900 outline-none transition placeholder:text-slate-300 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 ${error ? "border-red-400" : "border-slate-200"
+                        className={`min-h-16 w-full rounded-xl border bg-surface px-4 py-4 text-center font-mono text-2xl tracking-[0.35em] text-foreground outline-none transition placeholder:text-foreground-muted focus:ring-4 ${error ? "border-danger focus:border-danger focus:ring-danger/10" : "border-border focus:border-focus focus:ring-focus/10"
                             }`}
                     />
 
-                    <p id="code-help" className="mt-2 text-xs leading-6 text-slate-500">
+                    <p id="code-help" className="mt-2 text-xs leading-6 text-foreground-muted">
                         Você pode digitar ou colar o código completo.
                     </p>
 
@@ -511,7 +511,7 @@ function PublicationVerificationFlow() {
                         <p
                             id="code-error"
                             role="alert"
-                            className="mt-3 text-sm leading-6 text-red-700"
+                            className="mt-3 text-sm leading-6 text-danger-soft-foreground"
                         >
                             {error}
                         </p>
@@ -529,8 +529,8 @@ function PublicationVerificationFlow() {
                     </button>
                 </form>
 
-                <div className="mt-5 border-t border-slate-100 pt-5 text-center">
-                    <p className="text-sm text-slate-500">
+                <div className="mt-5 border-t border-border-subtle pt-5 text-center">
+                    <p className="text-sm text-foreground-muted">
                         Quer testar o reenvio?
                     </p>
 
@@ -538,20 +538,20 @@ function PublicationVerificationFlow() {
                         type="button"
                         disabled={countdown > 0 || submitting}
                         onClick={resendCode}
-                        className="mt-1 min-h-11 cursor-pointer px-3 text-sm font-semibold text-emerald-700 hover:underline disabled:cursor-not-allowed disabled:text-slate-400 disabled:no-underline"
+                        className="mt-1 min-h-11 cursor-pointer px-3 text-sm font-semibold text-primary hover:underline disabled:cursor-not-allowed disabled:text-foreground-muted disabled:no-underline focus-visible:outline-focus"
                     >
                         {countdown > 0
                             ? `Simular reenvio em ${countdown}s`
                             : "Simular reenvio do código"}
                     </button>
 
-                    <p role="status" className="mt-2 text-sm leading-6 text-slate-600">
+                    <p role="status" className="mt-2 text-sm leading-6 text-foreground-secondary">
                         {notice}
                     </p>
                 </div>
             </section>
 
-            <p className="mt-5 px-2 text-center text-xs leading-6 text-slate-500">
+            <p className="mt-5 px-2 text-center text-xs leading-6 text-foreground-muted">
                 Na versão real, a verificação confirma somente o controle do número,
                 não a identidade ou a confiabilidade do anunciante.
             </p>

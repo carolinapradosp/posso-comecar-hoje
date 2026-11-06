@@ -35,9 +35,9 @@ const INITIAL_FILTERS: Filters = {
 
 const CARDS_PER_PAGE = 12;
 const PAGE_BUTTON_CLASS =
-  "min-h-11 min-w-11 rounded-xl border px-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700";
+  "min-h-11 min-w-11 rounded-xl border px-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 const PAGE_CONTROL_CLASS =
-  PAGE_BUTTON_CLASS + " border-slate-200 bg-white text-slate-700 enabled:hover:border-emerald-600 disabled:cursor-not-allowed disabled:opacity-50";
+  PAGE_BUTTON_CLASS + " border-border bg-surface text-foreground-secondary enabled:hover:border-primary disabled:cursor-not-allowed disabled:opacity-50";
 
 const STORAGE_KEY = "posso-comecar-hoje:filters";
 
@@ -111,7 +111,7 @@ function LoadingContent() {
       aria-busy="true"
       className="mx-auto w-full max-w-6xl flex-1 px-4 py-12 sm:px-6"
     >
-      <p role="status" className="text-sm text-slate-600">
+      <p role="status" className="text-sm text-foreground-secondary">
         Carregando oportunidades...
       </p>
 
@@ -122,7 +122,7 @@ function LoadingContent() {
         {[1, 2, 3].map((item) => (
           <div
             key={item}
-            className="h-80 animate-pulse rounded-2xl border border-slate-200 bg-slate-100 motion-reduce:animate-none"
+            className="h-80 animate-pulse rounded-2xl border border-border bg-surface-muted motion-reduce:animate-none"
           />
         ))}
       </div>
@@ -138,10 +138,10 @@ export default function HomePage() {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f7f8fa] font-sans text-slate-900">
+    <div className="flex min-h-screen flex-col bg-background font-sans text-foreground">
       <a
         href="#oportunidades"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-4"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:p-4"
       >
         Pular para oportunidades
       </a>
@@ -255,12 +255,12 @@ function HomeContent() {
     filters.dateFilter !== "all";
 
   const inputClass =
-    "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10";
+    "w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-foreground outline-none transition focus:border-focus focus:ring-4 focus:ring-focus/10";
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-16 pt-8 sm:px-6 sm:pt-12">
       <section aria-labelledby="page-title">
-        <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">
+        <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-primary">
           Trabalho pontual. Contato direto.
         </p>
 
@@ -269,15 +269,15 @@ function HomeContent() {
           className="max-w-2xl text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl"
         >
           Seu próximo bico
-          <span className="text-emerald-700"> começa aqui.</span>
+          <span className="text-primary"> começa aqui.</span>
         </h1>
 
-        <p className="mt-4 max-w-xl text-sm leading-6 text-slate-600 sm:text-base">
+        <p className="mt-4 max-w-xl text-sm leading-6 text-foreground-secondary sm:text-base">
           Encontre oportunidades na sua região e combine os detalhes com quem
           precisa de ajuda. Sem currículo e sem cadastro.
         </p>
 
-        <div className="mt-7 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <div className="mt-7 rounded-2xl border border-border bg-surface p-4 shadow-sm sm:p-5">
           <div className="grid gap-4 md:grid-cols-[1.5fr_1fr_1fr]">
             <div>
               <label
@@ -288,7 +288,7 @@ function HomeContent() {
               </label>
 
               <div className="relative">
-                <span className="pointer-events-none absolute left-3.5 top-3.5 text-slate-400">
+                <span className="pointer-events-none absolute left-3.5 top-3.5 text-foreground-muted">
                   <Icon name="search" />
                 </span>
 
@@ -358,8 +358,8 @@ function HomeContent() {
             </div>
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
-            <span className="mr-1 text-sm font-medium text-slate-500">
+          <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-border-subtle pt-4">
+            <span className="mr-1 text-sm font-medium text-foreground-muted">
               Quando?
             </span>
 
@@ -370,8 +370,8 @@ function HomeContent() {
                 aria-pressed={filters.dateFilter === value}
                 onClick={() => updateFilter("dateFilter", value)}
                 className={`min-h-11 cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition ${filters.dateFilter === value
-                  ? "border-emerald-700 bg-emerald-700 text-white"
-                  : "border-slate-200 bg-white text-slate-600 hover:border-emerald-300 hover:bg-emerald-50"
+                  ? "border-primary bg-primary text-primary-foreground"
+                  : "border-border bg-surface text-foreground-secondary hover:border-primary-border hover:bg-primary-soft"
                   }`}
               >
                 {label}
@@ -400,7 +400,7 @@ function HomeContent() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="min-h-11 cursor-pointer px-2 text-sm font-semibold text-emerald-700 hover:underline sm:ml-auto"
+                className="min-h-11 cursor-pointer px-2 text-sm font-semibold text-primary hover:underline sm:ml-auto focus-visible:outline-focus"
               >
                 Limpar filtros
               </button>
@@ -429,7 +429,7 @@ function HomeContent() {
             <p
               role="status"
               aria-live="polite"
-              className="mt-1 text-sm text-slate-500"
+              className="mt-1 text-sm text-foreground-muted"
             >
               {totalPages > 1 && `Exibindo ${startIndex + 1} a ${startIndex + pageResults.length} de `}
               {results.length}{" "}
@@ -439,14 +439,14 @@ function HomeContent() {
             </p>
           </div>
 
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-foreground-muted">
             Ordenados por data e horário
           </span>
         </div>
 
         {results.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
+          <div className="rounded-2xl border border-dashed border-border-strong bg-surface px-6 py-14 text-center">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-soft text-primary">
               <Icon name="search" className="h-6 w-6" />
             </span>
 
@@ -454,14 +454,14 @@ function HomeContent() {
               Nenhum bico encontrado por aqui
             </h3>
 
-            <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500">
+            <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-foreground-muted">
               Tente outra cidade, altere a data ou use uma busca mais ampla.
             </p>
 
             <button
               type="button"
               onClick={clearFilters}
-              className="mt-5 min-h-11 cursor-pointer rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800"
+              className="mt-5 min-h-11 cursor-pointer rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-hover focus-visible:outline-focus"
             >
               Ver todos os exemplos
             </button>
@@ -504,7 +504,7 @@ function HomeContent() {
                   aria-current={active ? "page" : undefined}
                   onClick={() => goToPage(number)}
                   className={active
-                    ? `${PAGE_BUTTON_CLASS} border-emerald-700 bg-emerald-700 text-white`
+                    ? `${PAGE_BUTTON_CLASS} border-primary bg-primary text-primary-foreground`
                     : PAGE_CONTROL_CLASS}
                 >
                   {number}
@@ -524,15 +524,15 @@ function HomeContent() {
         )}
       </section>
 
-      <aside className="mt-8 flex items-start gap-3 rounded-xl border border-emerald-100 bg-emerald-50/70 p-4">
+      <aside className="mt-8 flex items-start gap-3 rounded-xl border border-primary-border bg-primary-soft/70 p-4">
         <span
           aria-hidden="true"
-          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-800"
+          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-soft-hover text-sm font-bold text-primary-soft-foreground"
         >
           !
         </span>
 
-        <p className="text-sm leading-6 text-emerald-900">
+        <p className="text-sm leading-6 text-primary-soft-foreground">
           <strong>Não faça pagamentos para se candidatar.</strong> Combine
           atividades, horários e pagamento diretamente com o anunciante.
         </p>

@@ -37,10 +37,10 @@ const STATUS_LABELS: Record<OpportunityStatus, string> = {
 };
 
 const STATUS_CLASSES: Record<OpportunityStatus, string> = {
-    open: "bg-emerald-50 text-emerald-800",
-    filled: "bg-blue-50 text-blue-800",
-    cancelled: "bg-rose-50 text-rose-800",
-    expired: "bg-slate-100 text-slate-600",
+    open: "bg-success-soft text-success-foreground",
+    filled: "bg-info-soft text-info-foreground",
+    cancelled: "bg-danger-soft text-danger-soft-foreground",
+    expired: "bg-surface-muted text-foreground-secondary",
 };
 
 const FILTERS: { value: Filter; label: string }[] = [
@@ -52,13 +52,13 @@ const FILTERS: { value: Filter; label: string }[] = [
 ];
 
 const PRIMARY_BUTTON =
-    "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-3 text-sm font-bold text-white transition hover:bg-emerald-800";
+    "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-hover focus-visible:outline-focus";
 
 const SECONDARY_BUTTON =
-    "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50";
+    "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-foreground-secondary transition hover:border-border-strong hover:bg-surface-subtle focus-visible:outline-focus";
 
 const DANGER_BUTTON =
-    "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-red-700 px-4 py-3 text-sm font-bold text-white transition hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-700";
+    "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-danger px-4 py-3 text-sm font-bold text-danger-foreground transition hover:bg-danger-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus";
 
 const ACTION_CONTENT: Record<
     PendingAction["type"],
@@ -168,7 +168,7 @@ export default function MyAdvertisementsPage() {
     );
 
     return (
-        <div className="flex min-h-screen flex-col bg-[#f7f8fa] font-sans text-slate-900">
+        <div className="flex min-h-screen flex-col bg-background font-sans text-foreground">
 
             <Header />
 
@@ -177,12 +177,12 @@ export default function MyAdvertisementsPage() {
                     <MyAdvertisementsContent />
                 ) : (
                     <div aria-busy="true">
-                        <p role="status" className="text-sm text-slate-600">
+                        <p role="status" className="text-sm text-foreground-secondary">
                             Carregando seus anúncios...
                         </p>
                         <div
                             aria-hidden="true"
-                            className="mt-6 h-64 animate-pulse rounded-2xl bg-slate-100 motion-reduce:animate-none"
+                            className="mt-6 h-64 animate-pulse rounded-2xl bg-surface-muted motion-reduce:animate-none"
                         />
                     </div>
                 )}
@@ -393,8 +393,8 @@ function MyAdvertisementsContent() {
 
     if (!session) {
         return (
-            <section className="mx-auto max-w-lg rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-8">
-                <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+            <section className="mx-auto max-w-lg rounded-2xl border border-border bg-surface p-6 text-center shadow-sm sm:p-8">
+                <p className="text-xs font-bold uppercase tracking-wider text-primary">
                     Área do anunciante
                 </p>
 
@@ -402,7 +402,7 @@ function MyAdvertisementsContent() {
                     Acesse seus anúncios.
                 </h1>
 
-                <p className="mt-4 text-sm leading-7 text-slate-600">
+                <p className="mt-4 text-sm leading-7 text-foreground-secondary">
                     Informe o WhatsApp usado na publicação para consultar e gerenciar
                     seus bicos.
                 </p>
@@ -414,7 +414,7 @@ function MyAdvertisementsContent() {
 
                 <Link
                     href="/"
-                    className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-slate-600 hover:text-emerald-700"
+                    className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-foreground-secondary hover:text-primary focus-visible:outline-focus"
                 >
                     Voltar para os bicos
                 </Link>
@@ -426,7 +426,7 @@ function MyAdvertisementsContent() {
         <>
             <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                    <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                    <p className="text-xs font-bold uppercase tracking-wider text-primary">
                         Área do anunciante
                     </p>
 
@@ -434,13 +434,13 @@ function MyAdvertisementsContent() {
                         Meus anúncios
                     </h1>
 
-                    <p className="mt-3 text-sm leading-6 text-slate-600">
+                    <p className="mt-3 text-sm leading-6 text-foreground-secondary">
                         Acompanhe seus bicos e avise quando encontrar alguém.
                     </p>
                 </div>
 
-                <div className="rounded-xl border border-slate-200 bg-white px-4 py-3">
-                    <p className="text-xs text-slate-500">Acesso demonstrativo</p>
+                <div className="rounded-xl border border-border bg-surface px-4 py-3">
+                    <p className="text-xs text-foreground-muted">Acesso demonstrativo</p>
                     <p className="mt-1 text-sm font-semibold">
                         {formatPhone(session.phone)}
                     </p>
@@ -448,7 +448,7 @@ function MyAdvertisementsContent() {
                     <button
                         type="button"
                         onClick={signOut}
-                        className="mt-1 min-h-11 cursor-pointer text-sm font-semibold text-slate-500 hover:text-red-700"
+                        className="mt-1 min-h-11 cursor-pointer text-sm font-semibold text-foreground-muted hover:text-danger-soft-foreground focus-visible:outline-focus"
                     >
                         Sair
                     </button>
@@ -463,9 +463,9 @@ function MyAdvertisementsContent() {
                 ].map((item) => (
                     <div
                         key={item.label}
-                        className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5"
+                        className="rounded-2xl border border-border bg-surface p-4 sm:p-5"
                     >
-                        <p className="text-xs font-medium text-slate-500 sm:text-sm">
+                        <p className="text-xs font-medium text-foreground-muted sm:text-sm">
                             {item.label}
                         </p>
                         <p className="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
@@ -486,8 +486,8 @@ function MyAdvertisementsContent() {
                         aria-pressed={filter === item.value}
                         onClick={() => setFilter(item.value)}
                         className={`min-h-11 cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition ${filter === item.value
-                            ? "border-emerald-700 bg-emerald-700 text-white"
-                            : "border-slate-200 bg-white text-slate-600 hover:border-emerald-300"
+                            ? "border-primary bg-primary text-primary-foreground"
+                            : "border-border bg-surface text-foreground-secondary hover:border-primary-border focus-visible:outline-focus"
                             }`}
                     >
                         {item.label}
@@ -498,14 +498,14 @@ function MyAdvertisementsContent() {
                 ))}
             </div>
 
-            <p role="status" className="mt-4 text-sm leading-6 text-emerald-800">
+            <p role="status" className="mt-4 text-sm leading-6 text-success-foreground">
                 {notice}
             </p>
 
             {data.error ? (
                 <div
                     role="alert"
-                    className="mt-4 rounded-xl border border-red-200 bg-red-50 p-5 text-sm leading-6 text-red-800"
+                    className="mt-4 rounded-xl border border-danger-border bg-danger-soft p-5 text-sm leading-6 text-danger-soft-foreground"
                 >
                     <p>{data.error}</p>
                     <button
@@ -517,14 +517,14 @@ function MyAdvertisementsContent() {
                     </button>
                 </div>
             ) : visibleOpportunities.length === 0 ? (
-                <section className="mt-4 rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
+                <section className="mt-4 rounded-2xl border border-dashed border-border-strong bg-surface px-6 py-14 text-center">
                     <h2 className="text-xl font-bold">
                         {myOpportunities.length === 0
                             ? "Seu primeiro bico começa aqui."
                             : "Nenhum anúncio com esse filtro."}
                     </h2>
 
-                    <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-slate-500">
+                    <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-foreground-muted">
                         {myOpportunities.length === 0
                             ? "Ainda não há anúncios locais para esse telefone. Publique um bico usando o mesmo número deste acesso."
                             : "Escolha outra situação para consultar seus anúncios."}
@@ -556,7 +556,7 @@ function MyAdvertisementsContent() {
                         return (
                             <article
                                 key={opportunity.id}
-                                className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+                                className="rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-6"
                             >
                                 <div className="flex flex-wrap items-start justify-between gap-4">
                                     <div>
@@ -567,7 +567,7 @@ function MyAdvertisementsContent() {
                                                 {STATUS_LABELS[status]}
                                             </span>
 
-                                            <span className="text-xs text-slate-500">
+                                            <span className="text-xs text-foreground-muted">
                                                 {opportunity.category}
                                             </span>
                                         </div>
@@ -576,22 +576,22 @@ function MyAdvertisementsContent() {
                                             {opportunity.title}
                                         </h2>
 
-                                        <p className="mt-2 text-sm text-slate-500">
+                                        <p className="mt-2 text-sm text-foreground-muted">
                                             {opportunity.neighborhood} · {opportunity.city}
                                         </p>
                                     </div>
 
                                     <div>
-                                        <p className="text-xl font-extrabold text-emerald-800">
+                                        <p className="text-xl font-extrabold text-primary-soft-foreground">
                                             {formatCurrency(opportunity.value)}
                                         </p>
-                                        <p className="mt-1 text-xs text-slate-500">
+                                        <p className="mt-1 text-xs text-foreground-muted">
                                             {opportunity.unit}
                                         </p>
                                     </div>
                                 </div>
 
-                                <p className="mt-4 text-sm leading-6 text-slate-600">
+                                <p className="mt-4 text-sm leading-6 text-foreground-secondary">
                                     <span className="font-semibold">
                                         {formatDate(opportunity.date)}
                                     </span>
@@ -601,19 +601,19 @@ function MyAdvertisementsContent() {
                                 </p>
 
                                 {opportunity.description && (
-                                    <p className="mt-3 line-clamp-2 text-sm leading-6 text-slate-500">
+                                    <p className="mt-3 line-clamp-2 text-sm leading-6 text-foreground-muted">
                                         {opportunity.description}
                                     </p>
                                 )}
 
                                 {status === "expired" && (
-                                    <p className="mt-4 rounded-lg bg-slate-50 p-3 text-xs leading-6 text-slate-600">
+                                    <p className="mt-4 rounded-lg bg-surface-subtle p-3 text-xs leading-6 text-foreground-secondary">
                                         O horário de início já passou. Você pode duplicar este
                                         anúncio para uma nova data.
                                     </p>
                                 )}
 
-                                <div className="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+                                <div className="mt-5 flex flex-wrap gap-2 border-t border-border-subtle pt-4">
                                     {isOpen && (
                                         <>
                                             <Link
@@ -645,7 +645,7 @@ function MyAdvertisementsContent() {
                                         <button
                                             type="button"
                                             onClick={() => openAction("cancelled", opportunity)}
-                                            className="min-h-11 cursor-pointer rounded-xl px-4 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-50 sm:ml-auto"
+                                            className="min-h-11 cursor-pointer rounded-xl px-4 py-2 text-sm font-semibold text-danger-soft-foreground transition hover:bg-danger-soft sm:ml-auto focus-visible:outline-focus"
                                         >
                                             Cancelar anúncio
                                         </button>
@@ -655,7 +655,7 @@ function MyAdvertisementsContent() {
                                         type="button"
                                         onClick={() => openAction("delete", opportunity)}
                                         aria-label={`Excluir anúncio: ${opportunity.title}`}
-                                        className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-red-200 px-4 py-2 text-sm font-semibold text-red-700 transition hover:border-red-300 hover:bg-red-50"
+                                        className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-danger-border px-4 py-2 text-sm font-semibold text-danger-soft-foreground transition hover:border-danger hover:bg-danger-soft focus-visible:outline-focus"
                                     >
                                         <Icon name="delete" />
                                         Excluir
@@ -705,7 +705,7 @@ function MyAdvertisementsContent() {
                         {actionError && (
                             <p
                                 role="alert"
-                                className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm leading-6 text-red-800"
+                                className="mt-4 rounded-xl border border-danger-border bg-danger-soft p-3 text-sm leading-6 text-danger-soft-foreground"
                             >
                                 {actionError}
                             </p>

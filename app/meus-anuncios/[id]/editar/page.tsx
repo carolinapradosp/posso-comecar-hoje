@@ -26,7 +26,7 @@ type LoadResult =
     | { kind: "error" };
 
 const PRIMARY_BUTTON =
-    "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50";
+    "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-focus";
 
 
 function getStartTime(opportunity: LocalOpportunity) {
@@ -113,13 +113,13 @@ export default function EditOpportunityPage() {
                     aria-busy="true"
                     className="mx-auto max-w-3xl px-4 py-12 sm:px-6"
                 >
-                    <p role="status" className="text-sm text-slate-600">
+                    <p role="status" className="text-sm text-foreground-secondary">
                         Carregando edição do anúncio...
                     </p>
 
                     <div
                         aria-hidden="true"
-                        className="mt-6 h-96 animate-pulse rounded-2xl bg-slate-100 motion-reduce:animate-none"
+                        className="mt-6 h-96 animate-pulse rounded-2xl bg-surface-muted motion-reduce:animate-none"
                     />
                 </main>
             }
@@ -139,7 +139,7 @@ function EditOpportunityPageContent() {
     );
 
     return (
-        <div className="flex min-h-screen flex-col bg-[#f7f8fa] font-sans text-slate-900">
+        <div className="flex min-h-screen flex-col bg-background font-sans text-foreground">
 
             <Header />
 
@@ -148,12 +148,12 @@ function EditOpportunityPageContent() {
                     <EditLoader key={params.id} id={params.id} />
                 ) : (
                     <div aria-busy="true">
-                        <p role="status" className="text-sm text-slate-600">
+                        <p role="status" className="text-sm text-foreground-secondary">
                             Carregando anúncio...
                         </p>
                         <div
                             aria-hidden="true"
-                            className="mt-6 h-96 animate-pulse rounded-2xl bg-slate-100 motion-reduce:animate-none"
+                            className="mt-6 h-96 animate-pulse rounded-2xl bg-surface-muted motion-reduce:animate-none"
                         />
                     </div>
                 )}
@@ -198,12 +198,12 @@ function EditLoader({ id }: { id: string }) {
     const message = messages[result.kind];
 
     return (
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-8">
+        <section className="rounded-2xl border border-border bg-surface p-6 text-center shadow-sm sm:p-8">
             <h1 className="text-2xl font-extrabold tracking-tight">
                 {message.title}
             </h1>
 
-            <p className="mt-4 text-sm leading-7 text-slate-600">
+            <p className="mt-4 text-sm leading-7 text-foreground-secondary">
                 {message.text}
             </p>
 
@@ -219,7 +219,7 @@ function EditLoader({ id }: { id: string }) {
 
             <Link
                 href={result.kind === "login" ? "/acessar" : "/meus-anuncios"}
-                className="mt-5 flex min-h-11 items-center justify-center text-sm font-semibold text-emerald-700 hover:underline"
+                className="mt-5 flex min-h-11 items-center justify-center text-sm font-semibold text-primary hover:underline focus-visible:outline-focus"
             >
                 {result.kind === "login" ? "Acessar com meu telefone" : "Meus anúncios"}
             </Link>
@@ -357,19 +357,19 @@ function EditForm({
 
     if (saved) {
         return (
-            <section className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-8">
+            <section className="rounded-2xl border border-border bg-surface p-6 text-center shadow-sm sm:p-8">
                 <h1 className="text-2xl font-extrabold tracking-tight">
                     Alterações salvas!
                 </h1>
 
-                <p role="status" className="mt-3 text-sm leading-7 text-slate-600">
+                <p role="status" className="mt-3 text-sm leading-7 text-foreground-secondary">
                     O anúncio “{form.title.trim()}” foi atualizado neste navegador.
                 </p>
 
                 <button
                     type="button"
                     onClick={() => router.push("/meus-anuncios")}
-                    className="mt-6 inline-flex min-h-12 cursor-pointer items-center justify-center rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white hover:bg-emerald-800"
+                    className="mt-6 inline-flex min-h-12 cursor-pointer items-center justify-center rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground hover:bg-primary-hover focus-visible:outline-focus"
                 >
                     Voltar para meus anúncios
                 </button>
@@ -381,14 +381,14 @@ function EditForm({
         <>
             <Link
                 href="/meus-anuncios"
-                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-600 hover:text-emerald-700"
+                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground-secondary hover:text-primary focus-visible:outline-focus"
             >
                 <Icon name="arrow" className="h-4 w-4 rotate-180" />
                 Voltar para meus anúncios
             </Link>
 
             <div className="mb-7 mt-5">
-                <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                <p className="text-xs font-bold uppercase tracking-wider text-primary">
                     Gerenciar bico
                 </p>
 
@@ -396,7 +396,7 @@ function EditForm({
                     Editar anúncio
                 </h1>
 
-                <p className="mt-3 text-sm leading-7 text-slate-600">
+                <p className="mt-3 text-sm leading-7 text-foreground-secondary">
                     Atualize as informações e salve quando terminar.
                 </p>
             </div>
@@ -404,7 +404,7 @@ function EditForm({
             {expired && (
                 <p
                     role="alert"
-                    className="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-950"
+                    className="mb-5 rounded-xl border border-warning-border bg-warning-soft p-4 text-sm leading-7 text-warning-foreground"
                 >
                     O horário de início deste anúncio passou. Volte para Meus
                     anúncios e use “Duplicar” para criar um novo bico.

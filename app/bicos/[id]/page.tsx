@@ -78,13 +78,13 @@ export default function OpportunityPage() {
                     aria-busy="true"
                     className="mx-auto max-w-6xl px-4 py-12 sm:px-6"
                 >
-                    <p role="status" className="text-sm text-slate-600">
+                    <p role="status" className="text-sm text-foreground-secondary">
                         Carregando anúncio...
                     </p>
 
                     <div
                         aria-hidden="true"
-                        className="mt-6 h-80 animate-pulse rounded-2xl bg-slate-100 motion-reduce:animate-none"
+                        className="mt-6 h-80 animate-pulse rounded-2xl bg-surface-muted motion-reduce:animate-none"
                     />
                 </main>
             }
@@ -103,11 +103,11 @@ function OpportunityPageContent() {
 
     if (!opportunity) {
         return (
-            <div className="min-h-screen bg-[#f7f8fa] font-sans text-slate-900">
+            <div className="min-h-screen bg-background font-sans text-foreground">
                 <Header />
 
                 <main className="mx-auto max-w-xl px-4 py-20 text-center">
-                    <p className="text-sm font-bold text-emerald-700">
+                    <p className="text-sm font-bold text-primary">
                         Anúncio não encontrado
                     </p>
 
@@ -115,13 +115,13 @@ function OpportunityPageContent() {
                         Não encontramos esse bico.
                     </h1>
 
-                    <p className="mt-4 leading-7 text-slate-600">
+                    <p className="mt-4 leading-7 text-foreground-secondary">
                         Confira o link ou volte para a lista de oportunidades.
                     </p>
 
                     <Link
                         href="/"
-                        className="mt-7 inline-flex min-h-11 items-center justify-center rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white hover:bg-emerald-800"
+                        className="mt-7 inline-flex min-h-11 items-center justify-center rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground hover:bg-primary-hover focus-visible:outline-focus"
                     >
                         Buscar outros bicos
                     </Link>
@@ -167,10 +167,10 @@ function OpportunityDetails({
     const endsNextDay = opportunity.endTime < opportunity.startTime;
 
     const inputClass =
-        "w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-900 outline-none transition focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 sm:text-sm";
+        "w-full rounded-xl border border-border bg-surface px-4 py-3 text-base text-foreground outline-none transition focus:border-focus focus:ring-4 focus:ring-focus/10 sm:text-sm";
 
     const primaryButtonClass =
-        "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700";
+        "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus";
 
     function openInterest() {
         if (!isOpen) return;
@@ -323,13 +323,13 @@ function OpportunityDetails({
     }
 
     return (
-        <div className="min-h-screen bg-[#f7f8fa] font-sans text-slate-900">
+        <div className="min-h-screen bg-background font-sans text-foreground">
             <Header />
 
             <main className="mx-auto max-w-6xl px-4 pb-10 pt-6 sm:px-6 sm:pt-8">
                 <Link
                     href="/"
-                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-600 transition hover:text-emerald-700"
+                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground-secondary transition hover:text-primary focus-visible:outline-focus"
                 >
                     <Icon name="arrow" className="h-4 w-4 rotate-180" />
                     Voltar para os bicos
@@ -337,21 +337,21 @@ function OpportunityDetails({
 
                 <div className="mt-5 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
                     <div className="space-y-5">
-                        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+                        <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-8">
                             <div className="flex flex-wrap items-center gap-2">
-                                <span className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600">
+                                <span className="rounded-lg bg-surface-muted px-3 py-1.5 text-xs font-semibold text-foreground-secondary">
                                     {opportunity.category}
                                 </span>
 
                                 <span
                                     className={`inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-semibold ${isOpen
-                                        ? "bg-emerald-50 text-emerald-800"
-                                        : "bg-amber-50 text-amber-900"
+                                        ? "bg-success-soft text-success-foreground"
+                                        : "bg-warning-soft text-warning-foreground"
                                         }`}
                                 >
                                     <span
                                         aria-hidden="true"
-                                        className={`h-1.5 w-1.5 rounded-full ${isOpen ? "bg-emerald-600" : "bg-amber-600"
+                                        className={`h-1.5 w-1.5 rounded-full ${isOpen ? "bg-success-foreground" : "bg-warning-foreground"
                                             }`}
                                     />
                                     {STATUS_LABELS[status]}
@@ -362,7 +362,7 @@ function OpportunityDetails({
                                 {opportunity.title}
                             </h1>
 
-                            <p className="mt-3 flex items-start gap-2 text-sm leading-6 text-slate-500">
+                            <p className="mt-3 flex items-start gap-2 text-sm leading-6 text-foreground-muted">
                                 <Icon
                                     name="pin"
                                     className="mt-0.5 h-5 w-5 shrink-0"
@@ -370,12 +370,12 @@ function OpportunityDetails({
                                 {opportunity.neighborhood} · {opportunity.city}
                             </p>
 
-                            <div className="mt-6 rounded-xl border border-emerald-100 bg-emerald-50/70 p-5">
-                                <p className="text-xs font-semibold uppercase tracking-wider text-emerald-800">
+                            <div className="mt-6 rounded-xl border border-primary-border bg-primary-soft/70 p-5">
+                                <p className="text-xs font-semibold uppercase tracking-wider text-primary-soft-foreground">
                                     Valor anunciado
                                 </p>
 
-                                <p className="mt-2 text-3xl font-extrabold tracking-tight text-emerald-800">
+                                <p className="mt-2 text-3xl font-extrabold tracking-tight text-primary-soft-foreground">
                                     {formatCurrency(opportunity.value)}
                                     <span className="ml-2 text-sm font-medium tracking-normal">
                                         {opportunity.unit}
@@ -385,12 +385,12 @@ function OpportunityDetails({
 
                             <dl className="mt-6 grid gap-5 sm:grid-cols-2">
                                 <div className="flex gap-3">
-                                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
+                                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-muted text-foreground-muted">
                                         <Icon name="calendar" />
                                     </span>
 
                                     <div>
-                                        <dt className="text-xs font-medium text-slate-500">
+                                        <dt className="text-xs font-medium text-foreground-muted">
                                             Data
                                         </dt>
 
@@ -401,12 +401,12 @@ function OpportunityDetails({
                                 </div>
 
                                 <div className="flex gap-3">
-                                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-500">
+                                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-muted text-foreground-muted">
                                         <Icon name="clock" />
                                     </span>
 
                                     <div>
-                                        <dt className="text-xs font-medium text-slate-500">
+                                        <dt className="text-xs font-medium text-foreground-muted">
                                             Horário
                                         </dt>
 
@@ -414,7 +414,7 @@ function OpportunityDetails({
                                             {opportunity.startTime} às {opportunity.endTime}
 
                                             {endsNextDay && (
-                                                <span className="mt-1 block text-xs font-normal text-slate-500">
+                                                <span className="mt-1 block text-xs font-normal text-foreground-muted">
                                                     Término no dia seguinte
                                                 </span>
                                             )}
@@ -423,11 +423,11 @@ function OpportunityDetails({
                                 </div>
                             </dl>
 
-                            <div className="mt-7 flex flex-wrap gap-3 border-t border-slate-100 pt-5">
+                            <div className="mt-7 flex flex-wrap gap-3 border-t border-border-subtle pt-5">
                                 <button
                                     type="button"
                                     onClick={shareOpportunity}
-                                    className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+                                    className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-border px-4 py-2 text-sm font-semibold text-foreground-secondary transition hover:bg-surface-subtle focus-visible:outline-focus"
                                 >
                                     <Icon name="share" className="h-4 w-4" />
                                     Compartilhar
@@ -436,14 +436,14 @@ function OpportunityDetails({
                                 <button
                                     type="button"
                                     onClick={openReport}
-                                    className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-slate-500 transition hover:bg-slate-50 hover:text-red-700"
+                                    className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-foreground-muted transition hover:bg-surface-subtle hover:text-danger-soft-foreground focus-visible:outline-focus"
                                 >
                                     <Icon name="flag" className="h-4 w-4" />
                                     Denunciar
                                 </button>
                             </div>
 
-                            <p role="status" className="mt-2 text-sm text-slate-600">
+                            <p role="status" className="mt-2 text-sm text-foreground-secondary">
                                 {shareNotice}
                             </p>
 
@@ -458,25 +458,25 @@ function OpportunityDetails({
                             )}
                         </section>
 
-                        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8">
+                        <section className="rounded-2xl border border-border bg-surface p-5 sm:p-8">
                             <h2 className="text-lg font-bold">Sobre este bico</h2>
 
-                            <p className="mt-4 whitespace-pre-line text-sm leading-7 text-slate-600">
+                            <p className="mt-4 whitespace-pre-line text-sm leading-7 text-foreground-secondary">
                                 {opportunity.description}
                             </p>
 
-                            <div className="mt-7 border-t border-slate-100 pt-6">
+                            <div className="mt-7 border-t border-border-subtle pt-6">
                                 <h2 className="text-lg font-bold">Onde será?</h2>
 
-                                <p className="mt-3 flex items-start gap-2 text-sm leading-6 text-slate-600">
+                                <p className="mt-3 flex items-start gap-2 text-sm leading-6 text-foreground-secondary">
                                     <Icon
                                         name="pin"
-                                        className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700"
+                                        className="mt-0.5 h-5 w-5 shrink-0 text-primary"
                                     />
                                     {opportunity.neighborhood} · {opportunity.city}
                                 </p>
 
-                                <p className="mt-2 text-sm leading-6 text-slate-500">
+                                <p className="mt-2 text-sm leading-6 text-foreground-muted">
                                     O endereço exato pode ser combinado diretamente com o
                                     anunciante.
                                 </p>
@@ -485,32 +485,32 @@ function OpportunityDetails({
                     </div>
 
                     <aside className="space-y-5 lg:sticky lg:top-6">
-                        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        <section className="rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-6">
+                            <p className="text-xs font-semibold uppercase tracking-wider text-foreground-muted">
                                 Anunciado por
                             </p>
 
                             <div className="mt-4 flex items-center gap-3">
-                                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-lg font-bold text-emerald-800">
+                                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary-soft-hover text-lg font-bold text-primary-soft-foreground">
                                     {opportunity.advertiser.charAt(0).toUpperCase()}
                                 </span>
 
                                 <div>
                                     <h2 className="font-bold">{opportunity.advertiser}</h2>
-                                    <p className="mt-1 text-xs text-slate-500">
+                                    <p className="mt-1 text-xs text-foreground-muted">
                                         Anunciante fictício
                                     </p>
                                 </div>
                             </div>
 
-                            <div className="mt-6 border-t border-slate-100 pt-5">
+                            <div className="mt-6 border-t border-border-subtle pt-5">
                                 {isOpen ? (
                                     <>
                                         <h3 className="font-bold">
                                             Esse bico combina com você?
                                         </h3>
 
-                                        <p className="mt-2 text-sm leading-6 text-slate-500">
+                                        <p className="mt-2 text-sm leading-6 text-foreground-muted">
                                             Informe seu nome e converse com o anunciante pelo
                                             WhatsApp. Não precisa criar uma conta.
                                         </p>
@@ -524,7 +524,7 @@ function OpportunityDetails({
                                             Tenho interesse
                                         </button>
 
-                                        <p className="mt-3 text-center text-xs leading-5 text-slate-500">
+                                        <p className="mt-3 text-center text-xs leading-5 text-foreground-muted">
                                             A mensagem será preenchida para você confirmar o
                                             envio no WhatsApp.
                                         </p>
@@ -533,7 +533,7 @@ function OpportunityDetails({
                                     <>
                                         <h3 className="font-bold">{STATUS_LABELS[status]}</h3>
 
-                                        <p className="mt-2 text-sm leading-6 text-slate-500">
+                                        <p className="mt-2 text-sm leading-6 text-foreground-muted">
                                             {CLOSED_MESSAGES[status]}
                                         </p>
 
@@ -548,12 +548,12 @@ function OpportunityDetails({
                             </div>
                         </section>
 
-                        <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
-                            <h2 className="text-sm font-bold text-amber-950">
+                        <section className="rounded-2xl border border-warning-border bg-warning-soft p-5">
+                            <h2 className="text-sm font-bold text-warning-foreground">
                                 Combine com cuidado
                             </h2>
 
-                            <ul className="mt-3 space-y-3 text-sm leading-6 text-amber-950">
+                            <ul className="mt-3 space-y-3 text-sm leading-6 text-warning-foreground">
                                 <li>Não faça pagamentos para se candidatar.</li>
                                 <li>
                                     Confirme atividades, horários, valor e forma de pagamento.
@@ -569,7 +569,7 @@ function OpportunityDetails({
 
                 <Link
                     href="/"
-                    className="mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-emerald-700 hover:underline"
+                    className="mt-8 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline focus-visible:outline-focus"
                 >
                     Ver outros bicos
                     <Icon name="arrow" className="h-4 w-4" />
@@ -579,13 +579,13 @@ function OpportunityDetails({
             <Footer />
 
             {isOpen && (
-                <div className="sticky bottom-0 z-20 border-t border-slate-200 bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-lg lg:hidden">
+                <div className="sticky bottom-0 z-20 border-t border-border bg-surface p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-lg lg:hidden">
                     <div className="mx-auto flex max-w-6xl items-center gap-4">
                         <div className="shrink-0">
-                            <p className="text-lg font-extrabold text-emerald-800">
+                            <p className="text-lg font-extrabold text-primary-soft-foreground">
                                 {formatCurrency(opportunity.value)}
                             </p>
-                            <p className="text-xs text-slate-500">
+                            <p className="text-xs text-foreground-muted">
                                 {opportunity.unit}
                             </p>
                         </div>
@@ -642,7 +642,7 @@ function OpportunityDetails({
 
                     <p
                         id="name-help"
-                        className="mt-2 text-sm leading-6 text-slate-500"
+                        className="mt-2 text-sm leading-6 text-foreground-muted"
                     >
                         Seu nome será incluído na mensagem para o anunciante.
                     </p>
@@ -651,7 +651,7 @@ function OpportunityDetails({
                         <p
                             id="name-error"
                             role="alert"
-                            className="mt-2 text-sm text-red-700"
+                            className="mt-2 text-sm text-danger-soft-foreground"
                         >
                             {nameError}
                         </p>
@@ -660,7 +660,7 @@ function OpportunityDetails({
                     {contactError && (
                         <p
                             role="alert"
-                            className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm leading-6 text-red-800"
+                            className="mt-4 rounded-xl border border-danger-border bg-danger-soft p-3 text-sm leading-6 text-danger-soft-foreground"
                         >
                             {contactError}
                         </p>
@@ -674,7 +674,7 @@ function OpportunityDetails({
                         <Icon name="arrow" className="h-4 w-4" />
                     </button>
 
-                    <p className="mt-3 text-center text-xs leading-5 text-slate-500">
+                    <p className="mt-3 text-center text-xs leading-5 text-foreground-muted">
                         O WhatsApp será aberto com a mensagem preenchida. Você
                         poderá editar o texto e confirmar o envio por lá.
                     </p>
@@ -688,13 +688,13 @@ function OpportunityDetails({
             >
                 {reportSubmitted ? (
                     <div className="mt-5">
-                        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-success-soft text-success-foreground">
                             <Icon name="check" className="h-6 w-6" />
                         </span>
 
                         <p
                             role="status"
-                            className="mt-4 text-sm leading-7 text-slate-600"
+                            className="mt-4 text-sm leading-7 text-foreground-secondary"
                         >
                             O fluxo de denúncia foi testado. Nenhuma denúncia foi
                             enviada ou armazenada nesta versão.
@@ -710,7 +710,7 @@ function OpportunityDetails({
                     </div>
                 ) : (
                     <form onSubmit={submitReport} className="mt-4">
-                        <p className="text-sm leading-6 text-slate-500">
+                        <p className="text-sm leading-6 text-foreground-muted">
                             Conte o que chamou sua atenção neste anúncio.
                         </p>
 
@@ -745,7 +745,7 @@ function OpportunityDetails({
                             className="mb-2 mt-5 block text-sm font-semibold"
                         >
                             Observação{" "}
-                            <span className="font-normal text-slate-500">
+                            <span className="font-normal text-foreground-muted">
                                 (opcional)
                             </span>
                         </label>
@@ -769,7 +769,7 @@ function OpportunityDetails({
                             Simular envio da denúncia
                         </button>
 
-                        <p className="mt-3 text-center text-xs leading-5 text-slate-500">
+                        <p className="mt-3 text-center text-xs leading-5 text-foreground-muted">
                             Nesta etapa, as informações não serão enviadas.
                         </p>
                     </form>

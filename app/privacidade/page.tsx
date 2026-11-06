@@ -1,3 +1,4 @@
+// app\privacidade\page.tsx
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Icon from "@/components/Icon";
@@ -147,10 +148,10 @@ const STORAGE_ITEMS = [
 
 export default function PrivacyPage() {
     return (
-        <div className="flex min-h-screen flex-col bg-[#f7f8fa] font-sans text-slate-900">
+        <div className="flex min-h-screen flex-col bg-background font-sans text-foreground">
             <a
                 href="#aviso"
-                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-4"
+                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:p-4"
             >
                 Pular para o aviso de privacidade
             </a>
@@ -161,14 +162,14 @@ export default function PrivacyPage() {
             <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-14 pt-6 sm:px-6 sm:pt-8">
                 <Link
                     href="/"
-                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-600 hover:text-emerald-700"
+                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground-secondary hover:text-primary focus-visible:outline-focus"
                 >
                     <Icon name="arrow" className="h-4 w-4 rotate-180" />
                     Voltar para os bicos
                 </Link>
 
                 <div className="mb-8 mt-5">
-                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
                         Suas informações
                     </p>
 
@@ -176,19 +177,19 @@ export default function PrivacyPage() {
                         Aviso de privacidade
                     </h1>
 
-                    <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
+                    <p className="mt-4 max-w-2xl text-sm leading-7 text-foreground-secondary sm:text-base">
                         Veja quais informações são utilizadas, onde ficam guardadas
                         e como controlar os dados durante os testes.
                     </p>
 
-                    <p className="mt-4 text-xs text-slate-500">
+                    <p className="mt-4 text-xs text-foreground-muted">
                         Versão 0.1 — protótipo · Atualização:{" "}
                         <time dateTime="2026-11-05">5 de novembro de 2026</time>
                     </p>
                 </div>
 
                 <div className="grid items-start gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
-                    <aside className="rounded-2xl border border-slate-200 bg-white p-5 lg:sticky lg:top-6">
+                    <aside className="rounded-2xl border border-border bg-surface p-5 lg:sticky lg:top-6">
                         <h2 className="text-sm font-bold">Nesta página</h2>
 
                         <nav aria-label="Índice do aviso de privacidade" className="mt-3">
@@ -197,7 +198,7 @@ export default function PrivacyPage() {
                                     <li key={section.id}>
                                         <a
                                             href={`#${section.id}`}
-                                            className="block rounded-lg px-3 py-2.5 text-sm leading-5 text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-800"
+                                            className="block rounded-lg px-3 py-2.5 text-sm leading-5 text-foreground-secondary transition hover:bg-primary-soft hover:text-primary-soft-foreground focus-visible:outline-focus"
                                         >
                                             {section.title}
                                         </a>
@@ -207,7 +208,7 @@ export default function PrivacyPage() {
                                 <li>
                                     <a
                                         href="#contato"
-                                        className="block rounded-lg px-3 py-2.5 text-sm leading-5 text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-800"
+                                        className="block rounded-lg px-3 py-2.5 text-sm leading-5 text-foreground-secondary transition hover:bg-primary-soft hover:text-primary-soft-foreground focus-visible:outline-focus"
                                     >
                                         12. Responsável e contato
                                     </a>
@@ -219,21 +220,21 @@ export default function PrivacyPage() {
                     <article
                         id="aviso"
                         aria-label="Conteúdo do aviso de privacidade"
-                        className="min-w-0 scroll-mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8"
+                        className="min-w-0 scroll-mt-6 rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-8"
                     >
-                        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-                            <h2 className="text-sm font-bold text-amber-950">
+                        <div className="rounded-xl border border-warning-border bg-warning-soft p-4">
+                            <h2 className="text-sm font-bold text-warning-foreground">
                                 Use dados de teste
                             </h2>
 
-                            <p className="mt-2 text-sm leading-7 text-amber-900">
+                            <p className="mt-2 text-sm leading-7 text-warning-foreground">
                                 Este protótipo ainda não possui autenticação real nem
                                 infraestrutura para operar com dados pessoais reais.
                                 Prefira informações fictícias ao testar os formulários.
                             </p>
                         </div>
 
-                        <div className="divide-y divide-slate-100">
+                        <div className="divide-y divide-border-subtle">
                             {SECTIONS.map((section) => (
                                 <section
                                     key={section.id}
@@ -252,7 +253,7 @@ export default function PrivacyPage() {
                                         {section.paragraphs.map((paragraph) => (
                                             <p
                                                 key={paragraph}
-                                                className="text-sm leading-7 text-slate-600"
+                                                className="text-sm leading-7 text-foreground-secondary"
                                             >
                                                 {paragraph}
                                             </p>
@@ -260,7 +261,7 @@ export default function PrivacyPage() {
                                     </div>
 
                                     {section.items && (
-                                        <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 text-slate-600 marker:text-emerald-700">
+                                        <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 text-foreground-secondary marker:text-primary">
                                             {section.items.map((item) => (
                                                 <li key={item}>{item}</li>
                                             ))}
@@ -272,7 +273,7 @@ export default function PrivacyPage() {
                                             role="region"
                                             aria-label="Resumo do armazenamento de informações"
                                             tabIndex={0}
-                                            className="mt-5 overflow-x-auto rounded-xl border border-slate-200 focus-visible:outline-2 focus-visible:outline-emerald-700"
+                                            className="mt-5 overflow-x-auto rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-focus"
                                         >
                                             <table className="w-full min-w-[520px] border-collapse text-left text-sm">
                                                 <caption className="sr-only">
@@ -280,42 +281,42 @@ export default function PrivacyPage() {
                                                     finalidade.
                                                 </caption>
 
-                                                <thead className="bg-slate-50">
+                                                <thead className="bg-surface-subtle">
                                                     <tr>
                                                         <th
                                                             scope="col"
-                                                            className="px-4 py-3 font-semibold text-slate-700"
+                                                            className="px-4 py-3 font-semibold text-foreground-secondary"
                                                         >
                                                             Informação
                                                         </th>
                                                         <th
                                                             scope="col"
-                                                            className="px-4 py-3 font-semibold text-slate-700"
+                                                            className="px-4 py-3 font-semibold text-foreground-secondary"
                                                         >
                                                             Local
                                                         </th>
                                                         <th
                                                             scope="col"
-                                                            className="px-4 py-3 font-semibold text-slate-700"
+                                                            className="px-4 py-3 font-semibold text-foreground-secondary"
                                                         >
                                                             Finalidade
                                                         </th>
                                                     </tr>
                                                 </thead>
 
-                                                <tbody className="divide-y divide-slate-100">
+                                                <tbody className="divide-y divide-border-subtle">
                                                     {STORAGE_ITEMS.map((item) => (
                                                         <tr key={item.information}>
                                                             <th
                                                                 scope="row"
-                                                                className="px-4 py-4 align-top font-medium leading-6 text-slate-700"
+                                                                className="px-4 py-4 align-top font-medium leading-6 text-foreground-secondary"
                                                             >
                                                                 {item.information}
                                                             </th>
-                                                            <td className="px-4 py-4 align-top leading-6 text-slate-500">
+                                                            <td className="px-4 py-4 align-top leading-6 text-foreground-muted">
                                                                 {item.location}
                                                             </td>
-                                                            <td className="px-4 py-4 align-top leading-6 text-slate-600">
+                                                            <td className="px-4 py-4 align-top leading-6 text-foreground-secondary">
                                                                 {item.purpose}
                                                             </td>
                                                         </tr>
@@ -339,35 +340,35 @@ export default function PrivacyPage() {
                                     12. Responsável e contato
                                 </h2>
 
-                                <p className="mt-4 text-sm leading-7 text-slate-600">
+                                <p className="mt-4 text-sm leading-7 text-foreground-secondary">
                                     A identificação do responsável pela plataforma e o canal
                                     para questões de privacidade ainda serão definidos para
                                     a versão operacional.
                                 </p>
 
-                                <div className="mt-4 rounded-xl bg-slate-50 p-4">
+                                <div className="mt-4 rounded-xl bg-surface-subtle p-4">
                                     <dl className="space-y-3 text-sm">
                                         <div>
-                                            <dt className="font-semibold text-slate-700">
+                                            <dt className="font-semibold text-foreground-secondary">
                                                 Responsável pelo tratamento
                                             </dt>
-                                            <dd className="mt-1 text-slate-500">
+                                            <dd className="mt-1 text-foreground-muted">
                                                 A definir antes da operação pública.
                                             </dd>
                                         </div>
 
                                         <div>
-                                            <dt className="font-semibold text-slate-700">
+                                            <dt className="font-semibold text-foreground-secondary">
                                                 Canal de privacidade
                                             </dt>
-                                            <dd className="mt-1 text-slate-500">
+                                            <dd className="mt-1 text-foreground-muted">
                                                 Ainda não disponível neste protótipo.
                                             </dd>
                                         </div>
                                     </dl>
                                 </div>
 
-                                <p className="mt-4 text-sm leading-7 text-slate-600">
+                                <p className="mt-4 text-sm leading-7 text-foreground-secondary">
                                     Enquanto a versão for demonstrativa, utilize as
                                     configurações do navegador para apagar os dados locais
                                     dos seus testes.
@@ -375,10 +376,10 @@ export default function PrivacyPage() {
                             </section>
                         </div>
 
-                        <div className="mt-8 flex flex-wrap gap-3 border-t border-slate-100 pt-6">
+                        <div className="mt-8 flex flex-wrap gap-3 border-t border-border-subtle pt-6">
                             <Link
                                 href="/"
-                                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800"
+                                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-hover focus-visible:outline-focus"
                             >
                                 Voltar para os bicos
                                 <Icon name="arrow" className="h-4 w-4" />
@@ -386,14 +387,14 @@ export default function PrivacyPage() {
 
                             <Link
                                 href="/termos"
-                                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50"
+                                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-border px-5 py-3 text-sm font-semibold text-foreground-secondary hover:bg-surface-subtle focus-visible:outline-focus"
                             >
                                 Consultar termos de uso
                             </Link>
 
                             <a
                                 href="#aviso"
-                                className="inline-flex min-h-11 items-center justify-center px-3 py-3 text-sm font-semibold text-emerald-700 hover:underline"
+                                className="inline-flex min-h-11 items-center justify-center px-3 py-3 text-sm font-semibold text-primary hover:underline focus-visible:outline-focus"
                             >
                                 Voltar ao início do aviso
                             </a>

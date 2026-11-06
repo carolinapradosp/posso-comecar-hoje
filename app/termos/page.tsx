@@ -1,3 +1,4 @@
+// app\termos\page.tsx
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Icon from "@/components/Icon";
@@ -112,10 +113,10 @@ const SECTIONS = [
 
 export default function TermsPage() {
     return (
-        <div className="flex min-h-screen flex-col bg-[#f7f8fa] font-sans text-slate-900">
+        <div className="flex min-h-screen flex-col bg-background font-sans text-foreground">
             <a
                 href="#termos"
-                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:p-4"
+                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:p-4"
             >
                 Pular para os termos
             </a>
@@ -125,14 +126,14 @@ export default function TermsPage() {
             <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-14 pt-6 sm:px-6 sm:pt-8">
                 <Link
                     href="/"
-                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-slate-600 hover:text-emerald-700"
+                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground-secondary hover:text-primary focus-visible:outline-focus"
                 >
                     <Icon name="arrow" className="h-4 w-4 rotate-180" />
                     Voltar para os bicos
                 </Link>
 
                 <div className="mb-8 mt-5">
-                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-700">
+                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">
                         Regras da plataforma
                     </p>
 
@@ -140,19 +141,19 @@ export default function TermsPage() {
                         Termos de uso
                     </h1>
 
-                    <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-600 sm:text-base">
+                    <p className="mt-4 max-w-2xl text-sm leading-7 text-foreground-secondary sm:text-base">
                         Entenda a proposta do Posso Começar Hoje, os cuidados ao utilizar
                         a plataforma e as responsabilidades de cada pessoa.
                     </p>
 
-                    <p className="mt-4 text-xs text-slate-500">
+                    <p className="mt-4 text-xs text-foreground-muted">
                         Versão 0.1 — minuta do protótipo · Atualização:{" "}
                         <time dateTime="2026-11-05">5 de novembro de 2026</time>
                     </p>
                 </div>
 
                 <div className="grid items-start gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
-                    <aside className="rounded-2xl border border-slate-200 bg-white p-5 lg:sticky lg:top-6">
+                    <aside className="rounded-2xl border border-border bg-surface p-5 lg:sticky lg:top-6">
                         <h2 className="text-sm font-bold">Nesta página</h2>
 
                         <nav aria-label="Índice dos termos" className="mt-3">
@@ -161,7 +162,7 @@ export default function TermsPage() {
                                     <li key={section.id}>
                                         <a
                                             href={`#${section.id}`}
-                                            className="block rounded-lg px-3 py-2.5 text-sm leading-5 text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-800"
+                                            className="block rounded-lg px-3 py-2.5 text-sm leading-5 text-foreground-secondary transition hover:bg-primary-soft hover:text-primary-soft-foreground focus-visible:outline-focus"
                                         >
                                             {section.title}
                                         </a>
@@ -171,7 +172,7 @@ export default function TermsPage() {
                                 <li>
                                     <a
                                         href="#responsavel"
-                                        className="block rounded-lg px-3 py-2.5 text-sm leading-5 text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-800"
+                                        className="block rounded-lg px-3 py-2.5 text-sm leading-5 text-foreground-secondary transition hover:bg-primary-soft hover:text-primary-soft-foreground focus-visible:outline-focus"
                                     >
                                         11. Responsável e contato
                                     </a>
@@ -183,21 +184,21 @@ export default function TermsPage() {
                     <article
                         id="termos"
                         aria-label="Conteúdo dos termos de uso"
-                        className="scroll-mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8"
+                        className="scroll-mt-6 rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-8"
                     >
-                        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-                            <h2 className="text-sm font-bold text-amber-950">
+                        <div className="rounded-xl border border-warning-border bg-warning-soft p-4">
+                            <h2 className="text-sm font-bold text-warning-foreground">
                                 Sobre esta versão
                             </h2>
 
-                            <p className="mt-2 text-sm leading-7 text-amber-900">
+                            <p className="mt-2 text-sm leading-7 text-warning-foreground">
                                 Este documento acompanha um protótipo em desenvolvimento.
                                 Não há publicação real de oportunidades, verificação real
                                 de telefone ou atendimento de denúncias nesta etapa.
                             </p>
                         </div>
 
-                        <div className="divide-y divide-slate-100">
+                        <div className="divide-y divide-border-subtle">
                             {SECTIONS.map((section) => (
                                 <section
                                     key={section.id}
@@ -216,7 +217,7 @@ export default function TermsPage() {
                                         {section.paragraphs.map((paragraph) => (
                                             <p
                                                 key={paragraph}
-                                                className="text-sm leading-7 text-slate-600"
+                                                className="text-sm leading-7 text-foreground-secondary"
                                             >
                                                 {paragraph}
                                             </p>
@@ -224,7 +225,7 @@ export default function TermsPage() {
                                     </div>
 
                                     {section.items && (
-                                        <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 text-slate-600 marker:text-emerald-700">
+                                        <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 text-foreground-secondary marker:text-primary">
                                             {section.items.map((item) => (
                                                 <li key={item}>{item}</li>
                                             ))}
@@ -234,7 +235,7 @@ export default function TermsPage() {
                                     {section.id === "privacidade" && (
                                         <Link
                                             href="/privacidade"
-                                            className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-emerald-700 hover:underline"
+                                            className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline focus-visible:outline-focus"
                                         >
                                             Consultar aviso de privacidade
                                             <Icon name="arrow" className="h-4 w-4" />
@@ -255,28 +256,28 @@ export default function TermsPage() {
                                     11. Responsável e contato
                                 </h2>
 
-                                <p className="mt-4 text-sm leading-7 text-slate-600">
+                                <p className="mt-4 text-sm leading-7 text-foreground-secondary">
                                     A identificação do responsável pela operação e o canal
                                     oficial para dúvidas, solicitações e reclamações serão
                                     informados antes da disponibilização pública do serviço.
                                 </p>
 
-                                <div className="mt-4 rounded-xl bg-slate-50 p-4">
+                                <div className="mt-4 rounded-xl bg-surface-subtle p-4">
                                     <dl className="space-y-3 text-sm">
                                         <div>
-                                            <dt className="font-semibold text-slate-700">
+                                            <dt className="font-semibold text-foreground-secondary">
                                                 Responsável pela plataforma
                                             </dt>
-                                            <dd className="mt-1 text-slate-500">
+                                            <dd className="mt-1 text-foreground-muted">
                                                 A definir para a versão operacional.
                                             </dd>
                                         </div>
 
                                         <div>
-                                            <dt className="font-semibold text-slate-700">
+                                            <dt className="font-semibold text-foreground-secondary">
                                                 Canal oficial de contato
                                             </dt>
-                                            <dd className="mt-1 text-slate-500">
+                                            <dd className="mt-1 text-foreground-muted">
                                                 Ainda não disponível neste protótipo.
                                             </dd>
                                         </div>
@@ -285,10 +286,10 @@ export default function TermsPage() {
                             </section>
                         </div>
 
-                        <div className="mt-8 flex flex-wrap gap-3 border-t border-slate-100 pt-6">
+                        <div className="mt-8 flex flex-wrap gap-3 border-t border-border-subtle pt-6">
                             <Link
                                 href="/"
-                                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800"
+                                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-hover focus-visible:outline-focus"
                             >
                                 Voltar para os bicos
                                 <Icon name="arrow" className="h-4 w-4" />
@@ -296,7 +297,7 @@ export default function TermsPage() {
 
                             <a
                                 href="#termos"
-                                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50"
+                                className="inline-flex min-h-11 items-center justify-center rounded-xl border border-border px-5 py-3 text-sm font-semibold text-foreground-secondary hover:bg-surface-subtle focus-visible:outline-focus"
                             >
                                 Voltar ao início dos termos
                             </a>
