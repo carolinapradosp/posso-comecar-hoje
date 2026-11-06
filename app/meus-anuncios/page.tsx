@@ -4,6 +4,7 @@ import Arrow from "@/components/Arrow";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Icon from "@/components/Icon";
+import ModalStructure from "@/components/ModalStructure";
 import { ACCESS_PHONE_KEY, DRAFT_KEY, OPPORTUNITIES_KEY, SESSION_KEY } from "@/lib/constants";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -294,9 +295,10 @@ export default function MyAdvertisementsPage() {
     );
 }
 
+
+
 function MyAdvertisementsContent() {
     const router = useRouter();
-    const dialog = useRef<HTMLDialogElement>(null);
 
     const [session, setSession] = useState(readSession);
     const [data, setData] = useState(loadData);
@@ -357,10 +359,14 @@ function MyAdvertisementsContent() {
         type: PendingAction["type"],
         opportunity: Opportunity,
     ) {
-        setPending({ type, opportunity });
         setActionError("");
         setNotice("");
-        dialog.current?.showModal();
+        setPending({ type, opportunity });
+    }
+
+    function closeAction() {
+        setPending(null);
+        setActionError("");
     }
 
     function confirmAction() {
@@ -411,8 +417,8 @@ function MyAdvertisementsContent() {
                 });
 
                 setNotice("Anúncio excluído.");
-                dialog.current?.close();
-                setPending(null);
+                closeAction();
+                // setPending(null);
 
                 return;
             }
@@ -434,7 +440,7 @@ function MyAdvertisementsContent() {
                 };
 
                 localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
-                dialog.current?.close();
+                closeAction()
                 router.push("/publicar");
                 return;
             }
@@ -465,8 +471,8 @@ function MyAdvertisementsContent() {
                     : "Anúncio cancelado.",
             );
 
-            dialog.current?.close();
-            setPending(null);
+            closeAction()
+            // setPending(null);
         } catch {
             setActionError(
                 "Não foi possível salvar a alteração. Tente novamente; os dados anteriores foram preservados.",
@@ -763,34 +769,40 @@ function MyAdvertisementsContent() {
                 </div>
             )}
 
-            <dialog
-                ref={dialog}
-                aria-labelledby="action-title"
-                aria-describedby="action-description"
-                className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border-0 bg-white p-6 text-slate-900 shadow-2xl backdrop:bg-slate-950/50 sm:p-7"
+            <ModalStructure
+                open={pending !== null}
+                onClose={closeAction}
+                title={pending ? ACTION_CONTENT[pending.type].title : ""}
+                description={
+                    pending ? ACTION_CONTENT[pending.type].description : undefined
+                }
+                footer={
+                    pending && (
+                        <>
+                            <button
+                                type="button"
+                                data-modal-focus
+                                onClick={closeAction}
+                                className={`${SECONDARY_BUTTON} flex-1`}
+                            >
+                                {pending.type === "delete" ? "Manter anúncio" : "Voltar"}
+                            </button>
+
+                            <button
+                                type="button"
+                                onClick={confirmAction}
+                                className={`${pending.type === "delete" ? DANGER_BUTTON : PRIMARY_BUTTON
+                                    } flex-1`}
+                            >
+                                {ACTION_CONTENT[pending.type].confirmLabel}
+                            </button>
+                        </>
+                    )
+                }
             >
                 {pending && (
                     <>
-                        <h2
-                            id="action-title"
-                            className="text-2xl font-extrabold tracking-tight"
-                        >
-                            {ACTION_CONTENT[pending.type].title}
-                        </h2>
-
-                        <p className="mt-3 font-semibold">
-                            {pending.opportunity.title}
-                        </p>
-
-                        <p
-                            id="action-description"
-                            className={`mt-3 text-sm leading-7 ${pending.type === "delete"
-                                    ? "text-red-800"
-                                    : "text-slate-600"
-                                }`}
-                        >
-                            {ACTION_CONTENT[pending.type].description}
-                        </p>
+                        <p className="font-semibold">{pending.opportunity.title}</p>
 
                         {actionError && (
                             <p
@@ -800,30 +812,9 @@ function MyAdvertisementsContent() {
                                 {actionError}
                             </p>
                         )}
-
-                        <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row">
-                            <button
-                                type="button"
-                                onClick={() => dialog.current?.close()}
-                                className={`${SECONDARY_BUTTON} flex-1`}
-                            >
-                                {pending.type === "delete" ? "Manter anúncio" : "Voltar"}
-                            </button>
-
-                            <button
-                                type="button"
-                                onClick={confirmAction}
-                                className={`${pending.type === "delete"
-                                        ? DANGER_BUTTON
-                                        : PRIMARY_BUTTON
-                                    } flex-1`}
-                            >
-                                {ACTION_CONTENT[pending.type].confirmLabel}
-                            </button>
-                        </div>
                     </>
                 )}
-            </dialog>
+            </ModalStructure>
         </>
     );
 }

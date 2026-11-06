@@ -10,6 +10,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { NAME_STORAGE_KEY } from "@/lib/constants";
 import Icon from "@/components/Icon";
+import ModalStructure from "@/components/ModalStructure";
 
 type OpportunityStatus = "open" | "filled" | "cancelled" | "expired";
 
@@ -177,8 +178,7 @@ function OpportunityDetails({
 }: {
     opportunity: Opportunity;
 }) {
-    const interestDialog = useRef<HTMLDialogElement>(null);
-    const reportDialog = useRef<HTMLDialogElement>(null);
+    const [activeModal, setActiveModal] = useState<"interest" | "report" | null>(null);
     const nameInput = useRef<HTMLInputElement>(null);
 
     const [name, setName] = useState("");
@@ -217,8 +217,7 @@ function OpportunityDetails({
         setNameError("");
         setContactError("");
 
-        interestDialog.current?.showModal();
-        nameInput.current?.focus();
+        setActiveModal("interest");
     }
 
     function continueToWhatsApp(event: FormEvent<HTMLFormElement>) {
@@ -301,7 +300,7 @@ function OpportunityDetails({
         // A chamada permanece síncrona dentro do envio do formulário.
         try {
             window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-            interestDialog.current?.close();
+            setActiveModal(null);
         } catch {
             // Alternativa caso o navegador impeça a abertura de uma nova janela.
             window.location.assign(whatsappUrl);
@@ -344,7 +343,7 @@ function OpportunityDetails({
         setReportObservation("");
         setReportSubmitted(false);
 
-        reportDialog.current?.showModal();
+        setActiveModal("report");
     }
 
     function submitReport(event: FormEvent<HTMLFormElement>) {
@@ -635,226 +634,180 @@ function OpportunityDetails({
                 </div>
             )}
 
-            <dialog
-                ref={interestDialog}
-                aria-labelledby="interest-title"
-                className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border-0 bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/50"
+            <ModalStructure
+                open={activeModal === "interest"}
+                onClose={() => setActiveModal(null)}
+                title="Como você se chama?"
+                description="Fale com o anunciante pelo WhatsApp."
             >
-                <div className="p-5 sm:p-7">
-                    <div className="flex items-start justify-between gap-4">
-                        <div>
-                            <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">
-                                Fale com o anunciante
-                            </p>
+                <form
+                    onSubmit={continueToWhatsApp}
+                    noValidate
+                >
+                    <label
+                        htmlFor="candidate-name"
+                        className="mb-2 block text-sm font-semibold"
+                    >
+                        Seu nome
+                    </label>
 
-                            <h2
-                                id="interest-title"
-                                className="mt-2 text-2xl font-extrabold tracking-tight"
-                            >
-                                Como você se chama?
-                            </h2>
-                        </div>
+                    <input
+                        ref={nameInput}
+                        data-modal-focus
+                        id="candidate-name"
+                        name="candidateName"
+                        type="text"
+                        autoComplete="given-name"
+                        required
+                        maxLength={100}
+                        value={name}
+                        aria-invalid={Boolean(nameError)}
+                        aria-describedby={
+                            nameError ? "name-help name-error" : "name-help"
+                        }
+                        onChange={(event) => {
+                            setName(event.target.value);
+                            setNameError("");
+                        }}
+                        placeholder="Como prefere ser chamado?"
+                        className={inputClass}
+                    />
+
+                    <p
+                        id="name-help"
+                        className="mt-2 text-sm leading-6 text-slate-500"
+                    >
+                        Seu nome será incluído na mensagem para o anunciante.
+                    </p>
+
+                    {nameError && (
+                        <p
+                            id="name-error"
+                            role="alert"
+                            className="mt-2 text-sm text-red-700"
+                        >
+                            {nameError}
+                        </p>
+                    )}
+
+                    {contactError && (
+                        <p
+                            role="alert"
+                            className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm leading-6 text-red-800"
+                        >
+                            {contactError}
+                        </p>
+                    )}
+
+                    <button
+                        type="submit"
+                        className={`${primaryButtonClass} mt-6 w-full`}
+                    >
+                        Continuar no WhatsApp
+                        <Icon name="arrow" className="h-4 w-4" />
+                    </button>
+
+                    <p className="mt-3 text-center text-xs leading-5 text-slate-500">
+                        O WhatsApp será aberto com a mensagem preenchida. Você
+                        poderá editar o texto e confirmar o envio por lá.
+                    </p>
+                </form>
+            </ModalStructure>
+
+            <ModalStructure
+                open={activeModal === "report"}
+                onClose={() => setActiveModal(null)}
+                title={reportSubmitted ? "Simulação concluída" : "Denunciar anúncio"}
+            >
+                {reportSubmitted ? (
+                    <div className="mt-5">
+                        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+                            <Icon name="check" className="h-6 w-6" />
+                        </span>
+
+                        <p
+                            role="status"
+                            className="mt-4 text-sm leading-7 text-slate-600"
+                        >
+                            O fluxo de denúncia foi testado. Nenhuma denúncia foi
+                            enviada ou armazenada nesta versão.
+                        </p>
 
                         <button
                             type="button"
-                            aria-label="Fechar"
-                            onClick={() => interestDialog.current?.close()}
-                            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"
+                            onClick={() => setActiveModal(null)}
+                            className={`${primaryButtonClass} mt-5 w-full`}
                         >
-                            <Icon name="close" />
+                            Voltar ao anúncio
                         </button>
                     </div>
-
-                    <form
-                        onSubmit={continueToWhatsApp}
-                        noValidate
-                        className="mt-6"
-                    >
-                        <label
-                            htmlFor="candidate-name"
-                            className="mb-2 block text-sm font-semibold"
-                        >
-                            Seu nome
-                        </label>
-
-                        <input
-                            ref={nameInput}
-                            id="candidate-name"
-                            name="candidateName"
-                            type="text"
-                            autoComplete="given-name"
-                            required
-                            maxLength={100}
-                            value={name}
-                            aria-invalid={Boolean(nameError)}
-                            aria-describedby={
-                                nameError ? "name-help name-error" : "name-help"
-                            }
-                            onChange={(event) => {
-                                setName(event.target.value);
-                                setNameError("");
-                            }}
-                            placeholder="Como prefere ser chamado?"
-                            className={inputClass}
-                        />
-
-                        <p
-                            id="name-help"
-                            className="mt-2 text-sm leading-6 text-slate-500"
-                        >
-                            Seu nome será incluído na mensagem para o anunciante.
+                ) : (
+                    <form onSubmit={submitReport} className="mt-4">
+                        <p className="text-sm leading-6 text-slate-500">
+                            Conte o que chamou sua atenção neste anúncio.
                         </p>
 
-                        {nameError && (
-                            <p
-                                id="name-error"
-                                role="alert"
-                                className="mt-2 text-sm text-red-700"
-                            >
-                                {nameError}
-                            </p>
-                        )}
+                        <label
+                            htmlFor="report-reason"
+                            className="mb-2 mt-5 block text-sm font-semibold"
+                        >
+                            Motivo
+                        </label>
 
-                        {contactError && (
-                            <p
-                                role="alert"
-                                className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm leading-6 text-red-800"
-                            >
-                                {contactError}
-                            </p>
-                        )}
+                        <select
+                            id="report-reason"
+                            data-modal-focus
+                            required
+                            value={reportReason}
+                            onChange={(event) =>
+                                setReportReason(event.target.value)
+                            }
+                            className={inputClass}
+                        >
+                            <option value="">Selecione um motivo</option>
+
+                            {REPORT_REASONS.map((reason) => (
+                                <option key={reason} value={reason}>
+                                    {reason}
+                                </option>
+                            ))}
+                        </select>
+
+                        <label
+                            htmlFor="report-observation"
+                            className="mb-2 mt-5 block text-sm font-semibold"
+                        >
+                            Observação{" "}
+                            <span className="font-normal text-slate-500">
+                                (opcional)
+                            </span>
+                        </label>
+
+                        <textarea
+                            id="report-observation"
+                            rows={4}
+                            maxLength={1000}
+                            value={reportObservation}
+                            onChange={(event) =>
+                                setReportObservation(event.target.value)
+                            }
+                            placeholder="Se quiser, explique um pouco mais."
+                            className={`${inputClass} resize-y`}
+                        />
 
                         <button
                             type="submit"
-                            className={`${primaryButtonClass} mt-6 w-full`}
+                            className={`${primaryButtonClass} mt-5 w-full`}
                         >
-                            Continuar no WhatsApp
-                            <Icon name="arrow" className="h-4 w-4" />
+                            Simular envio da denúncia
                         </button>
 
                         <p className="mt-3 text-center text-xs leading-5 text-slate-500">
-                            O WhatsApp será aberto com a mensagem preenchida. Você
-                            poderá editar o texto e confirmar o envio por lá.
+                            Nesta etapa, as informações não serão enviadas.
                         </p>
                     </form>
-                </div>
-            </dialog>
-
-            <dialog
-                ref={reportDialog}
-                aria-labelledby="report-title"
-                className="fixed inset-0 m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-2xl border-0 bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/50"
-            >
-                <div className="p-5 sm:p-7">
-                    <div className="flex items-start justify-between gap-4">
-                        <h2
-                            id="report-title"
-                            className="text-2xl font-extrabold tracking-tight"
-                        >
-                            {reportSubmitted
-                                ? "Simulação concluída"
-                                : "Denunciar anúncio"}
-                        </h2>
-
-                        <button
-                            type="button"
-                            aria-label="Fechar"
-                            onClick={() => reportDialog.current?.close()}
-                            className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"
-                        >
-                            <Icon name="close" />
-                        </button>
-                    </div>
-
-                    {reportSubmitted ? (
-                        <div className="mt-5">
-                            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
-                                <Icon name="check" className="h-6 w-6" />
-                            </span>
-
-                            <p
-                                role="status"
-                                className="mt-4 text-sm leading-7 text-slate-600"
-                            >
-                                O fluxo de denúncia foi testado. Nenhuma denúncia foi
-                                enviada ou armazenada nesta versão.
-                            </p>
-
-                            <button
-                                type="button"
-                                onClick={() => reportDialog.current?.close()}
-                                className={`${primaryButtonClass} mt-5 w-full`}
-                            >
-                                Voltar ao anúncio
-                            </button>
-                        </div>
-                    ) : (
-                        <form onSubmit={submitReport} className="mt-4">
-                            <p className="text-sm leading-6 text-slate-500">
-                                Conte o que chamou sua atenção neste anúncio.
-                            </p>
-
-                            <label
-                                htmlFor="report-reason"
-                                className="mb-2 mt-5 block text-sm font-semibold"
-                            >
-                                Motivo
-                            </label>
-
-                            <select
-                                id="report-reason"
-                                required
-                                value={reportReason}
-                                onChange={(event) =>
-                                    setReportReason(event.target.value)
-                                }
-                                className={inputClass}
-                            >
-                                <option value="">Selecione um motivo</option>
-
-                                {REPORT_REASONS.map((reason) => (
-                                    <option key={reason} value={reason}>
-                                        {reason}
-                                    </option>
-                                ))}
-                            </select>
-
-                            <label
-                                htmlFor="report-observation"
-                                className="mb-2 mt-5 block text-sm font-semibold"
-                            >
-                                Observação{" "}
-                                <span className="font-normal text-slate-500">
-                                    (opcional)
-                                </span>
-                            </label>
-
-                            <textarea
-                                id="report-observation"
-                                rows={4}
-                                maxLength={1000}
-                                value={reportObservation}
-                                onChange={(event) =>
-                                    setReportObservation(event.target.value)
-                                }
-                                placeholder="Se quiser, explique um pouco mais."
-                                className={`${inputClass} resize-y`}
-                            />
-
-                            <button
-                                type="submit"
-                                className={`${primaryButtonClass} mt-5 w-full`}
-                            >
-                                Simular envio da denúncia
-                            </button>
-
-                            <p className="mt-3 text-center text-xs leading-5 text-slate-500">
-                                Nesta etapa, as informações não serão enviadas.
-                            </p>
-                        </form>
-                    )}
-                </div>
-            </dialog>
+                )}
+            </ModalStructure>
         </div>
     );
 }
