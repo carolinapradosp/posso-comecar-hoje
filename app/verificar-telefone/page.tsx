@@ -13,6 +13,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { DEMO_CODE, DRAFT_STORAGE_KEY, OPPORTUNITIES_STORAGE_KEY } from "@/lib/constants";
 import Icon from "@/components/Icon";
+import { getClientSnapshot, getServerSnapshot, subscribeToHydration } from "@/lib/utils";
 
 type Draft = {
     title: string;
@@ -48,23 +49,10 @@ type LocalOpportunity = {
     createdAt: string;
 };
 
-
 const RESEND_SECONDS = 30;
 
 const PRIMARY_BUTTON =
     "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-50";
-
-function subscribeToHydration() {
-    return () => { };
-}
-
-function getClientSnapshot() {
-    return true;
-}
-
-function getServerSnapshot() {
-    return false;
-}
 
 function readDraft(): Draft | null {
     try {
@@ -150,7 +138,6 @@ function readDraft(): Draft | null {
         return null;
     }
 }
-
 
 function StatusIcon({ success = false }: { success?: boolean }) {
     return (

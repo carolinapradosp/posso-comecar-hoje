@@ -16,6 +16,7 @@ import { OPPORTUNITIES_KEY, SESSION_KEY } from "@/lib/constants";
 import FormAnuncio from "@/components/FormAnuncio";
 import type { AnuncioFormValues } from "@/components/FormAnuncio";
 import Icon from "@/components/Icon";
+import { getClientSnapshot, getServerSnapshot, subscribeToHydration } from "@/lib/utils";
 
 type Status = "open" | "filled" | "cancelled" | "expired";
 type PaymentUnit = "por hora" | "pela diária" | "pelo serviço";
@@ -71,20 +72,6 @@ const UNITS: PaymentUnit[] = [
 const PRIMARY_BUTTON =
     "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-bold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-50";
 
-const INPUT_CLASS =
-    "w-full rounded-xl border bg-white px-4 py-3 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-600/10 sm:text-sm";
-
-function subscribeToHydration() {
-    return () => { };
-}
-
-function getClientSnapshot() {
-    return true;
-}
-
-function getServerSnapshot() {
-    return false;
-}
 
 function normalizePhone(value: string) {
     return value.replace(/\D/g, "");

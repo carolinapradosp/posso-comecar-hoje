@@ -10,7 +10,7 @@ import mockData from "@/mock/data.json";
 import Footer from "@/components/Footer";
 import Icon from "@/components/Icon";
 import Header from "@/components/Header";
-import { addDays, getToday } from "@/lib/utils";
+import { addDays, getClientSnapshot, getServerSnapshot, getToday, subscribeToHydration } from "@/lib/utils";
 import CardBico from "@/components/CardBico";
 import { Opportunity } from "@/types/Opportunity";
 
@@ -23,7 +23,6 @@ type Filters = {
   dateFilter: DateFilter;
   customDate: string;
 };
-
 
 const INITIAL_FILTERS: Filters = {
   search: "",
@@ -52,18 +51,12 @@ const DATE_FILTERS: { value: DateFilter; label: string }[] = [
   { value: "custom", label: "Escolher data" },
 ];
 
-
-
 function normalize(value: string) {
   return value
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
 }
-
-
-
-
 
 function readSavedFilters(): Filters {
   try {
@@ -109,19 +102,6 @@ function readSavedFilters(): Filters {
     return { ...INITIAL_FILTERS };
   }
 }
-
-function subscribeToHydration() {
-  return () => { };
-}
-
-function getClientSnapshot() {
-  return true;
-}
-
-function getServerSnapshot() {
-  return false;
-}
-
 
 function LoadingContent() {
   return (

@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Icon from "@/components/Icon";
 import ModalStructure from "@/components/ModalStructure";
 import { ACCESS_PHONE_KEY, DRAFT_KEY, OPPORTUNITIES_KEY, SESSION_KEY } from "@/lib/constants";
+import { formatPhone, getClientSnapshot, getServerSnapshot, subscribeToHydration } from "@/lib/utils";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -111,28 +112,12 @@ const ACTION_CONTENT: Record<
         confirmLabel: "Excluir definitivamente",
     },
 };
-function subscribeToHydration() {
-    return () => { };
-}
 
-function getClientSnapshot() {
-    return true;
-}
-
-function getServerSnapshot() {
-    return false;
-}
 
 function normalizePhone(phone: string) {
     return phone.replace(/\D/g, "");
 }
 
-function formatPhone(phone: string) {
-    const digits = normalizePhone(phone);
-    const split = digits.length === 11 ? 7 : 6;
-
-    return `(${digits.slice(0, 2)}) ${digits.slice(2, split)}-${digits.slice(split)}`;
-}
 
 function formatDate(date: string) {
     return new Intl.DateTimeFormat("pt-BR", {

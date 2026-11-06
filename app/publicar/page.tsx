@@ -9,9 +9,9 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 
 
-import { getToday } from "@/lib/utils";
+import { formatPhone, getClientSnapshot, getServerSnapshot, getToday, subscribeToHydration } from "@/lib/utils";
 import { DRAFT_STORAGE_KEY } from "@/lib/constants";
-import FormAnuncio, { AnuncioFormValues, EMPTY_ANUNCIO, formatPhone, isValidDate, PAYMENT_UNITS } from "@/components/FormAnuncio";
+import FormAnuncio, { AnuncioFormValues, EMPTY_ANUNCIO, isValidDate, PAYMENT_UNITS } from "@/components/FormAnuncio";
 import Icon from "@/components/Icon";
 
 function readDraft(): AnuncioFormValues {
@@ -65,17 +65,7 @@ function readDraft(): AnuncioFormValues {
     }
 }
 
-function subscribeToHydration() {
-    return () => { };
-}
 
-function getClientSnapshot() {
-    return true;
-}
-
-function getServerSnapshot() {
-    return false;
-}
 
 export default function PublishPage() {
     const hydrated = useSyncExternalStore(

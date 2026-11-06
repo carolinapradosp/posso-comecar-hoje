@@ -1,6 +1,7 @@
 "use client";
 
 import { ACCESS_PHONE_KEY, DEMO_CODE, SESSION_KEY } from "@/lib/constants";
+import { formatPhone } from "@/lib/utils";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -16,11 +17,7 @@ function readAccessPhone() {
     }
 }
 
-function formatPhone(phone: string) {
-    const split = phone.length === 11 ? 7 : 6;
 
-    return `(${phone.slice(0, 2)}) ${phone.slice(2, split)}-${phone.slice(split)}`;
-}
 
 export default function AccessVerification() {
     const router = useRouter();

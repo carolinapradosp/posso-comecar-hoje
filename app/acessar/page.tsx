@@ -1,26 +1,14 @@
 "use client";
 
 import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 import Icon from "@/components/Icon";
 import { ACCESS_PHONE_KEY } from "@/lib/constants";
+import { formatPhone } from "@/lib/utils";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import type { FormEvent } from "react";
-
-function formatPhone(value: string) {
-    const digits = value.replace(/\D/g, "").slice(0, 11);
-
-    if (!digits) return "";
-    if (digits.length <= 2) return `(${digits}`;
-    if (digits.length <= 6) {
-        return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
-    }
-
-    const split = digits.length > 10 ? 7 : 6;
-
-    return `(${digits.slice(0, 2)}) ${digits.slice(2, split)}-${digits.slice(split)}`;
-}
 
 
 export default function AdvertiserAccessPage() {
@@ -64,32 +52,7 @@ export default function AdvertiserAccessPage() {
 
     return (
         <div className="flex min-h-screen flex-col bg-[#f7f8fa] font-sans text-slate-900">
-            <div className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-xs leading-relaxed text-amber-900">
-                <strong>Versão demonstrativa.</strong> O acesso será simulado.
-                Nenhum código será enviado.
-            </div>
-
-            <header className="border-b border-slate-200 bg-white">
-                <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6">
-                    <Link href="/" className="flex items-center gap-2.5">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-700 text-white">
-                            <Icon name="arrow" className="h-4 w-4" />
-                        </span>
-
-                        <span className="text-sm font-extrabold leading-tight tracking-tight sm:text-base">
-                            Posso Começar
-                            <span className="block text-emerald-700">Hoje</span>
-                        </span>
-                    </Link>
-
-                    <Link
-                        href="/publicar"
-                        className="inline-flex min-h-11 items-center rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-emerald-800"
-                    >
-                        Publicar um bico
-                    </Link>
-                </div>
-            </header>
+            <Header />
 
             <main className="mx-auto w-full max-w-lg flex-1 px-4 py-8 sm:px-6 sm:py-12">
                 <Link

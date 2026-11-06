@@ -1,3 +1,4 @@
+
 export function getToday() {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "America/Sao_Paulo",
@@ -27,4 +28,31 @@ export function formatDate(date: string, today: string, tomorrow: string) {
     month: "short",
     timeZone: "UTC",
   }).format(new Date(`${date}T12:00:00Z`));
+}
+
+
+export function subscribeToHydration() {
+  return () => { };
+}
+
+export function getClientSnapshot() {
+  return true;
+}
+
+export function getServerSnapshot() {
+  return false;
+}
+
+export function formatPhone(value: string) {
+    const digits = value.replace(/\D/g, "").slice(0, 11);
+
+    if (!digits) return "";
+    if (digits.length <= 2) return `(${digits}`;
+    if (digits.length <= 6) {
+        return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+    }
+
+    const split = digits.length > 10 ? 7 : 6;
+
+    return `(${digits.slice(0, 2)}) ${digits.slice(2, split)}-${digits.slice(split)}`;
 }

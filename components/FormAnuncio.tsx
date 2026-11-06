@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
-import { addDays, getToday } from "@/lib/utils";
+import { addDays, formatPhone, getToday } from "@/lib/utils";
 import Icon from "./Icon";
 
 export type PaymentUnit = "por hora" | "pela diária" | "pelo serviço";
@@ -74,20 +74,7 @@ function isValidTime(value: string) {
     return /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
 }
 
-export function formatPhone(value: string) {
-    const digits = value.replace(/\D/g, "").slice(0, 11);
 
-    if (!digits) return "";
-    if (digits.length <= 2) return `(${digits}`;
-
-    if (digits.length <= 6) {
-        return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
-    }
-
-    const split = digits.length > 10 ? 7 : 6;
-
-    return `(${digits.slice(0, 2)}) ${digits.slice(2, split)}-${digits.slice(split)}`;
-}
 
 function validate(
     values: AnuncioFormValues,
