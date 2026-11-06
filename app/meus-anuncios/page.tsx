@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import Icon from "@/components/Icon";
 import ModalStructure from "@/components/ModalStructure";
 import { ACCESS_PHONE_KEY, DRAFT_KEY, OPPORTUNITIES_KEY, SESSION_KEY } from "@/lib/constants";
-import { formatDate, formatPhone, getClientSnapshot, getServerSnapshot, normalizePhone, subscribeToHydration } from "@/lib/utils";
+import { formatCurrency, formatDate, formatPhone, getClientSnapshot, getServerSnapshot, normalizePhone, subscribeToHydration } from "@/lib/utils";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -112,15 +112,6 @@ const ACTION_CONTENT: Record<
         confirmLabel: "Excluir definitivamente",
     },
 };
-
-
-
-function formatCurrency(value: number) {
-    return new Intl.NumberFormat("pt-BR", {
-        style: "currency",
-        currency: "BRL",
-    }).format(value);
-}
 
 function readSession(): AdvertiserSession | null {
     try {

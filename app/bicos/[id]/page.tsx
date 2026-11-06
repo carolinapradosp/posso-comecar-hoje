@@ -11,7 +11,7 @@ import Header from "@/components/Header";
 import { NAME_STORAGE_KEY } from "@/lib/constants";
 import Icon from "@/components/Icon";
 import ModalStructure from "@/components/ModalStructure";
-import { formatDate } from "@/lib/utils";
+import { formatCurrency, formatDate } from "@/lib/utils";
 
 type OpportunityStatus = "open" | "filled" | "cancelled" | "expired";
 
@@ -59,13 +59,6 @@ const REPORT_REASONS = [
     "Conteúdo inadequado",
     "Outro motivo",
 ];
-
-function formatCurrency(value: number) {
-    return new Intl.NumberFormat("pt-BR", {
-        style: "currency",
-        currency: "BRL",
-    }).format(value);
-}
 
 function normalizeWhatsApp(value?: string): string | null {
     if (!value) return null;

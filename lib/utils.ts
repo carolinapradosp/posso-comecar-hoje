@@ -69,3 +69,10 @@ export function formatDate(date: string) {
         timeZone: "UTC",
     }).format(new Date(`${date}T12:00:00Z`));
 }
+
+export function formatCurrency(value: number) {
+    return new Intl.NumberFormat("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+    }).format(value);
+}
