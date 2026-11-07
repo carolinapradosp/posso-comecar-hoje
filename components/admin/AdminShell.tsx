@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -8,7 +7,7 @@ import type { ReactNode } from "react";
 import { clearAdminSession, getAdminSnapshot, getAdminServerSnapshot, parseAdminSession, subscribeAdminSession } from "@/lib/admin-session";
 import { getClientSnapshot, getServerSnapshot, subscribeToHydration } from "@/lib/utils";
 
-export default function AdminShell({ children }: { children: ReactNode }) {
+export default function AdminShell({ children, activePage = "overview" }: { children: ReactNode; activePage?: "overview" | "announcements" | "reports" }) {
     const router = useRouter();
     const hydrated = useSyncExternalStore(subscribeToHydration, getClientSnapshot, getServerSnapshot);
     const raw = useSyncExternalStore(subscribeAdminSession, getAdminSnapshot, getAdminServerSnapshot);
@@ -50,8 +49,16 @@ export default function AdminShell({ children }: { children: ReactNode }) {
             </header>
             <div className="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-6 lg:grid-cols-[220px_minmax(0,1fr)] lg:py-8">
                 <aside>
-                    <nav aria-label="Navegação administrativa" className="flex gap-2 rounded-2xl border border-border bg-surface p-3 lg:flex-col">
-                        <Link href="/admin" aria-current="page" className="flex min-h-11 flex-1 items-center rounded-xl bg-primary-soft px-4 text-sm font-bold text-primary-soft-foreground focus-visible:outline-focus">Visão geral</Link>
+                    <nav aria-label="Navegação administrativa" className="flex flex-wrap gap-2 rounded-2xl border border-border bg-surface p-3 lg:flex-col">
+                        {[
+                            { href: "/admin", label: "Visão geral", key: "overview" },
+                            { href: "/admin/anuncios", label: "Anúncios", key: "announcements" },
+                            { href: "/admin/denuncias", label: "Denúncias", key: "reports" },
+                        ].map((item) => <Link key={item.key} href={item.href}
+                            aria-current={activePage === item.key ? "page" : undefined}
+                            className={`flex min-h-11 flex-1 items-center rounded-xl px-4 text-sm font-semibold focus-visible:outline-focus ${activePage === item.key ? "bg-primary-soft text-primary-soft-foreground" : "text-foreground-secondary hover:bg-surface-subtle"}`}>
+                            {item.label}
+                        </Link>)}
                         <Link href="/" className="flex min-h-11 flex-1 items-center rounded-xl px-4 text-sm font-semibold text-foreground-secondary hover:bg-surface-subtle focus-visible:outline-focus">Ver site</Link>
                     </nav>
                     <p className="mt-4 px-2 text-xs leading-6 text-foreground-muted">Ambiente de demonstração com dados fictícios.</p>
