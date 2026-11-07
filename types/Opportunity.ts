@@ -1,5 +1,4 @@
 // types\Opportunity.ts
-// Campos presentes tanto nos exemplos do JSON quanto nos anúncios publicados.
 export const PAYMENT_UNITS = ["por hora", "pela diária", "pelo serviço"] as const;
 export type PaymentUnit = (typeof PAYMENT_UNITS)[number];
 

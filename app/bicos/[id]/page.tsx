@@ -3,20 +3,47 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { Suspense, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { FormEvent } from "react";
 
 import mockData from "../../../mock/data.json";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import { NAME_STORAGE_KEY } from "@/lib/constants";
+import { NAME_STORAGE_KEY, OPPORTUNITIES_KEY } from "@/lib/constants";
 import Icon from "@/components/Icon";
 import ModalStructure from "@/components/ModalStructure";
-import { formatCurrency, formatDate } from "@/lib/utils";
+import { formatCurrency, formatDate, getClientSnapshot, getServerSnapshot, subscribeToHydration } from "@/lib/utils";
 
-import { readOpportunityList, type Opportunity, type OpportunityStatus } from "@/types/Opportunity";
+import { isLocalOpportunity, readOpportunityList, type Opportunity, type OpportunityStatus } from "@/types/Opportunity";
 
 const OPPORTUNITIES = readOpportunityList(mockData.opportunities);
+
+// A mesma regra de vencimento utilizada em Meus anúncios: início do bico,
+// no horário de São Paulo. A conferência definitiva virá com o backend.
+function getStatus(opportunity: Opportunity, now = Date.now()): OpportunityStatus {
+    const status = opportunity.status ?? "open";
+    if (status !== "open") return status;
+    const startsAt = new Date(`${opportunity.date}T${opportunity.startTime}:00-03:00`).getTime();
+    return startsAt <= now ? "expired" : "open";
+}
+
+function findOpportunity(id: string): Opportunity | undefined {
+    const saved = localStorage.getItem(OPPORTUNITIES_KEY);
+    const parsed: unknown = saved ? JSON.parse(saved) : [];
+    if (!Array.isArray(parsed) || !parsed.every(isLocalOpportunity)) {
+        throw new Error("Não foi possível ler os anúncios deste navegador.");
+    }
+    return parsed.find((item) => item.id === id)
+        ?? OPPORTUNITIES.find((item) => item.id === id);
+}
+
+function loadOpportunity(id: string) {
+    try {
+        return { opportunity: findOpportunity(id), error: false };
+    } catch {
+        return { opportunity: undefined, error: true };
+    }
+}
 
 const STATUS_LABELS: Record<OpportunityStatus, string> = {
     open: "Aberto para interessados",
@@ -97,9 +124,39 @@ export default function OpportunityPage() {
 function OpportunityPageContent() {
     const params = useParams<{ id: string }>();
 
-    const opportunity = OPPORTUNITIES.find(
-        (item) => item.id === params.id,
+    const hydrated = useSyncExternalStore(
+        subscribeToHydration, getClientSnapshot, getServerSnapshot,
     );
+    if (!hydrated) {
+        return <main aria-busy="true" className="mx-auto max-w-6xl px-4 py-12 text-foreground-secondary">
+            <p role="status">Carregando anúncio...</p>
+        </main>;
+    }
+    return <OpportunityLoader key={params.id} id={params.id} />;
+}
+
+function OpportunityLoader({ id }: { id: string }) {
+    const [result, setResult] = useState(() => loadOpportunity(id));
+    const { opportunity } = result;
+    if (result.error) {
+        return (
+            <div className="min-h-screen bg-background text-foreground">
+                <Header />
+                <main className="mx-auto max-w-xl px-4 py-20 text-center">
+                    <h1 className="text-2xl font-bold">Não foi possível carregar este bico.</h1>
+                    <p role="alert" className="mt-4 text-foreground-secondary">
+                        Não conseguimos ler os anúncios deste navegador. Tente novamente.
+                    </p>
+                    <button type="button" onClick={() => setResult(loadOpportunity(id))}
+                        className="mt-6 min-h-12 cursor-pointer rounded-xl bg-primary px-5 text-primary-foreground hover:bg-primary-hover">
+                        Tentar novamente
+                    </button>
+                    <Link href="/" className="mt-4 block text-primary hover:underline">Buscar outros bicos</Link>
+                </main>
+                <Footer />
+            </div>
+        );
+    }
 
     if (!opportunity) {
         return (
@@ -145,7 +202,7 @@ function OpportunityDetails({
 }: {
     opportunity: Opportunity;
 }) {
-    const [activeModal, setActiveModal] = useState<"interest" | "report" | null>(null);
+    const [activeModal, setActiveModal] = useState<"interest" | "report" | "unavailable" | null>(null);
     const nameInput = useRef<HTMLInputElement>(null);
 
     const [name, setName] = useState("");
@@ -159,10 +216,60 @@ function OpportunityDetails({
     const [reportObservation, setReportObservation] = useState("");
     const [reportSubmitted, setReportSubmitted] = useState(false);
 
-    // Mantém a regra atual dos mocks.
-    // A disponibilidade real será validada pelo backend posteriormente.
-    const status = opportunity.status ?? "open";
+    const [status, setStatus] = useState<OpportunityStatus>(() => getStatus(opportunity));
+    const [unavailableMessage, setUnavailableMessage] = useState("");
     const isOpen = status === "open";
+
+    // Atualiza a situação ao voltar à aba, ao mudar o armazenamento e no vencimento.
+    // O envio também relê os dados, sem depender do intervalo.
+    useEffect(() => {
+        function refreshAvailability() {
+            try {
+                const current = findOpportunity(opportunity.id);
+                const nextStatus = current ? getStatus(current) : "cancelled";
+                setStatus(nextStatus);
+                if (nextStatus !== "open") {
+                    setUnavailableMessage(current
+                        ? CLOSED_MESSAGES[nextStatus]
+                        : "Este anúncio foi excluído e não está mais disponível.");
+                    setActiveModal((active) => active === "interest" ? "unavailable" : active);
+                }
+            } catch {
+                // O envio exibirá o erro de leitura e impedirá o contato.
+            }
+        }
+        function handleStorage(event: StorageEvent) {
+            if (event.key === OPPORTUNITIES_KEY || event.key === null) refreshAvailability();
+        }
+        const interval = window.setInterval(refreshAvailability, 1000);
+        window.addEventListener("storage", handleStorage);
+        window.addEventListener("focus", refreshAvailability);
+        return () => {
+            window.clearInterval(interval);
+            window.removeEventListener("storage", handleStorage);
+            window.removeEventListener("focus", refreshAvailability);
+        };
+    }, [opportunity.id]);
+
+    function checkAvailability(): Opportunity | null {
+        try {
+            const current = findOpportunity(opportunity.id);
+            const currentStatus = current ? getStatus(current) : "cancelled";
+            setStatus(currentStatus);
+            if (!current || currentStatus !== "open") {
+                setUnavailableMessage(current && currentStatus !== "open"
+                    ? CLOSED_MESSAGES[currentStatus]
+                    : "Este anúncio foi excluído e não está mais disponível.");
+                setActiveModal("unavailable");
+                return null;
+            }
+            return current;
+        } catch {
+            setUnavailableMessage("Não conseguimos conferir a disponibilidade deste bico. Tente novamente antes de entrar em contato.");
+            setActiveModal("unavailable");
+            return null;
+        }
+    }
 
     const endsNextDay = opportunity.endTime < opportunity.startTime;
 
@@ -173,7 +280,7 @@ function OpportunityDetails({
         "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus";
 
     function openInterest() {
-        if (!isOpen) return;
+        if (!checkAvailability()) return;
 
         try {
             setName(sessionStorage.getItem(NAME_STORAGE_KEY) ?? "");
@@ -193,20 +300,8 @@ function OpportunityDetails({
         setNameError("");
         setContactError("");
 
-        // Verificação limitada aos dados disponíveis no mock.
-        const currentOpportunity = OPPORTUNITIES.find(
-            (item) => item.id === opportunity.id,
-        );
-
-        if (
-            !currentOpportunity ||
-            (currentOpportunity.status ?? "open") !== "open"
-        ) {
-            setContactError(
-                "Este bico não está mais disponível. Volte à lista para encontrar outras oportunidades.",
-            );
-            return;
-        }
+        const currentOpportunity = checkAvailability();
+        if (!currentOpportunity) return;
 
         const trimmedName = name.trim();
 
@@ -534,7 +629,7 @@ function OpportunityDetails({
                                         <h3 className="font-bold">{STATUS_LABELS[status]}</h3>
 
                                         <p className="mt-2 text-sm leading-6 text-foreground-muted">
-                                            {CLOSED_MESSAGES[status]}
+                                            {unavailableMessage || CLOSED_MESSAGES[status]}
                                         </p>
 
                                         <Link
@@ -680,6 +775,24 @@ function OpportunityDetails({
                     </p>
                 </form>
             </ModalStructure>
+
+            <ModalStructure
+                open={activeModal === "unavailable"}
+                onClose={() => setActiveModal(null)}
+                title="Não é possível continuar com este bico"
+                description={unavailableMessage}
+                footer={
+                    <>
+                        <button type="button" data-modal-focus onClick={() => setActiveModal(null)}
+                            className="min-h-12 flex-1 cursor-pointer rounded-xl border border-border px-5 py-3 text-sm font-semibold text-foreground-secondary hover:bg-surface-subtle focus-visible:outline-focus">
+                            Fechar
+                        </button>
+                        <Link href="/" className={`${primaryButtonClass} flex-1`}>
+                            Buscar outros bicos
+                        </Link>
+                    </>
+                }
+            />
 
             <ModalStructure
                 open={activeModal === "report"}

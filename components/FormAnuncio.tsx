@@ -7,22 +7,10 @@ import type { FormEvent, ReactNode } from "react";
 import { addDays, formatPhone, getToday } from "@/lib/utils";
 import Icon from "./Icon";
 
-export type PaymentUnit = "por hora" | "pela diária" | "pelo serviço";
-
-export type AnuncioFormValues = {
-    title: string;
-    category: string;
-    date: string;
-    startTime: string;
-    endTime: string;
-    value: string;
-    unit: PaymentUnit;
-    city: string;
-    neighborhood: string;
-    description: string;
-    advertiser: string;
-    whatsapp: string;
-};
+import { PAYMENT_UNITS } from "@/types/Opportunity";
+import type { AnuncioFormValues, PaymentUnit } from "@/types/Opportunity";
+export { PAYMENT_UNITS } from "@/types/Opportunity";
+export type { PaymentUnit, AnuncioFormValues } from "@/types/Opportunity";
 
 type Errors = Partial<Record<keyof AnuncioFormValues, string>>;
 
@@ -37,6 +25,7 @@ type FormAnuncioProps = {
     disabled?: boolean;
     error?: string;
     cancelHref?: string;
+    onCancel?: () => void;
 };
 
 export const EMPTY_ANUNCIO: AnuncioFormValues = {
@@ -53,12 +42,6 @@ export const EMPTY_ANUNCIO: AnuncioFormValues = {
     advertiser: "",
     whatsapp: "",
 };
-
-export const PAYMENT_UNITS: PaymentUnit[] = [
-    "por hora",
-    "pela diária",
-    "pelo serviço",
-];
 
 export function isValidDate(value: string) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
@@ -234,6 +217,7 @@ export default function FormAnuncio({
     disabled = false,
     error = "",
     cancelHref,
+    onCancel,
 }: FormAnuncioProps) {
     const [errors, setErrors] = useState<Errors>({});
     const dateInput = useRef<HTMLInputElement>(null);
@@ -706,7 +690,15 @@ export default function FormAnuncio({
                 )}
 
                 <div className="flex flex-col-reverse gap-3 sm:flex-row">
-                    {cancelHref && !submitting && (
+                    {onCancel && !submitting ? (
+                        <button
+                            type="button"
+                            onClick={onCancel}
+                            className="inline-flex min-h-12 cursor-pointer items-center justify-center rounded-xl border border-border px-5 py-3 text-sm font-semibold text-foreground-secondary hover:bg-surface-subtle focus-visible:outline-focus"
+                        >
+                            Voltar sem salvar
+                        </button>
+                    ) : cancelHref && !submitting && (
                         <Link
                             href={cancelHref}
                             className="inline-flex min-h-12 items-center justify-center rounded-xl border border-border px-5 py-3 text-sm font-semibold text-foreground-secondary hover:bg-surface-subtle"

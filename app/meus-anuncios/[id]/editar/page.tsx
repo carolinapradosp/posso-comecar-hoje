@@ -13,6 +13,7 @@ import mockData from "../../../../mock/data.json";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { OPPORTUNITIES_KEY, SESSION_KEY } from "@/lib/constants";
+import ModalStructure from "@/components/ModalStructure";
 import FormAnuncio from "@/components/FormAnuncio";
 import { isLocalOpportunity, type AnuncioFormValues, type LocalOpportunity } from "@/types/Opportunity";
 import Icon from "@/components/Icon";
@@ -251,10 +252,42 @@ function EditForm({
         whatsapp: initialOpportunity.whatsapp,
     }));
 
+    const [initialForm] = useState(() => ({ ...form }));
+    const [discardOpen, setDiscardOpen] = useState(false);
+    const [leaving, setLeaving] = useState(false);
     const [saveError, setSaveError] = useState("");
     const [saving, setSaving] = useState(false);
     const [saved, setSaved] = useState(false);
     const [now, setNow] = useState(() => Date.now());
+    const hasChanges = (Object.keys(initialForm) as (keyof AnuncioFormValues)[])
+        .some((key) => form[key] !== initialForm[key]);
+    const shouldWarn = hasChanges && !saved && !leaving;
+
+    useEffect(() => {
+        if (!shouldWarn) return;
+        function handleBeforeUnload(event: BeforeUnloadEvent) {
+            event.preventDefault();
+            event.returnValue = "";
+        }
+        window.addEventListener("beforeunload", handleBeforeUnload);
+        return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+    }, [shouldWarn]);
+
+    function requestLeave() {
+        if (saving || leaving) return;
+        if (hasChanges && !saved) {
+            setDiscardOpen(true);
+            return;
+        }
+        router.push("/meus-anuncios");
+    }
+
+    function discardChanges() {
+        setLeaving(true);
+        setDiscardOpen(false);
+        router.push("/meus-anuncios");
+    }
+
 
     useEffect(() => {
         const interval = window.setInterval(() => {
@@ -379,13 +412,15 @@ function EditForm({
 
     return (
         <>
-            <Link
-                href="/meus-anuncios"
-                className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground-secondary hover:text-primary focus-visible:outline-focus"
+            <button
+                type="button"
+                onClick={requestLeave}
+                disabled={saving || leaving}
+                className="cursor-pointer disabled:opacity-60 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground-secondary hover:text-primary focus-visible:outline-focus"
             >
                 <Icon name="arrow" className="h-4 w-4 rotate-180" />
                 Voltar para meus anúncios
-            </Link>
+            </button>
 
             <div className="mb-7 mt-5">
                 <p className="text-xs font-bold uppercase tracking-wider text-primary">
@@ -421,7 +456,33 @@ function EditForm({
                 submitting={saving}
                 disabled={expired}
                 error={saveError}
-                cancelHref="/meus-anuncios"
+                onCancel={requestLeave}
+            />
+
+            <ModalStructure
+                open={discardOpen}
+                onClose={() => setDiscardOpen(false)}
+                title="Descartar alterações?"
+                description="Você tem alterações que ainda não foram salvas. Se sair agora, esses ajustes serão perdidos."
+                footer={
+                    <>
+                        <button
+                            type="button"
+                            data-modal-focus
+                            onClick={() => setDiscardOpen(false)}
+                            className="min-h-12 flex-1 cursor-pointer rounded-xl border border-border px-5 py-3 text-sm font-semibold text-foreground-secondary hover:bg-surface-subtle focus-visible:outline-focus"
+                        >
+                            Continuar editando
+                        </button>
+                        <button
+                            type="button"
+                            onClick={discardChanges}
+                            className="min-h-12 flex-1 cursor-pointer rounded-xl bg-danger px-5 py-3 text-sm font-bold text-danger-foreground hover:bg-danger-hover focus-visible:outline-focus"
+                        >
+                            Descartar e sair
+                        </button>
+                    </>
+                }
             />
         </>
     );
