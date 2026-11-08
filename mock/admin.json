@@ -1,0 +1,7 @@
+{
+  "id": "admin-demo",
+  "name": "Administrador",
+  "email": "admin@possocomecarhoje.com.br",
+  "password": "Admin123!",
+  "role": "admin"
+}

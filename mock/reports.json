@@ -1,0 +1,7 @@
+[
+  { "id": "denuncia-001", "opportunityId": "1", "opportunitySource": "mock", "opportunityTitle": "Atendimento em bar", "reason": "Informações incorretas", "observation": "Exemplo fictício: o horário informado na conversa seria diferente do anúncio.", "createdAt": "2026-11-07T09:30:00-03:00" },
+  { "id": "denuncia-002", "opportunityId": "4", "opportunitySource": "mock", "opportunityTitle": "Auxiliar de cozinha", "reason": "Cobrança para se candidatar", "observation": "Exemplo fictício: teria sido solicitada uma taxa para reservar a vaga.", "createdAt": "2026-11-07T08:15:00-03:00" },
+  { "id": "denuncia-003", "opportunityId": "5", "opportunitySource": "mock", "opportunityTitle": "Apoio na organização de evento", "reason": "Suspeita de golpe", "observation": "Exemplo fictício para testar a análise administrativa.", "createdAt": "2026-11-06T17:40:00-03:00" },
+  { "id": "denuncia-004", "opportunityId": "1", "opportunitySource": "mock", "opportunityTitle": "Atendimento em bar", "reason": "Outro motivo", "observation": "", "createdAt": "2026-11-06T14:20:00-03:00" },
+  { "id": "denuncia-005", "opportunityId": "3", "opportunitySource": "mock", "opportunityTitle": "Limpeza de loja", "reason": "Conteúdo inadequado", "observation": "Exemplo fictício para testar o arquivamento de uma denúncia.", "createdAt": "2026-11-05T10:00:00-03:00" }
+]

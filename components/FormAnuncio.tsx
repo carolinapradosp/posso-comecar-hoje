@@ -24,6 +24,7 @@ type FormAnuncioProps = {
     submitting?: boolean;
     disabled?: boolean;
     error?: string;
+    whatsappReadOnly?: boolean;
     cancelHref?: string;
     onCancel?: () => void;
 };
@@ -216,6 +217,7 @@ export default function FormAnuncio({
     submitting = false,
     disabled = false,
     error = "",
+    whatsappReadOnly = false,
     cancelHref,
     onCancel,
 }: FormAnuncioProps) {
@@ -237,7 +239,7 @@ export default function FormAnuncio({
         key: K,
         value: AnuncioFormValues[K],
     ) {
-        if (blocked) return;
+        if (blocked || (key === "whatsapp" && whatsappReadOnly)) return;
 
         if (!isCreate && (key === "advertiser" || key === "whatsapp")) {
             return;
@@ -612,10 +614,14 @@ export default function FormAnuncio({
                                 name="whatsapp"
                                 label="WhatsApp com DDD"
                                 error={errors.whatsapp}
-                                help="No anúncio publicado, esse contato será disponibilizado aos interessados. Antes da publicação, será necessário verificar o telefone."
+                                help={whatsappReadOnly
+                                    ? "Este é o telefone usado no seu acesso. O anúncio ficará vinculado a esse número e o contato não pode ser alterado aqui."
+                                    : "No anúncio publicado, esse contato será disponibilizado aos interessados. Antes da publicação, será necessário verificar o telefone."}
                             >
                                 <input
                                     {...inputProps("whatsapp", true)}
+                                    readOnly={whatsappReadOnly}
+                                    className={`${inputProps("whatsapp", true).className} read-only:cursor-default read-only:bg-surface-muted`}
                                     type="tel"
                                     inputMode="tel"
                                     autoComplete="tel-national"

@@ -11,9 +11,10 @@ import mockData from "@/mock/data.json";
 import Footer from "@/components/Footer";
 import Icon from "@/components/Icon";
 import Header from "@/components/Header";
-import { addDays, getClientSnapshot, getServerSnapshot, getToday, subscribeToHydration } from "@/lib/utils";
+import { addDays, getClientSnapshot, getServerSnapshot, subscribeToHydration } from "@/lib/utils";
 import CardBico from "@/components/CardBico";
-import { readOpportunityList } from "@/types/Opportunity";
+import { OPPORTUNITIES_KEY } from "@/lib/constants";
+import { ADMIN_DATA_EVENT, ADMIN_REMOVALS_KEY, getAdminStatus, readAdminOpportunities } from "@/lib/admin-opportunities";
 
 type DateFilter = "all" | "today" | "tomorrow" | "custom";
 
@@ -43,7 +44,21 @@ const STORAGE_KEY = "posso-comecar-hoje:filters";
 
 const CITIES = mockData.cities;
 const CATEGORIES = mockData.categories;
-const OPPORTUNITIES = readOpportunityList(mockData.opportunities);
+// Compartilha a leitura dos exemplos, anúncios locais e remoções com o admin.
+function readHomeSnapshot() {
+  const data = readAdminOpportunities();
+  return { data, now: Date.now() };
+}
+
+const DAY_FORMATTER = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit",
+});
+
+function getDayInSaoPaulo(now: number) {
+  const parts = DAY_FORMATTER.formatToParts(new Date(now));
+  const part = (type: string) => parts.find((item) => item.type === type)?.value ?? "";
+  return `${part("year")}-${part("month")}-${part("day")}`;
+}
 
 const DATE_FILTERS: { value: DateFilter; label: string }[] = [
   { value: "all", label: "Todos" },
@@ -160,18 +175,36 @@ function HomeContent() {
 
   const [page, setPage] = useState(1);
 
-  // Inicializados uma vez, após a hidratação no navegador.
-  const [referenceDates] = useState(() => {
-    const today = getToday();
+  const [{ data, now }, setSnapshot] = useState(readHomeSnapshot);
+  const today = getDayInSaoPaulo(now);
+  const tomorrow = addDays(today, 1);
+  const opportunities = data.items;
+  const loadError = Boolean(data.error);
 
-    return {
-      today,
-      tomorrow: addDays(today, 1),
+  useEffect(() => {
+    function refresh() { setSnapshot(readHomeSnapshot()); }
+    function handleStorage(event: StorageEvent) {
+      if (event.key === null || event.key === OPPORTUNITIES_KEY || event.key === ADMIN_REMOVALS_KEY) refresh();
+    }
+    function handleVisibility() {
+      if (document.visibilityState === "visible") refresh();
+    }
+    // Também percebe alterações na mesma aba e a passagem do horário de início.
+    const interval = window.setInterval(refresh, 1000);
+    window.addEventListener("storage", handleStorage);
+    window.addEventListener(ADMIN_DATA_EVENT, refresh);
+    window.addEventListener("focus", refresh);
+    window.addEventListener("pageshow", refresh);
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener("storage", handleStorage);
+      window.removeEventListener(ADMIN_DATA_EVENT, refresh);
+      window.removeEventListener("focus", refresh);
+      window.removeEventListener("pageshow", refresh);
+      document.removeEventListener("visibilitychange", handleVisibility);
     };
-  });
-
-  const { today, tomorrow } = referenceDates;
-  const opportunities = OPPORTUNITIES;
+  }, []);
 
   // Sincroniza as preferências com o navegador, sem chamar setState.
   useEffect(() => {
@@ -196,6 +229,8 @@ function HomeContent() {
   }
 
   const results = useMemo(() => {
+    // Não exibe uma lista potencialmente desatualizada se a leitura falhar.
+    if (loadError) return [];
     const search = normalize(filters.search.trim());
 
     const selectedDate =
@@ -208,6 +243,7 @@ function HomeContent() {
             : "";
 
     return opportunities
+      .filter((opportunity) => getAdminStatus(opportunity, now) === "open")
       .filter((opportunity) => {
         const searchableText = normalize(
           [
@@ -232,7 +268,7 @@ function HomeContent() {
           `${b.date}T${b.startTime}`,
         ),
       );
-  }, [opportunities, filters, today, tomorrow]);
+  }, [opportunities, filters, today, tomorrow, now, loadError]);
 
   const totalPages = Math.ceil(results.length / CARDS_PER_PAGE);
   const currentPage = Math.min(page, Math.max(1, totalPages));
@@ -431,11 +467,13 @@ function HomeContent() {
               aria-live="polite"
               className="mt-1 text-sm text-foreground-muted"
             >
-              {totalPages > 1 && `Exibindo ${startIndex + 1} a ${startIndex + pageResults.length} de `}
-              {results.length}{" "}
-              {results.length === 1
-                ? "oportunidade demonstrativa"
-                : "oportunidades demonstrativas"}
+              {loadError ? "Lista temporariamente indisponível" : (
+                <>
+                  {totalPages > 1 && `Exibindo ${startIndex + 1} a ${startIndex + pageResults.length} de `}
+                  {results.length}{" "}
+                  {results.length === 1 ? "bico disponível" : "bicos disponíveis"}
+                </>
+              )}
             </p>
           </div>
 
@@ -444,14 +482,23 @@ function HomeContent() {
           </span>
         </div>
 
-        {results.length === 0 ? (
+        {loadError ? (
+          <div role="alert" className="rounded-2xl border border-warning-border bg-warning-soft px-6 py-10 text-center text-warning-foreground">
+            <h3 className="text-lg font-bold">Não foi possível conferir os bicos disponíveis.</h3>
+            <p className="mt-3 text-sm leading-6">Tente carregar a lista novamente.</p>
+            <button type="button" onClick={() => setSnapshot(readHomeSnapshot())}
+              className="mt-5 min-h-11 cursor-pointer rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground hover:bg-primary-hover focus-visible:outline-focus">
+              Tentar novamente
+            </button>
+          </div>
+        ) : results.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-border-strong bg-surface px-6 py-14 text-center">
             <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary-soft text-primary">
               <Icon name="search" className="h-6 w-6" />
             </span>
 
             <h3 className="mt-4 text-lg font-bold">
-              Nenhum bico encontrado por aqui
+              Nenhum bico disponível por aqui
             </h3>
 
             <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-foreground-muted">
@@ -463,7 +510,7 @@ function HomeContent() {
               onClick={clearFilters}
               className="mt-5 min-h-11 cursor-pointer rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-hover focus-visible:outline-focus"
             >
-              Ver todos os exemplos
+              Ver bicos disponíveis
             </button>
           </div>
         ) : (

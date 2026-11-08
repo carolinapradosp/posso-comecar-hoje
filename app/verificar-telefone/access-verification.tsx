@@ -4,7 +4,6 @@
 import { ACCESS_PHONE_KEY, DEMO_CODE, SESSION_KEY } from "@/lib/constants";
 import { formatPhone } from "@/lib/utils";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
 
@@ -18,7 +17,6 @@ function readAccessPhone() {
 }
 
 export default function AccessVerification() {
-    const router = useRouter();
     const inputRef = useRef<HTMLInputElement>(null);
     const [phone] = useState(readAccessPhone);
     const [code, setCode] = useState("");
@@ -72,7 +70,7 @@ export default function AccessVerification() {
             return;
         }
         setSubmitting(true);
-        router.replace("/meus-anuncios");
+        window.location.replace("/meus-anuncios");
     }
 
     if (!phone) {
