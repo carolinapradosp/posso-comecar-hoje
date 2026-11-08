@@ -88,17 +88,6 @@ export default function AdminLoginPage() {
 
     return (
         <div className="flex min-h-screen flex-col bg-background font-sans text-foreground">
-            <header className="border-b border-border bg-surface">
-                <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6">
-                    <Link href="/" className="text-sm font-extrabold leading-tight focus-visible:outline-focus sm:text-base">
-                        Posso Começar <span className="block text-primary">Hoje</span>
-                    </Link>
-                    <span className="rounded-lg bg-surface-muted px-3 py-2 text-xs font-semibold text-foreground-secondary">
-                        Área administrativa
-                    </span>
-                </div>
-            </header>
-
             <main className="mx-auto flex w-full max-w-lg flex-1 flex-col justify-center px-4 py-8 sm:px-6 sm:py-12">
                 <Link href="/" className="mb-5 inline-flex min-h-11 self-start items-center text-sm font-semibold text-foreground-secondary hover:text-primary focus-visible:outline-focus">
                     Voltar para o site
@@ -161,9 +150,6 @@ export default function AdminLoginPage() {
                     </aside>
                 </section>
             </main>
-            <footer className="px-4 pb-6 text-center text-xs leading-6 text-foreground-muted">
-                Posso Começar Hoje · Administração
-            </footer>
         </div>
     );
 }

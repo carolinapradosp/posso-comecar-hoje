@@ -2,7 +2,9 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
+    Suspense,
     useEffect,
     useRef,
     useState,
@@ -117,21 +119,11 @@ export default function VerifyPhonePage() {
 
             <main className="mx-auto w-full max-w-xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
                 {hydrated ? (
-                    <VerificationFlow />
+                    <Suspense fallback={<VerificationLoading />}>
+                        <VerificationFlow />
+                    </Suspense>
                 ) : (
-                    <div
-                        aria-busy="true"
-                        className="rounded-2xl border border-border bg-surface p-7"
-                    >
-                        <p role="status" className="text-sm text-foreground-secondary">
-                            Carregando verificação...
-                        </p>
-
-                        <div
-                            aria-hidden="true"
-                            className="mt-6 h-56 animate-pulse rounded-xl bg-surface-muted motion-reduce:animate-none"
-                        />
-                    </div>
+                    <VerificationLoading />
                 )}
             </main>
 
@@ -140,18 +132,46 @@ export default function VerifyPhonePage() {
     );
 }
 
-function VerificationFlow() {
-    // Esse componente só é montado após a hidratação,
-    // conforme a estrutura existente desta página.
-    const [origin] = useState(() =>
-        new URLSearchParams(window.location.search).get("origem"),
+function VerificationLoading() {
+    return (
+        <div aria-busy="true" className="rounded-2xl border border-border bg-surface p-7">
+            <p role="status" className="text-sm text-foreground-secondary">
+                Carregando verificação...
+            </p>
+            <div aria-hidden="true" className="mt-6 h-56 animate-pulse rounded-xl bg-surface-muted motion-reduce:animate-none" />
+        </div>
     );
+}
+
+function VerificationFlow() {
+    // Acompanha as mudanças de URL durante a navegação do Next.
+    // O componente é montado após a hidratação e dentro de Suspense.
+    const searchParams = useSearchParams();
+    const origin = searchParams.get("origem");
 
     if (origin === "acessar") {
         return <AccessVerification />;
     }
 
-    return <PublicationVerificationFlow />;
+    // Mantém compatibilidade com o acesso à verificação de publicação sem parâmetro.
+    if (origin === "publicar" || origin === null) {
+        return <PublicationVerificationFlow />;
+    }
+
+    return (
+        <section className="rounded-2xl border border-border bg-surface p-6 text-center shadow-sm sm:p-8">
+            <h1 className="text-2xl font-extrabold tracking-tight">Escolha como continuar.</h1>
+            <p className="mt-3 text-sm leading-7 text-foreground-secondary">
+                Este link de verificação não tem uma origem válida. Volte ao acesso ou à publicação.
+            </p>
+            <Link href="/acessar" className={`${PRIMARY_BUTTON} mt-6 w-full`}>
+                Acessar meus anúncios
+            </Link>
+            <Link href="/publicar" className="mt-3 flex min-h-11 items-center justify-center text-sm font-semibold text-primary hover:underline focus-visible:outline-focus">
+                Publicar um bico
+            </Link>
+        </section>
+    );
 }
 
 function PublicationVerificationFlow() {
