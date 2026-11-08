@@ -1,9 +1,8 @@
-// app\publicar\page.tsx
 "use client";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import mockData from "../../mock/data.json";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -11,6 +10,7 @@ import { formatPhone, getClientSnapshot, getServerSnapshot, getToday, subscribeT
 import { DRAFT_STORAGE_KEY } from "@/lib/constants";
 import FormAnuncio, { type AnuncioFormValues, EMPTY_ANUNCIO, isValidDate, PAYMENT_UNITS } from "@/components/FormAnuncio";
 import Icon from "@/components/Icon";
+import { getAdvertiserPhone, useAdvertiserPhone } from "@/lib/advertiser-session";
 
 function readDraft(): AnuncioFormValues {
     const initial: AnuncioFormValues = { ...EMPTY_ANUNCIO, date: getToday() };
@@ -66,28 +66,40 @@ export default function PublishPage() {
 
 function PublishContent() {
     const router = useRouter();
+    const sessionPhone = useAdvertiserPhone();
     const [draft, setDraft] = useState<AnuncioFormValues>(readDraft);
+    const formValues = useMemo(() => sessionPhone
+        ? { ...draft, whatsapp: formatPhone(sessionPhone) }
+        : draft, [draft, sessionPhone]);
     const [storageError, setStorageError] = useState("");
     const [submitting, setSubmitting] = useState(false);
 
     useEffect(() => {
         try {
-            localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(draft));
+            localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(formValues));
         } catch {
             // Uma falha de armazenamento também será verificada no envio.
         }
-    }, [draft]);
+    }, [formValues]);
 
     function handleChange(values: AnuncioFormValues) {
-        setDraft(values);
+        setDraft(sessionPhone ? { ...values, whatsapp: formatPhone(sessionPhone) } : values);
         setStorageError("");
     }
 
     function handleSubmit(values: AnuncioFormValues) {
         if (submitting) return;
         setStorageError("");
+        const currentPhone = getAdvertiserPhone();
+        if (currentPhone !== sessionPhone) {
+            setStorageError("Seu acesso mudou. Confira o telefone exibido e tente continuar novamente.");
+            return;
+        }
+        const submission = currentPhone
+            ? { ...values, whatsapp: formatPhone(currentPhone) }
+            : values;
         try {
-            localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(values));
+            localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(submission));
         } catch {
             setStorageError("Não foi possível guardar o rascunho neste navegador. Seus dados continuam no formulário. Habilite o armazenamento local para continuar.");
             return;
@@ -121,7 +133,8 @@ function PublishContent() {
             </ol>
             <FormAnuncio
                 mode="create"
-                values={draft}
+                values={formValues}
+                whatsappReadOnly={Boolean(sessionPhone)}
                 categories={mockData.categories}
                 cities={mockData.cities}
                 onChange={handleChange}

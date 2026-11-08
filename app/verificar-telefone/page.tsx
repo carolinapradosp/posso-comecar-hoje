@@ -14,9 +14,10 @@ import type { FormEvent } from "react";
 import AccessVerification from "./access-verification";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import { DEMO_CODE, DRAFT_STORAGE_KEY, OPPORTUNITIES_STORAGE_KEY } from "@/lib/constants";
+import { DEMO_CODE, DRAFT_STORAGE_KEY, OPPORTUNITIES_STORAGE_KEY, SESSION_KEY } from "@/lib/constants";
 import Icon from "@/components/Icon";
-import { getClientSnapshot, getServerSnapshot, subscribeToHydration } from "@/lib/utils";
+import { getAdvertiserPhone, useAdvertiserPhone } from "@/lib/advertiser-session";
+import { formatPhone, getClientSnapshot, getServerSnapshot, subscribeToHydration } from "@/lib/utils";
 
 import { isAnuncioFormValues, type AnuncioFormValues, type LocalOpportunity } from "@/types/Opportunity";
 
@@ -34,7 +35,8 @@ function readDraft(): AnuncioFormValues | null {
         const parsed: unknown = JSON.parse(saved);
 
         if (!isAnuncioFormValues(parsed)) return null;
-        const data = parsed;
+        const sessionPhone = getAdvertiserPhone();
+        const data = sessionPhone ? { ...parsed, whatsapp: sessionPhone } : parsed;
 
         if (
             !data.title.trim() ||
@@ -175,6 +177,9 @@ function VerificationFlow() {
 }
 
 function PublicationVerificationFlow() {
+    const sessionPhone = useAdvertiserPhone();
+    const [initialSessionPhone] = useState(getAdvertiserPhone);
+    const sessionChanged = sessionPhone !== initialSessionPhone;
     const [draft] = useState<AnuncioFormValues | null>(readDraft);
     const [code, setCode] = useState("");
     const [error, setError] = useState("");
@@ -218,6 +223,14 @@ function PublicationVerificationFlow() {
 
         setError("");
         setNotice("");
+
+        const currentSessionPhone = getAdvertiserPhone();
+        if (currentSessionPhone !== initialSessionPhone) {
+            setError("Seu acesso mudou durante a publicação. Volte ao anúncio e confira o telefone antes de continuar.");
+            return;
+        }
+        // Usa a sessão atual, nunca um contato diferente vindo do rascunho.
+        const publicationPhone = currentSessionPhone ?? draft.whatsapp.replace(/\D/g, "");
 
         if (!/^\d{6}$/.test(code)) {
             setError("Digite os 6 números do código.");
@@ -281,7 +294,7 @@ function PublicationVerificationFlow() {
                 neighborhood: draft.neighborhood.trim(),
                 description: draft.description.trim(),
                 advertiser: draft.advertiser.trim(),
-                whatsapp: draft.whatsapp.replace(/\D/g, ""),
+                whatsapp: publicationPhone,
                 status: "open",
                 isDemo: true,
                 createdAt: new Date().toISOString(),
@@ -313,9 +326,9 @@ function PublicationVerificationFlow() {
             }
             try {
                 sessionStorage.setItem(
-                    "posso-comecar-hoje:advertiser-session",
+                    SESSION_KEY,
                     JSON.stringify({
-                        phone: draft.whatsapp.replace(/\D/g, ""),
+                        phone: publicationPhone,
                         isDemo: true,
                         signedInAt: new Date().toISOString(),
                     }),
@@ -462,15 +475,20 @@ function PublicationVerificationFlow() {
                     </p>
 
                     <p className="mt-2 text-xl font-bold tracking-tight">
-                        {draft.whatsapp}
+                        {formatPhone(draft.whatsapp)}
                     </p>
 
                     <Link
                         href="/publicar#whatsapp"
                         className="mt-1 inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline focus-visible:outline-focus"
                     >
-                        Corrigir telefone
+                        {initialSessionPhone ? "Voltar ao anúncio" : "Corrigir telefone"}
                     </Link>
+                    {initialSessionPhone && (
+                        <p className="mt-2 text-xs leading-6 text-foreground-muted">
+                            Este anúncio ficará vinculado ao telefone do seu acesso.
+                        </p>
+                    )}
                 </div>
 
                 <div className="mt-4 rounded-xl border border-warning-border bg-warning-soft p-4 text-center">
@@ -488,6 +506,11 @@ function PublicationVerificationFlow() {
                     </p>
                 </div>
 
+                {sessionChanged && (
+                    <p role="alert" className="mt-5 rounded-xl border border-warning-border bg-warning-soft p-4 text-sm leading-6 text-warning-foreground">
+                        Seu acesso mudou. Volte ao anúncio para conferir o telefone antes de continuar.
+                    </p>
+                )}
                 <form onSubmit={handleSubmit} noValidate className="mt-6">
                     <label
                         htmlFor="verification-code"
@@ -506,7 +529,7 @@ function PublicationVerificationFlow() {
                         maxLength={6}
                         required
                         value={code}
-                        disabled={submitting}
+                        disabled={submitting || sessionChanged}
                         onChange={(event) => {
                             setCode(
                                 event.target.value.replace(/\D/g, "").slice(0, 6),
@@ -539,7 +562,7 @@ function PublicationVerificationFlow() {
 
                     <button
                         type="submit"
-                        disabled={submitting}
+                        disabled={submitting || sessionChanged}
                         className={`${PRIMARY_BUTTON} mt-5 w-full`}
                     >
                         {submitting
@@ -556,7 +579,7 @@ function PublicationVerificationFlow() {
 
                     <button
                         type="button"
-                        disabled={countdown > 0 || submitting}
+                        disabled={countdown > 0 || submitting || sessionChanged}
                         onClick={resendCode}
                         className="mt-1 min-h-11 cursor-pointer px-3 text-sm font-semibold text-primary hover:underline disabled:cursor-not-allowed disabled:text-foreground-muted disabled:no-underline focus-visible:outline-focus"
                     >
