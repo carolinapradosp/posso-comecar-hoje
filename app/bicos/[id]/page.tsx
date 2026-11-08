@@ -5,8 +5,8 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { FormEvent } from "react";
+import { createLocalReport, REPORT_REASONS } from "@/lib/reports";
 
-import mockData from "../../../mock/data.json";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { NAME_STORAGE_KEY, OPPORTUNITIES_KEY } from "@/lib/constants";
@@ -14,27 +14,18 @@ import Icon from "@/components/Icon";
 import ModalStructure from "@/components/ModalStructure";
 import { formatCurrency, formatDate, getClientSnapshot, getServerSnapshot, subscribeToHydration } from "@/lib/utils";
 
-import { isLocalOpportunity, readOpportunityList, type Opportunity, type OpportunityStatus } from "@/types/Opportunity";
+import { ADMIN_DATA_EVENT, ADMIN_REMOVALS_KEY, getAdminStatus, readAdminOpportunities } from "@/lib/admin-opportunities";
+import type { AdminOpportunity as Opportunity, AdminStatus } from "@/lib/admin-opportunities";
+type OpportunityStatus = AdminStatus | "unavailable";
 
-const OPPORTUNITIES = readOpportunityList(mockData.opportunities);
-
-// A mesma regra de vencimento utilizada em Meus anúncios: início do bico,
-// no horário de São Paulo. A conferência definitiva virá com o backend.
 function getStatus(opportunity: Opportunity, now = Date.now()): OpportunityStatus {
-    const status = opportunity.status ?? "open";
-    if (status !== "open") return status;
-    const startsAt = new Date(`${opportunity.date}T${opportunity.startTime}:00-03:00`).getTime();
-    return startsAt <= now ? "expired" : "open";
+    return getAdminStatus(opportunity, now);
 }
 
 function findOpportunity(id: string): Opportunity | undefined {
-    const saved = localStorage.getItem(OPPORTUNITIES_KEY);
-    const parsed: unknown = saved ? JSON.parse(saved) : [];
-    if (!Array.isArray(parsed) || !parsed.every(isLocalOpportunity)) {
-        throw new Error("Não foi possível ler os anúncios deste navegador.");
-    }
-    return parsed.find((item) => item.id === id)
-        ?? OPPORTUNITIES.find((item) => item.id === id);
+    const data = readAdminOpportunities();
+    if (data.error) throw new Error("Não foi possível conferir a disponibilidade do anúncio.");
+    return data.items.find((item) => item.id === id);
 }
 
 function loadOpportunity(id: string) {
@@ -50,6 +41,8 @@ const STATUS_LABELS: Record<OpportunityStatus, string> = {
     filled: "Vaga preenchida",
     cancelled: "Anúncio cancelado",
     expired: "Anúncio expirado",
+    removed: "Anúncio removido",
+    unavailable: "Disponibilidade não confirmada",
 };
 
 const CLOSED_MESSAGES: Record<
@@ -59,15 +52,11 @@ const CLOSED_MESSAGES: Record<
     filled: "O anunciante já encontrou alguém para este bico.",
     cancelled: "Este bico foi cancelado pelo anunciante.",
     expired: "O prazo para demonstrar interesse neste bico terminou.",
+    removed: "Este anúncio foi removido pela administração e não está disponível para contato.",
+    unavailable: "Não foi possível conferir a disponibilidade deste anúncio. Tente novamente mais tarde.",
 };
 
-const REPORT_REASONS = [
-    "Suspeita de golpe",
-    "Cobrança para se candidatar",
-    "Informações incorretas",
-    "Conteúdo inadequado",
-    "Outro motivo",
-];
+
 
 function normalizeWhatsApp(value?: string): string | null {
     if (!value) return null;
@@ -215,6 +204,8 @@ function OpportunityDetails({
     const [reportReason, setReportReason] = useState("");
     const [reportObservation, setReportObservation] = useState("");
     const [reportSubmitted, setReportSubmitted] = useState(false);
+    const [reportError, setReportError] = useState("");
+    const reportSent = useRef(false);
 
     const [status, setStatus] = useState<OpportunityStatus>(() => getStatus(opportunity));
     const [unavailableMessage, setUnavailableMessage] = useState("");
@@ -235,19 +226,23 @@ function OpportunityDetails({
                     setActiveModal((active) => active === "interest" ? "unavailable" : active);
                 }
             } catch {
-                // O envio exibirá o erro de leitura e impedirá o contato.
+                setStatus("unavailable");
+                setUnavailableMessage(CLOSED_MESSAGES.unavailable);
+                setActiveModal((active) => active === "interest" ? "unavailable" : active);
             }
         }
         function handleStorage(event: StorageEvent) {
-            if (event.key === OPPORTUNITIES_KEY || event.key === null) refreshAvailability();
+            if (event.key === OPPORTUNITIES_KEY || event.key === ADMIN_REMOVALS_KEY || event.key === null) refreshAvailability();
         }
         const interval = window.setInterval(refreshAvailability, 1000);
         window.addEventListener("storage", handleStorage);
         window.addEventListener("focus", refreshAvailability);
+        window.addEventListener(ADMIN_DATA_EVENT, refreshAvailability);
         return () => {
             window.clearInterval(interval);
             window.removeEventListener("storage", handleStorage);
             window.removeEventListener("focus", refreshAvailability);
+            window.removeEventListener(ADMIN_DATA_EVENT, refreshAvailability);
         };
     }, [opportunity.id]);
 
@@ -265,6 +260,7 @@ function OpportunityDetails({
             }
             return current;
         } catch {
+            setStatus("unavailable");
             setUnavailableMessage("Não conseguimos conferir a disponibilidade deste bico. Tente novamente antes de entrar em contato.");
             setActiveModal("unavailable");
             return null;
@@ -404,6 +400,8 @@ function OpportunityDetails({
         setReportReason("");
         setReportObservation("");
         setReportSubmitted(false);
+        setReportError("");
+        reportSent.current = false;
 
         setActiveModal("report");
     }
@@ -411,10 +409,20 @@ function OpportunityDetails({
     function submitReport(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
 
-        if (!reportReason) return;
-
-        // A denúncia continua simulada.
-        setReportSubmitted(true);
+        if (reportSent.current) return;
+        setReportError("");
+        try {
+            createLocalReport({
+                opportunityId: opportunity.id,
+                opportunitySource: opportunity.source,
+                reason: reportReason,
+                observation: reportObservation,
+            });
+            reportSent.current = true;
+            setReportSubmitted(true);
+        } catch (error) {
+            setReportError(error instanceof Error ? error.message : "Não foi possível salvar a denúncia. Tente novamente.");
+        }
     }
 
     return (
@@ -797,7 +805,7 @@ function OpportunityDetails({
             <ModalStructure
                 open={activeModal === "report"}
                 onClose={() => setActiveModal(null)}
-                title={reportSubmitted ? "Simulação concluída" : "Denunciar anúncio"}
+                title={reportSubmitted ? "Denúncia registrada" : "Denunciar anúncio"}
             >
                 {reportSubmitted ? (
                     <div className="mt-5">
@@ -809,8 +817,8 @@ function OpportunityDetails({
                             role="status"
                             className="mt-4 text-sm leading-7 text-foreground-secondary"
                         >
-                            O fluxo de denúncia foi testado. Nenhuma denúncia foi
-                            enviada ou armazenada nesta versão.
+                            Sua denúncia foi salva neste navegador e está disponível
+                            como pendente na área administrativa deste protótipo.
                         </p>
 
                         <button
@@ -822,7 +830,7 @@ function OpportunityDetails({
                         </button>
                     </div>
                 ) : (
-                    <form onSubmit={submitReport} className="mt-4">
+                    <form onSubmit={submitReport} noValidate className="mt-4">
                         <p className="text-sm leading-6 text-foreground-muted">
                             Conte o que chamou sua atenção neste anúncio.
                         </p>
@@ -875,15 +883,20 @@ function OpportunityDetails({
                             className={`${inputClass} resize-y`}
                         />
 
+                        {reportError && (
+                            <p role="alert" className="mt-4 text-sm leading-6 text-danger-soft-foreground">
+                                {reportError}
+                            </p>
+                        )}
                         <button
                             type="submit"
                             className={`${primaryButtonClass} mt-5 w-full`}
                         >
-                            Simular envio da denúncia
+                            Registrar denúncia
                         </button>
 
                         <p className="mt-3 text-center text-xs leading-5 text-foreground-muted">
-                            Nesta etapa, as informações não serão enviadas.
+                            Neste protótipo, a denúncia fica salva somente neste navegador.
                         </p>
                     </form>
                 )}

@@ -1,3 +1,4 @@
+import { isReport, readLocalReports } from "@/lib/reports";
 import mockReports from "@/mock/reports.json";
 import { getAdminSnapshot, parseAdminSession } from "@/lib/admin-session";
 import { ADMIN_DATA_EVENT } from "@/lib/admin-opportunities";
@@ -6,10 +7,6 @@ import type { AdminReport, Report, ReportReview } from "@/types/Report";
 export const ADMIN_REVIEWS_KEY = "posso-comecar-hoje:admin-report-reviews";
 function isRecord(value: unknown): value is Record<string, unknown> {
     return Boolean(value) && typeof value === "object" && !Array.isArray(value);
-}
-function isReport(value: unknown): value is Report {
-    return isRecord(value) && ["id", "opportunityId", "opportunityTitle", "reason", "observation", "createdAt"].every((key) => typeof value[key] === "string") &&
-        (value.opportunitySource === "mock" || value.opportunitySource === "local") && Number.isFinite(Date.parse(value.createdAt as string));
 }
 function readMocks(): Report[] {
     const data: unknown = mockReports;
@@ -27,7 +24,10 @@ function readReviews(): ReportReview[] {
 }
 export function readAdminReports(): { items: AdminReport[]; error: string } {
     try {
-        const reports = readMocks();
+        const reports = [...readMocks(), ...readLocalReports()];
+        if (new Set(reports.map((item) => item.id)).size !== reports.length) {
+            throw new Error("Há denúncias com IDs repetidos. A análise foi interrompida para preservar os dados.");
+        }
         const reviews = readReviews();
         return { items: reports.map((report) => ({ ...report, review: reviews.find((review) => review.reportId === report.id) })), error: "" };
     } catch (error) {

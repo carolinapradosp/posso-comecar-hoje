@@ -1,3 +1,4 @@
+// app\admin\denuncias\page.tsx
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -7,9 +8,10 @@ import ModalStructure from "@/components/ModalStructure";
 import { OPPORTUNITIES_KEY } from "@/lib/constants";
 import { formatCurrency, formatDate } from "@/lib/utils";
 import { ADMIN_DATA_EVENT, ADMIN_REMOVALS_KEY, ADMIN_STATUS_LABELS, getAdminStatus, readAdminOpportunities, removeAdminOpportunity } from "@/lib/admin-opportunities";
-import type { AdminOpportunity } from "@/lib/admin-opportunities";
 import { ADMIN_REVIEWS_KEY, archiveAdminReport, readAdminReports } from "@/lib/admin-reports";
-import { AdminReport } from "@/types/Report";
+import { LOCAL_REPORTS_KEY } from "@/lib/reports";
+import type { AdminReport } from "@/types/Report";
+import { AdminOpportunity } from "@/lib/admin-opportunities";
 
 const INPUT = "min-h-12 w-full rounded-xl border border-border bg-surface px-3 py-2 text-sm text-foreground outline-none placeholder:text-foreground-muted focus:border-focus focus:ring-4 focus:ring-focus/10";
 const BUTTON = "inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl border border-border px-4 py-2 text-sm font-semibold text-foreground-secondary hover:bg-surface-subtle focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50";
@@ -43,7 +45,7 @@ function Reports() {
     useEffect(() => {
         function refresh() { setData(loadData()); setNow(Date.now()); }
         function storage(event: StorageEvent) {
-            if (event.key === null || [ADMIN_REVIEWS_KEY, ADMIN_REMOVALS_KEY, OPPORTUNITIES_KEY].includes(event.key)) refresh();
+            if (event.key === null || [LOCAL_REPORTS_KEY, ADMIN_REVIEWS_KEY, ADMIN_REMOVALS_KEY, OPPORTUNITIES_KEY].includes(event.key)) refresh();
         }
         const timer = window.setInterval(() => setNow(Date.now()), 1000);
         window.addEventListener("storage", storage);
@@ -89,7 +91,7 @@ function Reports() {
 
     return <>
         <div className="mb-6 flex flex-wrap items-start justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-wider text-primary">Administração</p><h1 className="mt-2 text-3xl font-extrabold tracking-tight">Denúncias</h1><p className="mt-3 text-sm leading-7 text-foreground-secondary">Confira os relatos e registre a conclusão da análise.</p></div><button type="button" className={BUTTON} onClick={() => { setData(loadData()); setNow(Date.now()); }}>Atualizar</button></div>
-        <p className="mb-5 rounded-xl border border-info-border bg-info-soft p-4 text-sm leading-6 text-info-foreground">Denúncias fictícias para testar o fluxo. As decisões ficam salvas neste navegador. A remoção ainda vale apenas na simulação administrativa.</p>
+        <p className="mb-5 rounded-xl border border-info-border bg-info-soft p-4 text-sm leading-6 text-info-foreground">Exemplos fictícios e denúncias registradas neste navegador. As análises ficam salvas localmente. A remoção também bloqueia o anúncio nas telas do usuário neste protótipo.</p>
         {data.reports.error && <p role="alert" className="mb-5 rounded-xl border border-danger-border bg-danger-soft p-4 text-sm text-danger-soft-foreground">{data.reports.error} Tente atualizar os dados.</p>}
         {data.opportunities.error && <p role="alert" className="mb-5 rounded-xl border border-warning-border bg-warning-soft p-4 text-sm text-warning-foreground">{data.opportunities.error} A remoção está desabilitada.</p>}
         <div className="mb-6 grid grid-cols-3 gap-3">{[{ key: "all", label: "Total", value: reports.length }, { key: "pending", label: "Pendentes", value: pending }, { key: "archived", label: "Arquivadas", value: reports.length - pending }].map((item) => <button key={item.key} type="button" aria-pressed={status === item.key} onClick={() => { setStatus(item.key); setPage(1); }} className={`cursor-pointer rounded-2xl border bg-surface p-4 text-left focus-visible:outline-focus ${status === item.key ? "border-primary" : "border-border"}`}><span className="text-xs font-semibold text-foreground-secondary">{item.label}</span><span className="mt-2 block text-2xl font-extrabold text-primary">{item.value}</span></button>)}</div>

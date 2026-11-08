@@ -17,7 +17,11 @@ import {
 
 import { isLocalOpportunity, type LocalOpportunity, type OpportunityStatus } from "@/types/Opportunity";
 
-type Filter = "all" | OpportunityStatus;
+import { ADMIN_DATA_EVENT, ADMIN_REMOVALS_KEY, readRemovals, type Removal } from "@/lib/admin-opportunities";
+
+type DisplayStatus = OpportunityStatus | "removed";
+type ManagedOpportunity = LocalOpportunity & { removal?: Removal };
+type Filter = "all" | DisplayStatus;
 
 type AdvertiserSession = {
     phone: string;
@@ -29,18 +33,20 @@ type PendingAction = {
     opportunity: LocalOpportunity;
 };
 
-const STATUS_LABELS: Record<OpportunityStatus, string> = {
+const STATUS_LABELS: Record<DisplayStatus, string> = {
     open: "Aberto",
     filled: "Preenchido",
     cancelled: "Cancelado",
     expired: "Expirado",
+    removed: "Removido pelo admin",
 };
 
-const STATUS_CLASSES: Record<OpportunityStatus, string> = {
+const STATUS_CLASSES: Record<DisplayStatus, string> = {
     open: "bg-success-soft text-success-foreground",
     filled: "bg-info-soft text-info-foreground",
     cancelled: "bg-danger-soft text-danger-soft-foreground",
     expired: "bg-surface-muted text-foreground-secondary",
+    removed: "bg-danger-soft text-danger-soft-foreground",
 };
 
 const FILTERS: { value: Filter; label: string }[] = [
@@ -49,6 +55,7 @@ const FILTERS: { value: Filter; label: string }[] = [
     { value: "filled", label: "Preenchidos" },
     { value: "cancelled", label: "Cancelados" },
     { value: "expired", label: "Expirados" },
+    { value: "removed", label: "Removidos" },
 ];
 
 const PRIMARY_BUTTON =
@@ -136,20 +143,24 @@ function readOpportunities(): LocalOpportunity[] {
 
 function loadData() {
     try {
+        const removals = readRemovals();
         return {
-            opportunities: readOpportunities(),
+            opportunities: readOpportunities().map((item) => ({
+                ...item, removal: removals.find((record) => record.id === item.id && record.source === "local"),
+            })),
             error: "",
         };
     } catch {
         return {
-            opportunities: [] as LocalOpportunity[],
+            opportunities: [] as ManagedOpportunity[],
             error:
                 "Não foi possível ler os anúncios deste navegador. Nenhum dado foi alterado.",
         };
     }
 }
 
-function effectiveStatus(opportunity: LocalOpportunity, now: number): OpportunityStatus {
+function effectiveStatus(opportunity: ManagedOpportunity, now: number): DisplayStatus {
+    if (opportunity.removal) return "removed";
     if (opportunity.status !== "open") return opportunity.status;
 
     const start = new Date(
@@ -214,22 +225,22 @@ function MyAdvertisementsContent() {
         }
 
         function onStorage(event: StorageEvent) {
-            if (event.key === OPPORTUNITIES_KEY || event.key === null) {
+            if (event.key === OPPORTUNITIES_KEY || event.key === ADMIN_REMOVALS_KEY || event.key === null) {
                 refresh();
             }
         }
 
-        const timer = window.setInterval(() => {
-            setNow(Date.now());
-        }, 1000);
+        const timer = window.setInterval(refresh, 1000);
 
         window.addEventListener("storage", onStorage);
         window.addEventListener("focus", refresh);
+        window.addEventListener(ADMIN_DATA_EVENT, refresh);
 
         return () => {
             window.clearInterval(timer);
             window.removeEventListener("storage", onStorage);
             window.removeEventListener("focus", refresh);
+            window.removeEventListener(ADMIN_DATA_EVENT, refresh);
         };
     }, []);
 
@@ -294,6 +305,13 @@ function MyAdvertisementsContent() {
                 return;
             }
 
+            const removal = readRemovals().find((record) => record.id === opportunity.id && record.source === "local");
+            if (removal && pending.type !== "delete") {
+                setActionError("Este anúncio foi removido pela administração. Não é possível editar, duplicar ou alterar sua situação.");
+                setData(loadData());
+                return;
+            }
+
             if (pending.type === "delete") {
                 const updated = latest.filter(
                     (item) =>
@@ -309,10 +327,7 @@ function MyAdvertisementsContent() {
                     JSON.stringify(updated),
                 );
 
-                setData({
-                    opportunities: updated,
-                    error: "",
-                });
+                setData(loadData());
 
                 setNotice("Anúncio excluído.");
                 closeAction();
@@ -347,7 +362,7 @@ function MyAdvertisementsContent() {
                 setActionError(
                     "Este anúncio já foi encerrado ou expirou. Feche esta janela para consultar a situação atual.",
                 );
-                setData({ opportunities: latest, error: "" });
+                setData(loadData());
                 setNow(Date.now());
                 return;
             }
@@ -362,7 +377,7 @@ function MyAdvertisementsContent() {
 
             localStorage.setItem(OPPORTUNITIES_KEY, JSON.stringify(updated));
 
-            setData({ opportunities: updated, error: "" });
+            setData(loadData());
             setNotice(
                 nextStatus === "filled"
                     ? "Anúncio marcado como preenchido."
@@ -606,6 +621,13 @@ function MyAdvertisementsContent() {
                                     </p>
                                 )}
 
+                                {opportunity.removal && (
+                                    <div className="mt-4 rounded-lg border border-danger-border bg-danger-soft p-4 text-sm text-danger-soft-foreground">
+                                        <p className="font-bold">Removido pela administração</p>
+                                        <p className="mt-2 whitespace-pre-line break-words leading-6">{opportunity.removal.reason}</p>
+                                        <p className="mt-2 text-xs">Este anúncio não aceita contatos e não pode ser editado ou duplicado.</p>
+                                    </div>
+                                )}
                                 {status === "expired" && (
                                     <p className="mt-4 rounded-lg bg-surface-subtle p-3 text-xs leading-6 text-foreground-secondary">
                                         O horário de início já passou. Você pode duplicar este
@@ -633,13 +655,15 @@ function MyAdvertisementsContent() {
                                         </>
                                     )}
 
-                                    <button
-                                        type="button"
-                                        onClick={() => openAction("duplicate", opportunity)}
-                                        className={SECONDARY_BUTTON}
-                                    >
-                                        Duplicar
-                                    </button>
+                                    {status !== "removed" && (
+                                        <button
+                                            type="button"
+                                            onClick={() => openAction("duplicate", opportunity)}
+                                            className={SECONDARY_BUTTON}
+                                        >
+                                            Duplicar
+                                        </button>
+                                    )}
 
                                     {isOpen && (
                                         <button

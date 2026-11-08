@@ -1,5 +1,3 @@
-// lib\admin-opportunities.ts
-
 import mockData from "@/mock/data.json";
 import { OPPORTUNITIES_KEY } from "@/lib/constants";
 import { getAdminSnapshot, parseAdminSession } from "@/lib/admin-session";
@@ -30,7 +28,7 @@ export function getAdminStatus(item: AdminOpportunity, now: number): AdminStatus
     return new Date(`${item.date}T${item.startTime}:00-03:00`).getTime() <= now ? "expired" : "open";
 }
 
-function readRemovals(): Removal[] {
+export function readRemovals(): Removal[] {
     const raw = localStorage.getItem(ADMIN_REMOVALS_KEY);
     const parsed: unknown = raw ? JSON.parse(raw) : [];
     if (!Array.isArray(parsed) || !parsed.every((item: unknown) => {
@@ -78,7 +76,7 @@ export function removeAdminOpportunity(expected: AdminOpportunity, reason: strin
     const removals = readRemovals();
     removals.push({ id: current.id, source: current.source, reason: normalized,
         removedAt: new Date().toISOString(), adminId: session.id, adminName: session.name });
-    // Sobreposição exclusiva da simulação administrativa. Preserva os anúncios originais.
+    // Registro de moderação compartilhado pelas telas do protótipo. Preserva os anúncios originais.
     localStorage.setItem(ADMIN_REMOVALS_KEY, JSON.stringify(removals));
     window.dispatchEvent(new Event(ADMIN_DATA_EVENT));
 }
