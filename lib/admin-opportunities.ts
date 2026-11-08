@@ -1,3 +1,5 @@
+// lib\admin-opportunities.ts
+
 import mockData from "@/mock/data.json";
 import { OPPORTUNITIES_KEY } from "@/lib/constants";
 import { getAdminSnapshot, parseAdminSession } from "@/lib/admin-session";
