@@ -9,137 +9,121 @@ const SECTIONS = [
         id: "sobre",
         title: "1. Sobre este aviso",
         paragraphs: [
-            "Este aviso explica como as informações são utilizadas no Posso Começar Hoje, uma plataforma em desenvolvimento para conectar anunciantes de trabalhos pontuais a pessoas interessadas.",
-            "Esta versão utiliza anúncios de exemplo e armazenamento no navegador. A verificação de telefone, o acesso do anunciante e o envio de denúncias são simulados.",
-            "Utilize informações de teste. Evite inserir dados pessoais reais, dados sensíveis ou informações de outras pessoas.",
+            "Este Aviso de Privacidade explica como o Posso Começar Hoje coleta, utiliza, armazena e protege os dados pessoais dos usuários da plataforma, em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018).",
+            "Ao utilizar nossa plataforma para anunciar ou buscar oportunidades de trabalho pontual, você concorda com as práticas descritas neste documento.",
         ],
     },
     {
         id: "informacoes",
-        title: "2. Informações utilizadas",
+        title: "2. Dados pessoais coletados",
         paragraphs: [
-            "Conforme as funcionalidades utilizadas, o projeto pode guardar as seguintes informações no navegador:",
+            "Coletamos apenas os dados necessários para o funcionamento e a segurança do serviço, divididos por perfil de uso:",
         ],
         items: [
-            "Preferências de busca: texto pesquisado, cidade, categoria e filtros de data.",
-            "Nome informado pelo interessado para preparar a mensagem de contato.",
-            "Rascunho do anúncio: título, categoria, data, horários, valor, cidade, bairro, descrição, nome do anunciante e telefone.",
-            "Anúncios de teste criados, incluindo situação, identificador e datas de criação ou atualização.",
-            "Telefone utilizado no acesso demonstrativo e horário de início dessa sessão.",
+            "Dados de Anunciantes: Nome completo ou nome do estabelecimento, número de telefone com DDD (WhatsApp) e dados da vaga (Estado, cidade, bairro, CEP, data, horários, valor e descrição da atividade).",
+            "Dados de Interessados/Candidatos: Nome pelo qual deseja ser chamado ao iniciar o contato direto com o anunciante.",
+            "Dados de Navegação e Dispositivo: Endereço IP, registros de acesso (logs com data e hora), tipo de navegador, sistema operacional e preferências de busca armazenadas localmente no seu dispositivo.",
+            "Dados de Denúncias: Informações fornecidas no formulário de denúncia, como motivo, detalhes da ocorrência e número de telefone/e-mail do denunciante, se informado.",
         ],
     },
     {
         id: "finalidades",
-        title: "3. Para que essas informações são usadas",
+        title: "3. Finalidade e bases legais do tratamento",
         paragraphs: [
-            "As preferências de busca permitem recuperar os filtros escolhidos. O nome do interessado é usado para preencher a prévia da mensagem de contato.",
-            "O rascunho permite continuar o preenchimento sem perder os dados ao navegar para a verificação. Os anúncios locais permitem testar publicação, edição, duplicação e encerramento.",
-            "O telefone da sessão demonstrativa é utilizado para selecionar os anúncios associados ao mesmo número na tela Meus anúncios. Isso não representa autenticação real nem comprovação de identidade.",
-            "O código fornecido para estas telas não inclui ferramentas de publicidade ou analytics. Caso esses serviços sejam adicionados posteriormente, este aviso deverá ser atualizado para refletir seu funcionamento.",
+            "Seus dados pessoais são tratados para finalidades específicas e fundamentados nas bases legais da LGPD:",
+        ],
+        items: [
+            "Publicação e aproximação: Exibir anúncios e disponibilizar o número de WhatsApp do anunciante aos interessados (Execução de contrato / Procedimentos preliminares).",
+            "Verificação de segurança: Validar a posse do número de telefone informado pelo anunciante via código de verificação para prevenir fraudes e spams (Legítimo interesse e Proteção ao crédito/segurança).",
+            "Atendimento a denúncias e moderação: Analisar relatos de maus usos, fraudes ou infrações aos Termos de Uso (Cumprimento de obrigação legal e Legítimo interesse).",
+            "Registros de acesso: Guardar logs de conexão para cumprir exigências do Marco Civil da Internet (Lei nº 12.965/2014) (Cumprimento de obrigação legal).",
+            "Melhoria da experiência: Salvar suas preferências de pesquisa (filtros, cidade e categoria) no navegador para facilitações técnicas de navegação.",
         ],
     },
     {
         id: "armazenamento",
-        title: "4. Onde os dados ficam armazenados",
+        title: "4. Armazenamento, segurança e retenção de dados",
         paragraphs: [
-            "As funcionalidades demonstrativas utilizam localStorage e sessionStorage, recursos de armazenamento do próprio navegador. Eles não são cookies.",
-            "O localStorage guarda filtros, rascunhos e anúncios locais entre acessos. Esses dados podem permanecer até serem substituídos, removidos pelo fluxo do aplicativo ou apagados nas configurações do navegador.",
-            "O sessionStorage guarda o nome do interessado, o telefone de acesso e a sessão demonstrativa. Sua duração está vinculada à sessão da aba e pode variar conforme o comportamento de restauração do navegador.",
-            "Outras pessoas que utilizem o mesmo perfil do navegador podem acessar informações armazenadas nele. Evite usar dados pessoais em dispositivos compartilhados.",
-        ],
-    },
-    {
-        id: "envio",
-        title: "5. Envio de informações e serviços externos",
-        paragraphs: [
-            "Nos componentes deste projeto, os formulários não enviam seus dados a um banco de dados ou a um serviço de verificação. A confirmação de telefone não envia SMS nem mensagem pelo WhatsApp.",
-            "O botão de interesse prepara uma prévia da mensagem. Copiar essa mensagem coloca seu conteúdo, incluindo o nome informado, na área de transferência do dispositivo. A colagem ou o envio em outro aplicativo depende de uma ação sua.",
-            "A função Compartilhar pode abrir o compartilhamento do dispositivo ou copiar o link. Se você concluir o compartilhamento, o conteúdo escolhido será encaminhado ao aplicativo ou destinatário selecionado.",
-            "Quando o contato real pelo WhatsApp for implementado, o uso desse serviço também estará sujeito às condições e à política de privacidade do WhatsApp.",
-            "Se o site estiver hospedado na internet, a entrega das páginas pode envolver dados técnicos, como endereço IP e registros de acesso, conforme a infraestrutura utilizada. O provedor e as configurações dessa infraestrutura deverão ser identificados antes da operação pública.",
+            "Os dados pessoais necessários para o funcionamento da plataforma são armazenados em servidores seguros, com controle de acesso estrito e medidas técnicas adequadas de proteção.",
+            "Utilizamos também o armazenamento local do navegador (localStorage) exclusivamente para guardar preferências funcionais do usuário, tais como filtros de pesquisa recente e rascunhos de formulários.",
+            "Os dados de anúncios permanecem ativos até o preenchimento ou encerramento da oportunidade. Registros de acesso (IP, data e hora) são retidos pelo prazo legal mínimo de 6 (seis) meses, conforme exige o Marco Civil da Internet.",
         ],
     },
     {
         id: "visibilidade",
-        title: "6. Quem pode visualizar as informações",
+        title: "5. Compartilhamento e visibilidade dos dados",
         paragraphs: [
-            "Os anúncios do arquivo de exemplos são fictícios. Os anúncios criados durante os testes ficam no navegador utilizado e não são publicados automaticamente para outras pessoas.",
-            "Na operação prevista, título, descrição, valor, data, horários, cidade, bairro e nome do anunciante serão exibidos no anúncio. O contato do anunciante será disponibilizado aos interessados.",
-            "O nome do interessado será incluído na mensagem que ele decidir enviar ao anunciante. Não há necessidade de criar um perfil público de candidato.",
-            "A versão demonstrativa não implementa controle de acesso seguro. A seleção por telefone existe apenas para testar a navegação e não deve ser utilizada para proteger informações reais.",
+            "Visibilidade pública no anúncio: Título, descrição, valor, data, horários, cidade, bairro, nome do anunciante e seu número de telefone comercial/WhatsApp ficam visíveis aos usuários para possibilitar o contato sobre o bico.",
+            "Mensagem do candidato: O nome informado pelo interessado é utilizado para montar a mensagem enviada diretamente ao anunciante via WhatsApp. A plataforma não cria perfis públicos para candidatos.",
+            "Serviços de terceiros: Para viabilizar a comunicação e o envio de mensagens (como o WhatsApp), aplicam-se também os termos e políticas de privacidade dessas plataformas externas.",
+            "Autoridades públicas: Seus dados poderão ser compartilhados com autoridades judiciais ou administrativas caso haja determinação legal, ordem judicial ou requisição formal respaldada por lei.",
         ],
     },
     {
-        id: "denuncias",
-        title: "7. Denúncias",
+        id: "direitos",
+        title: "6. Direitos do titular dos dados (LGPD)",
         paragraphs: [
-            "O formulário de denúncia permite escolher um motivo e preencher uma observação para testar a interface.",
-            "Na implementação atual, essas informações permanecem temporariamente na memória da tela. Não são enviadas a uma equipe de moderação nem gravadas no armazenamento local pelo formulário.",
-            "A confirmação exibida indica somente a conclusão da simulação. Não utilize esse formulário para relatar uma situação real ou solicitar atendimento.",
+            "Nos termos do artigo 18 da LGPD, você possui os seguintes direitos em relação aos seus dados pessoais:",
         ],
-    },
-    {
-        id: "controle",
-        title: "8. Como controlar e apagar os dados do teste",
-        paragraphs: [
-            "Você pode alterar os filtros na página inicial, corrigir o nome antes de preparar uma mensagem e editar os anúncios abertos na área Meus anúncios.",
-            "O botão Sair remove os dados do acesso demonstrativo utilizados por esse fluxo. Ele não apaga automaticamente os anúncios, os rascunhos, os filtros ou o nome informado como interessado.",
-            "Para remover os dados locais de forma abrangente, utilize as configurações do navegador para apagar os dados deste site. Essa ação pode remover anúncios e rascunhos sem possibilidade de recuperação.",
-            "Apagar dados do site não remove mensagens que você tenha enviado por outros aplicativos, conteúdos compartilhados ou textos que ainda estejam na área de transferência.",
+        items: [
+            "Confirmar a existência de tratamento de dados pessoais.",
+            "Acessar seus dados e solicitar a correção de dados incompletos, inexatos ou desatualizados.",
+            "Solicitar a exclusão ou anonimização de dados desnecessários ou tratados em desconformidade com a lei.",
+            "Revogar o consentimento fornecido a qualquer momento, quando aplicável.",
+            "Solicitar o encerramento do seu anúncio e a remoção dos seus dados de contato públicos da plataforma.",
         ],
     },
     {
         id: "cuidados",
-        title: "9. Cuidados com suas informações",
+        title: "7. Recomendações de segurança para os usuários",
         paragraphs: [
-            "Não inclua documentos pessoais, senhas, códigos de acesso, dados bancários ou informações de saúde nos campos.",
-            "Ao descrever um bico, informe apenas cidade e bairro. O endereço exato pode ser combinado diretamente entre as partes na futura operação do serviço.",
-            "Não utilize o nome ou o telefone de terceiros sem autorização. Para testar o projeto, prefira dados fictícios.",
+            "Não inclua números de CPF, RG, dados bancários, senhas nas descrições públicas dos anúncios.",
+            "Ao publicar um anúncio, informe apenas o estado, cidade, CEP e o bairro. O endereço residencial exato deve ser combinado de forma privada e direta com o prestador contratado.",
+            "A plataforma nunca solicitará senhas, códigos de confirmação recebidos por SMS ou depósitos bancários para liberar acesso aos bicos.",
         ],
     },
     {
-        id: "operacao",
-        title: "10. Antes da operação pública",
+        id: "contato",
+        title: "8. Contato e Encarregado de Dados (DPO)",
         paragraphs: [
-            "Este aviso deverá ser revisto antes de o serviço receber dados reais. A versão operacional deverá identificar o responsável pelo tratamento e explicar os serviços utilizados, as finalidades, as bases legais aplicáveis, os prazos de retenção e os compartilhamentos efetivos.",
-            "Também deverão ser informados os canais para solicitações relacionadas a dados pessoais, os procedimentos de atendimento e, quando aplicável, o tratamento de dados por fornecedores em outros países.",
+            "Para exercer seus direitos de titular de dados, tirar dúvidas sobre este Aviso de Privacidade ou enviar solicitações relacionadas à LGPD, entre em contato com a nossa equipe pelo e-mail: privacidade@possocomecarhoje.com.br.",
         ],
     },
     {
         id: "atualizacoes",
-        title: "11. Atualizações deste aviso",
+        title: "9. Atualizações deste aviso",
         paragraphs: [
-            "Este documento poderá mudar conforme novas funcionalidades forem implementadas. A versão e a data de atualização serão apresentadas nesta página.",
-            "A inclusão de banco de dados, verificação real de telefone, ferramentas de analytics, publicidade ou outros serviços externos deverá ser refletida neste aviso antes de sua utilização com dados reais.",
+            "Este Aviso de Privacidade poderá ser atualizado periodicamente para refletir alterações nas funcionalidades da plataforma, melhorias de segurança ou novas exigências legais.",
+            "A versão mais recente estará sempre disponível nesta página, indicando a data da última revisão.",
         ],
     },
 ];
 
 const STORAGE_ITEMS = [
     {
-        information: "Filtros de busca",
+        information: "Filtros e preferências de busca",
         location: "localStorage",
-        purpose: "Recuperar as preferências de pesquisa.",
+        purpose: "Recuperar suas preferências de pesquisa entre acessos.",
     },
     {
-        information: "Rascunho e anúncios de teste",
+        information: "Rascunho de anúncio",
         location: "localStorage",
-        purpose: "Continuar o preenchimento e testar o gerenciamento.",
+        purpose: "Permitir que o anunciante continue o preenchimento da vaga sem perder informações.",
     },
     {
         information: "Nome do interessado",
         location: "sessionStorage",
-        purpose: "Preencher a mensagem de contato durante a sessão.",
+        purpose: "Preencher a prévia da mensagem de contato para envio via WhatsApp durante a sessão.",
     },
     {
-        information: "Telefone e acesso demonstrativo",
-        location: "sessionStorage",
-        purpose: "Testar o acesso à área do anunciante.",
+        information: "Sessão de autenticação do anunciante",
+        location: "Servidor / Cookie seguro",
+        purpose: "Manter o anunciante autenticado para gerenciar, editar ou encerrar seus anúncios.",
     },
     {
-        information: "Motivo e observação da denúncia",
-        location: "Memória da tela",
-        purpose: "Demonstrar o formulário sem enviar a denúncia.",
+        information: "Registros de acesso (Logs / IP)",
+        location: "Banco de Dados do Servidor",
+        purpose: "Cumprimento de obrigação legal prevista no Marco Civil da Internet e segurança da plataforma.",
     },
 ];
 
@@ -253,7 +237,7 @@ export default function PrivacyPage() {
                                             tabIndex={0}
                                             className="mt-5 mb-7 overflow-x-auto rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-focus"
                                         >
-                                            <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+                                            <table className="w-full min-w-130 border-collapse text-left text-sm">
                                                 <caption className="sr-only">
                                                     Informações armazenadas no projeto, local e
                                                     finalidade.
