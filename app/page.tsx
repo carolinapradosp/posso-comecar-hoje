@@ -13,18 +13,9 @@ import Icon from "@/components/Icon";
 import Header from "@/components/Header";
 import { addDays, getClientSnapshot, getServerSnapshot, subscribeToHydration } from "@/lib/utils";
 import CardBico from "@/components/CardBico";
-import { OPPORTUNITIES_KEY } from "@/lib/constants";
+import { OPPORTUNITIES_KEY, STORAGE_KEY } from "@/lib/constants";
 import { ADMIN_DATA_EVENT, ADMIN_REMOVALS_KEY, getAdminStatus, readAdminOpportunities } from "@/lib/admin-opportunities";
-
-type DateFilter = "all" | "today" | "tomorrow" | "custom";
-
-type Filters = {
-  search: string;
-  city: string;
-  category: string;
-  dateFilter: DateFilter;
-  customDate: string;
-};
+import { DateFilter, Filters } from "@/types/Filters";
 
 const INITIAL_FILTERS: Filters = {
   search: "",
@@ -40,7 +31,6 @@ const PAGE_BUTTON_CLASS =
 const PAGE_CONTROL_CLASS =
   PAGE_BUTTON_CLASS + " border-border bg-surface text-foreground-secondary enabled:hover:border-primary disabled:cursor-not-allowed disabled:opacity-50";
 
-const STORAGE_KEY = "posso-comecar-hoje:filters";
 
 const CITIES = mockData.cities;
 const CATEGORIES = mockData.categories;
