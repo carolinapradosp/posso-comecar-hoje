@@ -10,8 +10,13 @@ export default function Footer() {
                 </p>
 
                 <nav aria-label="Informações legais" className="flex gap-5 text-sm text-foreground-muted">
+                    <Link href="/como-funciona" aria-current="page"
+                        className="hover:text-primary focus-visible:outline-focus"
+                    >
+                        Como funciona
+                    </Link>
                     <Link href="/termos" aria-current="page"
-                        className="font-semibold text-primary focus-visible:outline-focus"
+                        className="hover:text-primary focus-visible:outline-focus"
                     >
                         Termos de uso
                     </Link>

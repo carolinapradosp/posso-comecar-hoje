@@ -52,7 +52,6 @@ const SECTIONS = [
             "O anunciante pode editar uma oportunidade enquanto ela estiver aberta e antes do horário de início. Quando encontrar alguém, deve marcar o anúncio como preenchido. Se o trabalho não for mais necessário, deve cancelá-lo.",
             "A regra prevista para a plataforma é encerrar a oportunidade no horário de início. Se ainda precisar de ajuda, o anunciante deve atualizar esse horário antes do encerramento.",
             "Anúncios encerrados não devem aceitar novos contatos de interesse. Duplicar um anúncio cria um novo preenchimento, que precisa ser revisado com a data e as demais informações corretas.",
-            "No protótipo, essas operações são simulações locais. Algumas telas ainda podem apresentar apenas os exemplos do projeto.",
         ],
     },
     {
@@ -86,7 +85,7 @@ const SECTIONS = [
         title: "8. Segurança e denúncias",
         paragraphs: [
             "Não faça pagamentos para se candidatar. Desconfie de pedidos de documentos, senhas, códigos de acesso ou transferências sem justificativa.",
-            "A plataforma prevê uma função de denúncia para sinalizar anúncios suspeitos ou incompatíveis com estas regras. No protótipo, essa função apenas demonstra o preenchimento e não envia uma denúncia real.",
+            "A plataforma prevê uma função de denúncia para sinalizar anúncios suspeitos ou incompatíveis com estas regras.",
             "Na versão operacional, poderão ser adotadas medidas de moderação proporcionais ao caso, incluindo análise de anúncios, remoção de conteúdo e restrições de acesso, respeitando as obrigações legais aplicáveis.",
             "Não utilize a função de denúncia demonstrativa como canal de emergência ou como atendimento a uma situação real.",
         ],
@@ -106,7 +105,6 @@ const SECTIONS = [
         paragraphs: [
             "Esta minuta poderá ser ajustada conforme o desenvolvimento do produto e a definição de sua operação.",
             "A versão dos termos e a data de atualização serão apresentadas nesta página. Na operação real, mudanças relevantes deverão ser comunicadas de maneira adequada, com novo aceite quando necessário.",
-            "As regras descritas como previstas não significam que as respectivas funcionalidades já estejam disponíveis no protótipo.",
         ],
     },
 ];
@@ -147,7 +145,7 @@ export default function TermsPage() {
                     </p>
 
                     <p className="mt-4 text-xs text-foreground-muted">
-                        Versão 0.1 — minuta do protótipo · Atualização:{" "}
+                        Versão 0.1 — Atualização:{" "}
                         <time dateTime="2026-11-05">5 de novembro de 2026</time>
                     </p>
                 </div>
@@ -169,14 +167,7 @@ export default function TermsPage() {
                                     </li>
                                 ))}
 
-                                <li>
-                                    <a
-                                        href="#responsavel"
-                                        className="block rounded-lg px-3 py-2.5 text-sm leading-5 text-foreground-secondary transition hover:bg-primary-soft hover:text-primary-soft-foreground focus-visible:outline-focus"
-                                    >
-                                        11. Responsável e contato
-                                    </a>
-                                </li>
+
                             </ul>
                         </nav>
                     </aside>
@@ -186,25 +177,15 @@ export default function TermsPage() {
                         aria-label="Conteúdo dos termos de uso"
                         className="scroll-mt-6 rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-8"
                     >
-                        <div className="rounded-xl border border-warning-border bg-warning-soft p-4">
-                            <h2 className="text-sm font-bold text-warning-foreground">
-                                Sobre esta versão
-                            </h2>
 
-                            <p className="mt-2 text-sm leading-7 text-warning-foreground">
-                                Este documento acompanha um protótipo em desenvolvimento.
-                                Não há publicação real de oportunidades, verificação real
-                                de telefone ou atendimento de denúncias nesta etapa.
-                            </p>
-                        </div>
 
-                        <div className="divide-y divide-border-subtle">
+                        <div className="">
                             {SECTIONS.map((section) => (
                                 <section
                                     key={section.id}
                                     id={section.id}
                                     aria-labelledby={`${section.id}-title`}
-                                    className="scroll-mt-8 py-7"
+                                    className="scroll-mt-8"
                                 >
                                     <h2
                                         id={`${section.id}-title`}
@@ -213,7 +194,7 @@ export default function TermsPage() {
                                         {section.title}
                                     </h2>
 
-                                    <div className="mt-4 space-y-4">
+                                    <div className="mt-4 mb-7 space-y-4">
                                         {section.paragraphs.map((paragraph) => (
                                             <p
                                                 key={paragraph}
@@ -225,68 +206,19 @@ export default function TermsPage() {
                                     </div>
 
                                     {section.items && (
-                                        <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 text-foreground-secondary marker:text-primary">
+                                        <ul className="mt-4 mb-7 list-disc space-y-3 pl-5 text-sm leading-7 text-foreground-secondary marker:text-primary">
                                             {section.items.map((item) => (
                                                 <li key={item}>{item}</li>
                                             ))}
                                         </ul>
                                     )}
-
-                                    {section.id === "privacidade" && (
-                                        <Link
-                                            href="/privacidade"
-                                            className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline focus-visible:outline-focus"
-                                        >
-                                            Consultar aviso de privacidade
-                                            <Icon name="arrow" className="h-4 w-4" />
-                                        </Link>
-                                    )}
                                 </section>
                             ))}
 
-                            <section
-                                id="responsavel"
-                                aria-labelledby="responsavel-title"
-                                className="scroll-mt-8 pt-7"
-                            >
-                                <h2
-                                    id="responsavel-title"
-                                    className="text-lg font-bold tracking-tight sm:text-xl"
-                                >
-                                    11. Responsável e contato
-                                </h2>
 
-                                <p className="mt-4 text-sm leading-7 text-foreground-secondary">
-                                    A identificação do responsável pela operação e o canal
-                                    oficial para dúvidas, solicitações e reclamações serão
-                                    informados antes da disponibilização pública do serviço.
-                                </p>
-
-                                <div className="mt-4 rounded-xl bg-surface-subtle p-4">
-                                    <dl className="space-y-3 text-sm">
-                                        <div>
-                                            <dt className="font-semibold text-foreground-secondary">
-                                                Responsável pela plataforma
-                                            </dt>
-                                            <dd className="mt-1 text-foreground-muted">
-                                                A definir para a versão operacional.
-                                            </dd>
-                                        </div>
-
-                                        <div>
-                                            <dt className="font-semibold text-foreground-secondary">
-                                                Canal oficial de contato
-                                            </dt>
-                                            <dd className="mt-1 text-foreground-muted">
-                                                Ainda não disponível neste protótipo.
-                                            </dd>
-                                        </div>
-                                    </dl>
-                                </div>
-                            </section>
                         </div>
 
-                        <div className="mt-8 flex flex-wrap gap-3 border-t border-border-subtle pt-6">
+                        <div className="mt-4 flex flex-wrap gap-3">
                             <Link
                                 href="/"
                                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-hover focus-visible:outline-focus"

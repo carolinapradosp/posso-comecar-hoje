@@ -9,7 +9,7 @@ const SECTIONS = [
         id: "sobre",
         title: "1. Sobre este aviso",
         paragraphs: [
-            "Este aviso explica como as informações são utilizadas no protótipo do Posso Começar Hoje, uma plataforma em desenvolvimento para conectar anunciantes de trabalhos pontuais a pessoas interessadas.",
+            "Este aviso explica como as informações são utilizadas no Posso Começar Hoje, uma plataforma em desenvolvimento para conectar anunciantes de trabalhos pontuais a pessoas interessadas.",
             "Esta versão utiliza anúncios de exemplo e armazenamento no navegador. A verificação de telefone, o acesso do anunciante e o envio de denúncias são simulados.",
             "Utilize informações de teste. Evite inserir dados pessoais reais, dados sensíveis ou informações de outras pessoas.",
         ],
@@ -18,7 +18,7 @@ const SECTIONS = [
         id: "informacoes",
         title: "2. Informações utilizadas",
         paragraphs: [
-            "Conforme as funcionalidades utilizadas, o protótipo pode guardar as seguintes informações no navegador:",
+            "Conforme as funcionalidades utilizadas, o projeto pode guardar as seguintes informações no navegador:",
         ],
         items: [
             "Preferências de busca: texto pesquisado, cidade, categoria e filtros de data.",
@@ -46,14 +46,13 @@ const SECTIONS = [
             "O localStorage guarda filtros, rascunhos e anúncios locais entre acessos. Esses dados podem permanecer até serem substituídos, removidos pelo fluxo do aplicativo ou apagados nas configurações do navegador.",
             "O sessionStorage guarda o nome do interessado, o telefone de acesso e a sessão demonstrativa. Sua duração está vinculada à sessão da aba e pode variar conforme o comportamento de restauração do navegador.",
             "Outras pessoas que utilizem o mesmo perfil do navegador podem acessar informações armazenadas nele. Evite usar dados pessoais em dispositivos compartilhados.",
-            "O protótipo não oferece sincronização entre dispositivos nem recuperação dos dados apagados.",
         ],
     },
     {
         id: "envio",
         title: "5. Envio de informações e serviços externos",
         paragraphs: [
-            "Nos componentes deste protótipo, os formulários não enviam seus dados a um banco de dados ou a um serviço de verificação. A confirmação de telefone não envia SMS nem mensagem pelo WhatsApp.",
+            "Nos componentes deste projeto, os formulários não enviam seus dados a um banco de dados ou a um serviço de verificação. A confirmação de telefone não envia SMS nem mensagem pelo WhatsApp.",
             "O botão de interesse prepara uma prévia da mensagem. Copiar essa mensagem coloca seu conteúdo, incluindo o nome informado, na área de transferência do dispositivo. A colagem ou o envio em outro aplicativo depende de uma ação sua.",
             "A função Compartilhar pode abrir o compartilhamento do dispositivo ou copiar o link. Se você concluir o compartilhamento, o conteúdo escolhido será encaminhado ao aplicativo ou destinatário selecionado.",
             "Quando o contato real pelo WhatsApp for implementado, o uso desse serviço também estará sujeito às condições e à política de privacidade do WhatsApp.",
@@ -72,7 +71,7 @@ const SECTIONS = [
     },
     {
         id: "denuncias",
-        title: "7. Denúncias no protótipo",
+        title: "7. Denúncias",
         paragraphs: [
             "O formulário de denúncia permite escolher um motivo e preencher uma observação para testar a interface.",
             "Na implementação atual, essas informações permanecem temporariamente na memória da tela. Não são enviadas a uma equipe de moderação nem gravadas no armazenamento local pelo formulário.",
@@ -85,7 +84,7 @@ const SECTIONS = [
         paragraphs: [
             "Você pode alterar os filtros na página inicial, corrigir o nome antes de preparar uma mensagem e editar os anúncios abertos na área Meus anúncios.",
             "O botão Sair remove os dados do acesso demonstrativo utilizados por esse fluxo. Ele não apaga automaticamente os anúncios, os rascunhos, os filtros ou o nome informado como interessado.",
-            "Para remover os dados locais de forma abrangente, utilize as configurações do navegador para apagar os dados deste site. Essa ação pode remover anúncios e rascunhos sem possibilidade de recuperação pelo protótipo.",
+            "Para remover os dados locais de forma abrangente, utilize as configurações do navegador para apagar os dados deste site. Essa ação pode remover anúncios e rascunhos sem possibilidade de recuperação.",
             "Apagar dados do site não remove mensagens que você tenha enviado por outros aplicativos, conteúdos compartilhados ou textos que ainda estejam na área de transferência.",
         ],
     },
@@ -93,7 +92,7 @@ const SECTIONS = [
         id: "cuidados",
         title: "9. Cuidados com suas informações",
         paragraphs: [
-            "Não inclua documentos pessoais, senhas, códigos de acesso, dados bancários ou informações de saúde nos campos do protótipo.",
+            "Não inclua documentos pessoais, senhas, códigos de acesso, dados bancários ou informações de saúde nos campos.",
             "Ao descrever um bico, informe apenas cidade e bairro. O endereço exato pode ser combinado diretamente entre as partes na futura operação do serviço.",
             "Não utilize o nome ou o telefone de terceiros sem autorização. Para testar o projeto, prefira dados fictícios.",
         ],
@@ -104,7 +103,6 @@ const SECTIONS = [
         paragraphs: [
             "Este aviso deverá ser revisto antes de o serviço receber dados reais. A versão operacional deverá identificar o responsável pelo tratamento e explicar os serviços utilizados, as finalidades, as bases legais aplicáveis, os prazos de retenção e os compartilhamentos efetivos.",
             "Também deverão ser informados os canais para solicitações relacionadas a dados pessoais, os procedimentos de atendimento e, quando aplicável, o tratamento de dados por fornecedores em outros países.",
-            "As informações desta página descrevem o protótipo atual e não substituem essas definições para a versão operacional.",
         ],
     },
     {
@@ -183,7 +181,7 @@ export default function PrivacyPage() {
                     </p>
 
                     <p className="mt-4 text-xs text-foreground-muted">
-                        Versão 0.1 — protótipo · Atualização:{" "}
+                        Versão 0.1 — Atualização:{" "}
                         <time dateTime="2026-11-05">5 de novembro de 2026</time>
                     </p>
                 </div>
@@ -204,15 +202,6 @@ export default function PrivacyPage() {
                                         </a>
                                     </li>
                                 ))}
-
-                                <li>
-                                    <a
-                                        href="#contato"
-                                        className="block rounded-lg px-3 py-2.5 text-sm leading-5 text-foreground-secondary transition hover:bg-primary-soft hover:text-primary-soft-foreground focus-visible:outline-focus"
-                                    >
-                                        12. Responsável e contato
-                                    </a>
-                                </li>
                             </ul>
                         </nav>
                     </aside>
@@ -222,25 +211,14 @@ export default function PrivacyPage() {
                         aria-label="Conteúdo do aviso de privacidade"
                         className="min-w-0 scroll-mt-6 rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-8"
                     >
-                        <div className="rounded-xl border border-warning-border bg-warning-soft p-4">
-                            <h2 className="text-sm font-bold text-warning-foreground">
-                                Use dados de teste
-                            </h2>
 
-                            <p className="mt-2 text-sm leading-7 text-warning-foreground">
-                                Este protótipo ainda não possui autenticação real nem
-                                infraestrutura para operar com dados pessoais reais.
-                                Prefira informações fictícias ao testar os formulários.
-                            </p>
-                        </div>
-
-                        <div className="divide-y divide-border-subtle">
+                        <div className="">
                             {SECTIONS.map((section) => (
                                 <section
                                     key={section.id}
                                     id={section.id}
                                     aria-labelledby={`${section.id}-title`}
-                                    className="scroll-mt-8 py-7"
+                                    className="scroll-mt-8"
                                 >
                                     <h2
                                         id={`${section.id}-title`}
@@ -249,7 +227,7 @@ export default function PrivacyPage() {
                                         {section.title}
                                     </h2>
 
-                                    <div className="mt-4 space-y-4">
+                                    <div className="mt-4 mb-7 space-y-4">
                                         {section.paragraphs.map((paragraph) => (
                                             <p
                                                 key={paragraph}
@@ -261,7 +239,7 @@ export default function PrivacyPage() {
                                     </div>
 
                                     {section.items && (
-                                        <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 text-foreground-secondary marker:text-primary">
+                                        <ul className="mt-4 mb-7 list-disc space-y-3 pl-5 text-sm leading-7 text-foreground-secondary marker:text-primary">
                                             {section.items.map((item) => (
                                                 <li key={item}>{item}</li>
                                             ))}
@@ -273,11 +251,11 @@ export default function PrivacyPage() {
                                             role="region"
                                             aria-label="Resumo do armazenamento de informações"
                                             tabIndex={0}
-                                            className="mt-5 overflow-x-auto rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-focus"
+                                            className="mt-5 mb-7 overflow-x-auto rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-focus"
                                         >
                                             <table className="w-full min-w-[520px] border-collapse text-left text-sm">
                                                 <caption className="sr-only">
-                                                    Informações armazenadas no protótipo, local e
+                                                    Informações armazenadas no projeto, local e
                                                     finalidade.
                                                 </caption>
 
@@ -304,7 +282,7 @@ export default function PrivacyPage() {
                                                     </tr>
                                                 </thead>
 
-                                                <tbody className="divide-y divide-border-subtle">
+                                                <tbody className="">
                                                     {STORAGE_ITEMS.map((item) => (
                                                         <tr key={item.information}>
                                                             <th
@@ -328,55 +306,9 @@ export default function PrivacyPage() {
                                 </section>
                             ))}
 
-                            <section
-                                id="contato"
-                                aria-labelledby="contato-title"
-                                className="scroll-mt-8 pt-7"
-                            >
-                                <h2
-                                    id="contato-title"
-                                    className="text-lg font-bold tracking-tight sm:text-xl"
-                                >
-                                    12. Responsável e contato
-                                </h2>
-
-                                <p className="mt-4 text-sm leading-7 text-foreground-secondary">
-                                    A identificação do responsável pela plataforma e o canal
-                                    para questões de privacidade ainda serão definidos para
-                                    a versão operacional.
-                                </p>
-
-                                <div className="mt-4 rounded-xl bg-surface-subtle p-4">
-                                    <dl className="space-y-3 text-sm">
-                                        <div>
-                                            <dt className="font-semibold text-foreground-secondary">
-                                                Responsável pelo tratamento
-                                            </dt>
-                                            <dd className="mt-1 text-foreground-muted">
-                                                A definir antes da operação pública.
-                                            </dd>
-                                        </div>
-
-                                        <div>
-                                            <dt className="font-semibold text-foreground-secondary">
-                                                Canal de privacidade
-                                            </dt>
-                                            <dd className="mt-1 text-foreground-muted">
-                                                Ainda não disponível neste protótipo.
-                                            </dd>
-                                        </div>
-                                    </dl>
-                                </div>
-
-                                <p className="mt-4 text-sm leading-7 text-foreground-secondary">
-                                    Enquanto a versão for demonstrativa, utilize as
-                                    configurações do navegador para apagar os dados locais
-                                    dos seus testes.
-                                </p>
-                            </section>
                         </div>
 
-                        <div className="mt-8 flex flex-wrap gap-3 border-t border-border-subtle pt-6">
+                        <div className="mt-8 flex flex-wrap gap-3">
                             <Link
                                 href="/"
                                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-hover focus-visible:outline-focus"
