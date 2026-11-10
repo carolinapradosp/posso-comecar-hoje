@@ -20,7 +20,7 @@ const SECTIONS = [
             "Coletamos apenas os dados necessários para o funcionamento e a segurança do serviço, divididos por perfil de uso:",
         ],
         items: [
-            "Dados de Anunciantes: Nome completo ou nome do estabelecimento, número de telefone com DDD (WhatsApp) e dados da vaga (Estado, cidade, bairro, CEP, data, horários, valor e descrição da atividade).",
+            "Dados de Anunciantes: Nome completo ou nome do estabelecimento, número de telefone com DDD (WhatsApp) e dados da vaga (Estado, cidade, bairro, data, horários, valor e descrição da atividade).",
             "Dados de Interessados/Candidatos: Nome pelo qual deseja ser chamado ao iniciar o contato direto com o anunciante.",
             "Dados de Navegação e Dispositivo: Endereço IP, registros de acesso (logs com data e hora), tipo de navegador, sistema operacional e preferências de busca armazenadas localmente no seu dispositivo.",
             "Dados de Denúncias: Informações fornecidas no formulário de denúncia, como motivo, detalhes da ocorrência e número de telefone/e-mail do denunciante, se informado.",
@@ -78,7 +78,7 @@ const SECTIONS = [
         title: "7. Recomendações de segurança para os usuários",
         paragraphs: [
             "Não inclua números de CPF, RG, dados bancários, senhas nas descrições públicas dos anúncios.",
-            "Ao publicar um anúncio, informe apenas o estado, cidade, CEP e o bairro. O endereço residencial exato deve ser combinado de forma privada e direta com o prestador contratado.",
+            "Ao publicar um anúncio, informe apenas o estado, cidade e o bairro. O endereço residencial exato deve ser combinado de forma privada e direta com o prestador contratado.",
             "A plataforma nunca solicitará senhas, códigos de confirmação recebidos por SMS ou depósitos bancários para liberar acesso aos bicos.",
         ],
     },
