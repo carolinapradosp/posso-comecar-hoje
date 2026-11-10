@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Icon from "@/components/Icon";
 import ModalStructure from "@/components/ModalStructure";
-import { ACCESS_PHONE_KEY, DRAFT_KEY, OPPORTUNITIES_KEY, SESSION_KEY } from "@/lib/constants";
+import { ACCESS_PHONE_KEY, DRAFT_KEY, OPPORTUNITIES_KEY, PRIMARY_BUTTON, SESSION_KEY } from "@/lib/constants";
 import { formatCurrency, formatDate, formatPhone, getClientSnapshot, getServerSnapshot, normalizePhone, subscribeToHydration } from "@/lib/utils";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -58,8 +58,6 @@ const FILTERS: { value: Filter; label: string }[] = [
     { value: "removed", label: "Removidos" },
 ];
 
-const PRIMARY_BUTTON =
-    "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-hover focus-visible:outline-focus";
 
 const SECONDARY_BUTTON =
     "inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-foreground-secondary transition hover:border-border-strong hover:bg-surface-subtle focus-visible:outline-focus";

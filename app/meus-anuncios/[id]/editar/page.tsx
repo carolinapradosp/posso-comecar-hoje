@@ -12,7 +12,7 @@ import {
 import mockData from "../../../../mock/data.json";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import { OPPORTUNITIES_KEY, SESSION_KEY } from "@/lib/constants";
+import { OPPORTUNITIES_KEY, PRIMARY_BUTTON, SESSION_KEY } from "@/lib/constants";
 import ModalStructure from "@/components/ModalStructure";
 import FormAnuncio from "@/components/FormAnuncio";
 import { isLocalOpportunity, type AnuncioFormValues, type LocalOpportunity } from "@/types/Opportunity";
@@ -36,9 +36,6 @@ type LoadResult =
     | { kind: "closed" }
     | { kind: "removed"; reason: string }
     | { kind: "error" };
-
-const PRIMARY_BUTTON =
-    "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-focus";
 
 
 function getStartTime(opportunity: LocalOpportunity) {
