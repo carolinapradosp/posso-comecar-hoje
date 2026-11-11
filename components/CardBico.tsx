@@ -20,10 +20,6 @@ export default function CardBico({ opportunity, today, tomorrow }: CardBicoProps
                 <span className="rounded-lg bg-surface-muted px-2.5 py-1 text-xs font-semibold text-foreground-secondary">
                     {opportunity.category}
                 </span>
-
-                <span className="text-xs font-medium text-foreground-muted">
-                    Exemplo
-                </span>
             </div>
 
             <h3 className="mt-4 text-lg font-bold leading-snug tracking-tight">
@@ -65,7 +61,7 @@ export default function CardBico({ opportunity, today, tomorrow }: CardBicoProps
                         className="mt-0.5 h-4 w-4 shrink-0 text-foreground-muted"
                     />
 
-                    {opportunity.neighborhood} · {opportunity.city}
+                    {opportunity.state} · {opportunity.city} · {opportunity.neighborhood}
                 </p>
             </div>
 
@@ -78,9 +74,9 @@ export default function CardBico({ opportunity, today, tomorrow }: CardBicoProps
                     {opportunity.advertiser}
                 </p>
 
-                <p className="mt-1 text-xs text-foreground-muted">
+                {/* <p className="mt-1 text-xs text-foreground-muted">
                     Anunciante fictício · anúncio demonstrativo
-                </p>
+                </p> */}
 
                 <Link
                     href={`/bicos/${opportunity.id}`}

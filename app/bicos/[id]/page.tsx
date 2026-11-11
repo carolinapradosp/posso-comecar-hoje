@@ -470,7 +470,7 @@ function OpportunityDetails({
                                     name="pin"
                                     className="mt-0.5 h-5 w-5 shrink-0"
                                 />
-                                {opportunity.neighborhood} · {opportunity.city}
+                                Estado: {opportunity.state} - Cidade: {opportunity.city} - Bairro: {opportunity.neighborhood}
                             </p>
 
                             <div className="mt-6 rounded-xl border border-primary-border bg-primary-soft/70 p-5">
@@ -600,9 +600,9 @@ function OpportunityDetails({
 
                                 <div>
                                     <h2 className="font-bold">{opportunity.advertiser}</h2>
-                                    <p className="mt-1 text-xs text-foreground-muted">
+                                    {/* <p className="mt-1 text-xs text-foreground-muted">
                                         Anunciante fictício
-                                    </p>
+                                    </p> */}
                                 </div>
                             </div>
 

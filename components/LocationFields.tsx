@@ -207,7 +207,7 @@ function CityAutocomplete({ state, city, onCityChange, inputClass, required, cit
                     ? "Escolha o estado para carregar as cidades."
                     : expanded ? `${suggestions.length} cidade(s) encontrada(s). Use as setas e Enter para selecionar.`
                         : required ? "Digite pelo menos 3 caracteres e escolha uma cidade."
-                            : "Digite pelo menos 3 caracteres. Deixe vazio para buscar em todo o estado.")}
+                            : "Deixe vazio para buscar em todo o estado.")}
             </p>
             {cities.error && (
                 <button type="button" className="mt-2 min-h-11 text-sm font-semibold text-primary underline focus-visible:outline-focus"

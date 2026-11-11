@@ -1,16 +1,24 @@
 {
-    "cities": [
-        "Itaquaquecetuba",
-        "Poá",
-        "Suzano",
-        "Mogi das Cruzes"
-    ],
     "categories": [
-        "Atendimento",
-        "Limpeza",
+        "Atendimento e vendas",
+        "Recepção",
+        "Limpeza e faxina",
         "Carga e mudança",
         "Cozinha",
-        "Eventos",
+        "Garçom e garçonete",
+        "Eventos e festas",
+        "Estoque e reposição",
+        "Entregas e transporte",
+        "Construção e reforma",
+        "Pintura",
+        "Elétrica",
+        "Hidráulica",
+        "Montagem de móveis",
+        "Jardinagem",
+        "Cuidados com animais",
+        "Beleza e estética",
+        "Aulas particulares",
+        "Informática e suporte técnico",
         "Serviços gerais"
     ],
     "opportunities": [
