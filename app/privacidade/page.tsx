@@ -1,150 +1,165 @@
 // app\privacidade\page.tsx
+import { LEGAL } from "@/lib/legal-config";
+// app\privacidade\page.tsx
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Icon from "@/components/Icon";
 import Link from "next/link";
 
-const SECTIONS = [
+const SECTIONS: { id: string; title: string; paragraphs: string[]; items?: string[] }[] = [
     {
-        id: "sobre",
-        title: "1. Sobre este aviso",
-        paragraphs: [
-            "Este aviso explica como as informações são utilizadas no protótipo do Posso Começar Hoje, uma plataforma em desenvolvimento para conectar anunciantes de trabalhos pontuais a pessoas interessadas.",
-            "Esta versão utiliza anúncios de exemplo e armazenamento no navegador. A verificação de telefone, o acesso do anunciante e o envio de denúncias são simulados.",
-            "Utilize informações de teste. Evite inserir dados pessoais reais, dados sensíveis ou informações de outras pessoas.",
-        ],
+        "id": "sobre",
+        "title": "1. Responsável e alcance deste aviso",
+        "paragraphs": [
+            "Este aviso explica o tratamento de dados pessoais no Posso Começar Hoje, plataforma gratuita para divulgação de trabalhos pontuais e contato direto entre anunciantes e interessados.",
+            `O responsável pelo tratamento é ${LEGAL.controller}. Contato: ${LEGAL.email}.`,
+            "Este documento presta informações sobre o tratamento de dados. Sua leitura ou o uso do site não representa consentimento genérico para qualquer finalidade. Quando necessário, o consentimento será solicitado separadamente, de forma específica."
+        ]
     },
     {
-        id: "informacoes",
-        title: "2. Informações utilizadas",
-        paragraphs: [
-            "Conforme as funcionalidades utilizadas, o protótipo pode guardar as seguintes informações no navegador:",
-        ],
-        items: [
-            "Preferências de busca: texto pesquisado, cidade, categoria e filtros de data.",
-            "Nome informado pelo interessado para preparar a mensagem de contato.",
-            "Rascunho do anúncio: título, categoria, data, horários, valor, cidade, bairro, descrição, nome do anunciante e telefone.",
-            "Anúncios de teste criados, incluindo situação, identificador e datas de criação ou atualização.",
-            "Telefone utilizado no acesso demonstrativo e horário de início dessa sessão.",
-        ],
+        "id": "informacoes",
+        "title": "2. Informações utilizadas",
+        "paragraphs": [],
+        "items": [
+            "Anunciantes: nome informado ou nome do estabelecimento, telefone com DDD, dados de acesso à conta e informações do anúncio, incluindo estado, cidade, bairro, atividade, data, horários e remuneração.",
+            "Interessados: nome pelo qual desejam ser chamados, utilizado para preparar a mensagem de contato com o anunciante. Não é necessário criar conta para pesquisar bicos.",
+            "Denúncias: motivo, observação, identificação do anúncio, data e hora do registro e informações da análise administrativa. O formulário não exige telefone ou e-mail do denunciante. Evite inserir dados pessoais desnecessários, documentos ou informações sensíveis na observação.",
+            "Solicitações de privacidade e suporte: informações fornecidas ao entrar em contato e dados estritamente necessários para verificar a identidade do solicitante e atender ao pedido.",
+            "Dados técnicos: endereço IP e data e hora de acesso para registros da aplicação; metadados das requisições, como informações do navegador, podem ser processados pela infraestrutura para entregar e proteger o serviço. Não utilizamos esses registros para traçar perfis publicitários.",
+            "Armazenamento no dispositivo: filtros de pesquisa, rascunhos de anúncios e nome informado para a mensagem de interesse. Os rascunhos podem conter telefone e demais dados preenchidos no formulário."
+        ]
     },
     {
-        id: "finalidades",
-        title: "3. Para que essas informações são usadas",
-        paragraphs: [
-            "As preferências de busca permitem recuperar os filtros escolhidos. O nome do interessado é usado para preencher a prévia da mensagem de contato.",
-            "O rascunho permite continuar o preenchimento sem perder os dados ao navegar para a verificação. Os anúncios locais permitem testar publicação, edição, duplicação e encerramento.",
-            "O telefone da sessão demonstrativa é utilizado para selecionar os anúncios associados ao mesmo número na tela Meus anúncios. Isso não representa autenticação real nem comprovação de identidade.",
-            "O código fornecido para estas telas não inclui ferramentas de publicidade ou analytics. Caso esses serviços sejam adicionados posteriormente, este aviso deverá ser atualizado para refletir seu funcionamento.",
+        "id": "finalidades",
+        "title": "3. Finalidades e bases legais",
+        "paragraphs": [
+            "Cada operação deve estar vinculada a uma finalidade específica. O tratamento é limitado às informações necessárias para essa finalidade."
         ],
+        "items": [
+            "Prestação do serviço: publicar e gerenciar anúncios, autenticar anunciantes e facilitar o contato solicitado pelo usuário, com fundamento na execução do contrato de uso ou de procedimentos preliminares a pedido do titular.",
+            "Segurança e moderação: prevenir abusos, verificar ocorrências e analisar denúncias, com fundamento no legítimo interesse, mediante avaliação da necessidade, das expectativas dos titulares e das salvaguardas aplicáveis. Obrigações específicas ou processos podem justificar, respectivamente, obrigação legal ou exercício regular de direitos.",
+            "Registros de acesso à aplicação: cumprir as obrigações de guarda aplicáveis, inclusive o art. 15 do Marco Civil da Internet, quando a operação estiver enquadrada em seus requisitos. Esses registros não se confundem com registros de conexão de provedores de internet.",
+            "Preferências e continuidade do preenchimento: recuperar escolhas e rascunhos para facilitar o uso do serviço, com fundamento no legítimo interesse, limitado a funcionalidades esperadas pelo usuário.",
+            "Solicitações de titulares: atender direitos e deveres previstos na LGPD, com fundamento no cumprimento de obrigação legal."
+        ]
     },
     {
-        id: "armazenamento",
-        title: "4. Onde os dados ficam armazenados",
-        paragraphs: [
-            "As funcionalidades demonstrativas utilizam localStorage e sessionStorage, recursos de armazenamento do próprio navegador. Eles não são cookies.",
-            "O localStorage guarda filtros, rascunhos e anúncios locais entre acessos. Esses dados podem permanecer até serem substituídos, removidos pelo fluxo do aplicativo ou apagados nas configurações do navegador.",
-            "O sessionStorage guarda o nome do interessado, o telefone de acesso e a sessão demonstrativa. Sua duração está vinculada à sessão da aba e pode variar conforme o comportamento de restauração do navegador.",
-            "Outras pessoas que utilizem o mesmo perfil do navegador podem acessar informações armazenadas nele. Evite usar dados pessoais em dispositivos compartilhados.",
-            "O protótipo não oferece sincronização entre dispositivos nem recuperação dos dados apagados.",
-        ],
+        "id": "armazenamento",
+        "title": "4. Armazenamento e segurança",
+        "paragraphs": [
+            "Os dados necessários à operação são armazenados pela plataforma com apoio de prestadores de hospedagem e armazenamento. Algumas informações de preferência e preenchimento permanecem também no seu navegador.",
+            "O acesso administrativo deve ser limitado às pessoas autorizadas e às suas funções. A proteção dos dados envolve controles de autenticação e autorização, proteção das comunicações, gestão de credenciais e acompanhamento de incidentes. Nenhum sistema oferece garantia absoluta de invulnerabilidade.",
+            "Em dispositivos compartilhados, encerre sua sessão e evite deixar rascunhos com dados pessoais. A limpeza dos dados do site no navegador remove informações locais, mas não elimina automaticamente os registros mantidos no servidor.",
+            "Incidentes de segurança serão avaliados e, quando exigido pela legislação, comunicados à ANPD e aos titulares afetados."
+        ]
     },
     {
-        id: "envio",
-        title: "5. Envio de informações e serviços externos",
-        paragraphs: [
-            "Nos componentes deste protótipo, os formulários não enviam seus dados a um banco de dados ou a um serviço de verificação. A confirmação de telefone não envia SMS nem mensagem pelo WhatsApp.",
-            "O botão de interesse prepara uma prévia da mensagem. Copiar essa mensagem coloca seu conteúdo, incluindo o nome informado, na área de transferência do dispositivo. A colagem ou o envio em outro aplicativo depende de uma ação sua.",
-            "A função Compartilhar pode abrir o compartilhamento do dispositivo ou copiar o link. Se você concluir o compartilhamento, o conteúdo escolhido será encaminhado ao aplicativo ou destinatário selecionado.",
-            "Quando o contato real pelo WhatsApp for implementado, o uso desse serviço também estará sujeito às condições e à política de privacidade do WhatsApp.",
-            "Se o site estiver hospedado na internet, a entrega das páginas pode envolver dados técnicos, como endereço IP e registros de acesso, conforme a infraestrutura utilizada. O provedor e as configurações dessa infraestrutura deverão ser identificados antes da operação pública.",
-        ],
+        "id": "retencao",
+        "title": "5. Prazos de conservação e exclusão",
+        "paragraphs": [
+            "O preenchimento, cancelamento ou vencimento de um anúncio encerra sua disponibilidade para novos contatos, mas não significa a exclusão imediata de todos os registros. O histórico, a apuração de denúncias e obrigações específicas podem justificar conservação restrita.",
+            "Quando aplicável a obrigação do art. 15 do Marco Civil da Internet, os registros de acesso à aplicação são conservados por seis meses, sob sigilo. A conservação poderá ser estendida nas hipóteses legalmente previstas, inclusive em razão de requisição de preservação ou ordem judicial.",
+            "Ao término da finalidade e do prazo aplicável, os dados devem ser eliminados ou anonimizados, ressalvadas as hipóteses de conservação autorizadas pela LGPD. Solicitações de exclusão são avaliadas considerando essas exceções, com informação ao titular sobre eventual retenção necessária."
+        ]
     },
     {
-        id: "visibilidade",
-        title: "6. Quem pode visualizar as informações",
-        paragraphs: [
-            "Os anúncios do arquivo de exemplos são fictícios. Os anúncios criados durante os testes ficam no navegador utilizado e não são publicados automaticamente para outras pessoas.",
-            "Na operação prevista, título, descrição, valor, data, horários, cidade, bairro e nome do anunciante serão exibidos no anúncio. O contato do anunciante será disponibilizado aos interessados.",
-            "O nome do interessado será incluído na mensagem que ele decidir enviar ao anunciante. Não há necessidade de criar um perfil público de candidato.",
-            "A versão demonstrativa não implementa controle de acesso seguro. A seleção por telefone existe apenas para testar a navegação e não deve ser utilizada para proteger informações reais.",
-        ],
+        "id": "visibilidade",
+        "title": "6. Visibilidade e compartilhamento",
+        "paragraphs": [],
+        "items": [
+            "Anúncios: título, descrição, remuneração, datas, horários, estado, cidade, bairro e nome do anunciante são apresentados aos usuários. O WhatsApp informado fica acessível para permitir o contato, mesmo quando disponibilizado por um botão. Não utilize telefone de terceiros sem autorização.",
+            "WhatsApp: o nome do interessado e os dados necessários do bico compõem uma mensagem preparada para envio. Abrir o aplicativo não envia a mensagem automaticamente; o próprio usuário confirma o envio. A plataforma não acompanha o conteúdo das conversas privadas.",
+            "Prestadores de serviço: dados necessários podem ser tratados por fornecedores de hospedagem, armazenamento e envio de códigos de verificação, para executar essas funções e proteger o serviço. O compartilhamento deve ser limitado à finalidade contratada.",
+            "IBGE: a consulta de estados e cidades é realizada pelo navegador à API de Localidades. O serviço externo recebe a requisição e informações técnicas de conexão, como IP, mas essa consulta não envia os dados do anúncio ou o telefone preenchido.",
+
+            "Autoridades: pedidos serão avaliados quanto à competência, fundamento legal e alcance. A preservação de registros não equivale à entrega de seu conteúdo. A disponibilização de registros de acesso observará a exigência de autorização judicial prevista no Marco Civil da Internet.",
+            "As informações fornecidas em denúncias não são publicadas como parte do anúncio. O tratamento é restrito à análise e às providências cabíveis, observadas as hipóteses legais de compartilhamento."
+        ]
     },
     {
-        id: "denuncias",
-        title: "7. Denúncias no protótipo",
-        paragraphs: [
-            "O formulário de denúncia permite escolher um motivo e preencher uma observação para testar a interface.",
-            "Na implementação atual, essas informações permanecem temporariamente na memória da tela. Não são enviadas a uma equipe de moderação nem gravadas no armazenamento local pelo formulário.",
-            "A confirmação exibida indica somente a conclusão da simulação. Não utilize esse formulário para relatar uma situação real ou solicitar atendimento.",
-        ],
+        "id": "transferencias",
+        "title": "7. Tratamento em outros países",
+        "paragraphs": [
+            // LEGAL.transfers,
+            "Quando houver transferência internacional, sua realização depende de mecanismo válido nos termos da LGPD e da regulamentação da ANPD. O uso de um fornecedor estrangeiro, por si só, não dispensa a avaliação e as garantias exigidas. Pelo canal de privacidade, o titular pode solicitar informações sobre as transferências e as garantias utilizadas, resguardados os segredos comercial e industrial."
+        ]
     },
     {
-        id: "controle",
-        title: "8. Como controlar e apagar os dados do teste",
-        paragraphs: [
-            "Você pode alterar os filtros na página inicial, corrigir o nome antes de preparar uma mensagem e editar os anúncios abertos na área Meus anúncios.",
-            "O botão Sair remove os dados do acesso demonstrativo utilizados por esse fluxo. Ele não apaga automaticamente os anúncios, os rascunhos, os filtros ou o nome informado como interessado.",
-            "Para remover os dados locais de forma abrangente, utilize as configurações do navegador para apagar os dados deste site. Essa ação pode remover anúncios e rascunhos sem possibilidade de recuperação pelo protótipo.",
-            "Apagar dados do site não remove mensagens que você tenha enviado por outros aplicativos, conteúdos compartilhados ou textos que ainda estejam na área de transferência.",
-        ],
+        "id": "tecnologias",
+        "title": "8. Armazenamento no navegador e publicidade",
+        "paragraphs": [
+            "Preferências e rascunhos podem permanecer no armazenamento local até serem substituídos ou removidos. O nome usado para contato é guardado durante a sessão do navegador. Essas informações podem ser removidas pelas configurações do navegador.",
+            "O serviço é gratuito para os usuários. Uma eventual fonte futura de receita será avaliada separadamente e não autoriza automaticamente novas finalidades de uso ou compartilhamento de dados.",
+            "Caso sejam introduzidos publicidade, medição de audiência ou rastreadores adicionais, este aviso deverá informar previamente as respectivas finalidades, fornecedores e bases legais. Tecnologias que dependam de consentimento somente poderão ser ativadas após a escolha válida do usuário, com possibilidade de recusa e revogação."
+        ]
     },
     {
-        id: "cuidados",
-        title: "9. Cuidados com suas informações",
-        paragraphs: [
-            "Não inclua documentos pessoais, senhas, códigos de acesso, dados bancários ou informações de saúde nos campos do protótipo.",
-            "Ao descrever um bico, informe apenas cidade e bairro. O endereço exato pode ser combinado diretamente entre as partes na futura operação do serviço.",
-            "Não utilize o nome ou o telefone de terceiros sem autorização. Para testar o projeto, prefira dados fictícios.",
+        "id": "direitos",
+        "title": "9. Direitos e atendimento ao titular",
+        "paragraphs": [
+            "Você pode exercer seus direitos gratuitamente pelo canal de privacidade. Poderemos solicitar informações proporcionais para confirmar sua identidade e evitar a divulgação de dados a terceiros. A resposta observará os prazos legais aplicáveis, e eventual impossibilidade de atendimento será explicada."
         ],
+        "items": [
+            "Confirmar a existência de tratamento, acessar os dados e corrigir informações incompletas, inexatas ou desatualizadas.",
+            "Solicitar anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade com a LGPD.",
+            "Solicitar portabilidade, observada a regulamentação aplicável e os segredos comercial e industrial.",
+            "Obter informações sobre compartilhamento e, quando o tratamento depender de consentimento, sobre a possibilidade de recusá-lo e suas consequências; revogar o consentimento e solicitar a eliminação dos dados tratados com esse fundamento, ressalvadas as exceções legais.",
+            "Opor-se ao tratamento realizado sem consentimento quando houver descumprimento da LGPD e solicitar revisão de decisões tomadas unicamente com base em tratamento automatizado que afetem seus interesses, quando aplicável.",
+            "Peticionar à ANPD e aos órgãos de defesa do consumidor, quando cabível."
+        ]
     },
     {
-        id: "operacao",
-        title: "10. Antes da operação pública",
-        paragraphs: [
-            "Este aviso deverá ser revisto antes de o serviço receber dados reais. A versão operacional deverá identificar o responsável pelo tratamento e explicar os serviços utilizados, as finalidades, as bases legais aplicáveis, os prazos de retenção e os compartilhamentos efetivos.",
-            "Também deverão ser informados os canais para solicitações relacionadas a dados pessoais, os procedimentos de atendimento e, quando aplicável, o tratamento de dados por fornecedores em outros países.",
-            "As informações desta página descrevem o protótipo atual e não substituem essas definições para a versão operacional.",
-        ],
+        "id": "cuidados",
+        "title": "10. Cuidados com informações pessoais",
+        "paragraphs": [
+            "Não inclua CPF, RG, dados bancários, senhas, dados sensíveis ou endereço residencial completo em anúncios ou denúncias. Combine o endereço exato diretamente com a outra parte quando necessário.",
+            "Digite códigos de verificação apenas no fluxo oficial que você iniciou. Não compartilhe códigos com anunciantes, interessados ou pessoas que se apresentem como atendimento. Não faça pagamentos para se candidatar."
+        ]
     },
     {
-        id: "atualizacoes",
-        title: "11. Atualizações deste aviso",
-        paragraphs: [
-            "Este documento poderá mudar conforme novas funcionalidades forem implementadas. A versão e a data de atualização serão apresentadas nesta página.",
-            "A inclusão de banco de dados, verificação real de telefone, ferramentas de analytics, publicidade ou outros serviços externos deverá ser refletida neste aviso antes de sua utilização com dados reais.",
-        ],
+        "id": "contato",
+        "title": "11. Canal de privacidade",
+        "paragraphs": [
+            `Para dúvidas e solicitações sobre seus dados: ${LEGAL.email}.`,
+            "Ao escrever, descreva sua solicitação e indique apenas os dados necessários para localizar a conta ou o anúncio. Não envie senhas ou códigos de autenticação."
+        ]
     },
+    {
+        "id": "atualizacoes",
+        "title": "12. Atualizações",
+        "paragraphs": [
+            "Mudanças relevantes neste aviso serão informadas de forma clara. Uma nova versão não substitui o consentimento quando ele for exigido para uma nova finalidade. A data de atualização aparece no início desta página."
+        ]
+    }
 ];
 
 const STORAGE_ITEMS = [
     {
-        information: "Filtros de busca",
-        location: "localStorage",
-        purpose: "Recuperar as preferências de pesquisa.",
+        "information": "Filtros e preferências",
+        "location": "Seu navegador",
+        "purpose": "Recuperar escolhas de pesquisa."
     },
     {
-        information: "Rascunho e anúncios de teste",
-        location: "localStorage",
-        purpose: "Continuar o preenchimento e testar o gerenciamento.",
+        "information": "Rascunho de anúncio",
+        "location": "Seu navegador",
+        "purpose": "Continuar o preenchimento; pode incluir dados pessoais."
     },
     {
-        information: "Nome do interessado",
-        location: "sessionStorage",
-        purpose: "Preencher a mensagem de contato durante a sessão.",
+        "information": "Nome do interessado",
+        "location": "Seu navegador, durante a sessão",
+        "purpose": "Preparar a mensagem para o WhatsApp."
     },
     {
-        information: "Telefone e acesso demonstrativo",
-        location: "sessionStorage",
-        purpose: "Testar o acesso à área do anunciante.",
+        "information": "Anúncios e denúncias",
+        "location": "Armazenamento da plataforma",
+        "purpose": "Operar o serviço e analisar ocorrências."
     },
     {
-        information: "Motivo e observação da denúncia",
-        location: "Memória da tela",
-        purpose: "Demonstrar o formulário sem enviar a denúncia.",
-    },
+        "information": "Registros de acesso",
+        "location": "Armazenamento restrito da plataforma",
+        "purpose": "Guarda legal quando aplicável e proteção do serviço."
+    }
 ];
-
 
 export default function PrivacyPage() {
     return (
@@ -183,8 +198,8 @@ export default function PrivacyPage() {
                     </p>
 
                     <p className="mt-4 text-xs text-foreground-muted">
-                        Versão 0.1 — protótipo · Atualização:{" "}
-                        <time dateTime="2026-11-05">5 de novembro de 2026</time>
+                        Versão 1.0 — Atualização:{" "}
+                        <time dateTime="2026-11-11">11 de novembro de 2026</time>
                     </p>
                 </div>
 
@@ -204,15 +219,6 @@ export default function PrivacyPage() {
                                         </a>
                                     </li>
                                 ))}
-
-                                <li>
-                                    <a
-                                        href="#contato"
-                                        className="block rounded-lg px-3 py-2.5 text-sm leading-5 text-foreground-secondary transition hover:bg-primary-soft hover:text-primary-soft-foreground focus-visible:outline-focus"
-                                    >
-                                        12. Responsável e contato
-                                    </a>
-                                </li>
                             </ul>
                         </nav>
                     </aside>
@@ -222,25 +228,14 @@ export default function PrivacyPage() {
                         aria-label="Conteúdo do aviso de privacidade"
                         className="min-w-0 scroll-mt-6 rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-8"
                     >
-                        <div className="rounded-xl border border-warning-border bg-warning-soft p-4">
-                            <h2 className="text-sm font-bold text-warning-foreground">
-                                Use dados de teste
-                            </h2>
 
-                            <p className="mt-2 text-sm leading-7 text-warning-foreground">
-                                Este protótipo ainda não possui autenticação real nem
-                                infraestrutura para operar com dados pessoais reais.
-                                Prefira informações fictícias ao testar os formulários.
-                            </p>
-                        </div>
-
-                        <div className="divide-y divide-border-subtle">
+                        <div className="">
                             {SECTIONS.map((section) => (
                                 <section
                                     key={section.id}
                                     id={section.id}
                                     aria-labelledby={`${section.id}-title`}
-                                    className="scroll-mt-8 py-7"
+                                    className="scroll-mt-8"
                                 >
                                     <h2
                                         id={`${section.id}-title`}
@@ -249,7 +244,7 @@ export default function PrivacyPage() {
                                         {section.title}
                                     </h2>
 
-                                    <div className="mt-4 space-y-4">
+                                    <div className="mt-4 mb-7 space-y-4">
                                         {section.paragraphs.map((paragraph) => (
                                             <p
                                                 key={paragraph}
@@ -261,7 +256,7 @@ export default function PrivacyPage() {
                                     </div>
 
                                     {section.items && (
-                                        <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-7 text-foreground-secondary marker:text-primary">
+                                        <ul className="mt-4 mb-7 list-disc space-y-3 pl-5 text-sm leading-7 text-foreground-secondary marker:text-primary">
                                             {section.items.map((item) => (
                                                 <li key={item}>{item}</li>
                                             ))}
@@ -273,11 +268,11 @@ export default function PrivacyPage() {
                                             role="region"
                                             aria-label="Resumo do armazenamento de informações"
                                             tabIndex={0}
-                                            className="mt-5 overflow-x-auto rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-focus"
+                                            className="mt-5 mb-7 overflow-x-auto rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-focus"
                                         >
-                                            <table className="w-full min-w-[520px] border-collapse text-left text-sm">
+                                            <table className="w-full min-w-130 border-collapse text-left text-sm">
                                                 <caption className="sr-only">
-                                                    Informações armazenadas no protótipo, local e
+                                                    Informações armazenadas no projeto, local e
                                                     finalidade.
                                                 </caption>
 
@@ -304,7 +299,7 @@ export default function PrivacyPage() {
                                                     </tr>
                                                 </thead>
 
-                                                <tbody className="divide-y divide-border-subtle">
+                                                <tbody className="">
                                                     {STORAGE_ITEMS.map((item) => (
                                                         <tr key={item.information}>
                                                             <th
@@ -328,55 +323,9 @@ export default function PrivacyPage() {
                                 </section>
                             ))}
 
-                            <section
-                                id="contato"
-                                aria-labelledby="contato-title"
-                                className="scroll-mt-8 pt-7"
-                            >
-                                <h2
-                                    id="contato-title"
-                                    className="text-lg font-bold tracking-tight sm:text-xl"
-                                >
-                                    12. Responsável e contato
-                                </h2>
-
-                                <p className="mt-4 text-sm leading-7 text-foreground-secondary">
-                                    A identificação do responsável pela plataforma e o canal
-                                    para questões de privacidade ainda serão definidos para
-                                    a versão operacional.
-                                </p>
-
-                                <div className="mt-4 rounded-xl bg-surface-subtle p-4">
-                                    <dl className="space-y-3 text-sm">
-                                        <div>
-                                            <dt className="font-semibold text-foreground-secondary">
-                                                Responsável pelo tratamento
-                                            </dt>
-                                            <dd className="mt-1 text-foreground-muted">
-                                                A definir antes da operação pública.
-                                            </dd>
-                                        </div>
-
-                                        <div>
-                                            <dt className="font-semibold text-foreground-secondary">
-                                                Canal de privacidade
-                                            </dt>
-                                            <dd className="mt-1 text-foreground-muted">
-                                                Ainda não disponível neste protótipo.
-                                            </dd>
-                                        </div>
-                                    </dl>
-                                </div>
-
-                                <p className="mt-4 text-sm leading-7 text-foreground-secondary">
-                                    Enquanto a versão for demonstrativa, utilize as
-                                    configurações do navegador para apagar os dados locais
-                                    dos seus testes.
-                                </p>
-                            </section>
                         </div>
 
-                        <div className="mt-8 flex flex-wrap gap-3 border-t border-border-subtle pt-6">
+                        <div className="mt-8 flex flex-wrap gap-3">
                             <Link
                                 href="/"
                                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-hover focus-visible:outline-focus"

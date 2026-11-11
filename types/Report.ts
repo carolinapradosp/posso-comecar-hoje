@@ -1,3 +1,4 @@
+// types\Report.ts
 export type Report = {
     id: string;
     opportunityId: string;

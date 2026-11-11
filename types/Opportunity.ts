@@ -1,4 +1,6 @@
 // types\Opportunity.ts
+import { isStateCode } from "@/lib/location-state";
+// Campos presentes tanto nos exemplos do JSON quanto nos anúncios publicados.
 export const PAYMENT_UNITS = ["por hora", "pela diária", "pelo serviço"] as const;
 export type PaymentUnit = (typeof PAYMENT_UNITS)[number];
 
@@ -17,6 +19,8 @@ export type Opportunity = {
   endTime: string;
   neighborhood: string;
   city: string;
+  // Opcional apenas para ler anúncios anteriores ao campo Estado.
+  state?: string;
   advertiser: string;
   whatsapp?: string;
   status?: OpportunityStatus;
@@ -34,6 +38,7 @@ export type LocalOpportunity = Opportunity & {
 // O formulário trabalha com texto até que o anúncio seja salvo.
 export type AnuncioFormValues = Omit<Opportunity, "id" | "status" | "value" | "whatsapp"> & {
   value: string;
+  state: string;
   whatsapp: string;
 };
 
@@ -70,6 +75,7 @@ function hasTextFields(item: Record<string, unknown>) {
 
 function isOpportunity(value: unknown): value is Opportunity {
   return isRecord(value) && hasTextFields(value) &&
+    (value.state === undefined || isStateCode(value.state)) &&
     typeof value.id === "string" && isPaymentUnit(value.unit) &&
     typeof value.value === "number" && Number.isFinite(value.value) && value.value > 0 &&
     isValidDate(value.date) && isValidTime(value.startTime) && isValidTime(value.endTime) &&
@@ -94,6 +100,6 @@ export function isLocalOpportunity(value: unknown): value is LocalOpportunity {
 }
 
 export function isAnuncioFormValues(value: unknown): value is AnuncioFormValues {
-  return isRecord(value) && hasTextFields(value) && isPaymentUnit(value.unit) &&
+  return isRecord(value) && hasTextFields(value) && isStateCode(value.state) && isPaymentUnit(value.unit) &&
     typeof value.value === "string" && typeof value.whatsapp === "string";
 }

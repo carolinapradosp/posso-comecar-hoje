@@ -14,7 +14,7 @@ import type { FormEvent } from "react";
 import AccessVerification from "./access-verification";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import { DEMO_CODE, DRAFT_STORAGE_KEY, OPPORTUNITIES_STORAGE_KEY, SESSION_KEY } from "@/lib/constants";
+import { DEMO_CODE, DRAFT_STORAGE_KEY, OPPORTUNITIES_STORAGE_KEY, PRIMARY_BUTTON, SESSION_KEY } from "@/lib/constants";
 import Icon from "@/components/Icon";
 import { getAdvertiserPhone, useAdvertiserPhone } from "@/lib/advertiser-session";
 import { formatPhone, getClientSnapshot, getServerSnapshot, subscribeToHydration } from "@/lib/utils";
@@ -22,9 +22,6 @@ import { formatPhone, getClientSnapshot, getServerSnapshot, subscribeToHydration
 import { isAnuncioFormValues, type AnuncioFormValues, type LocalOpportunity } from "@/types/Opportunity";
 
 const RESEND_SECONDS = 30;
-
-const PRIMARY_BUTTON =
-    "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50";
 
 function readDraft(): AnuncioFormValues | null {
     try {
@@ -290,6 +287,7 @@ function PublicationVerificationFlow() {
                 endTime: draft.endTime,
                 value: Number(draft.value),
                 unit: draft.unit,
+                state: draft.state,
                 city: draft.city,
                 neighborhood: draft.neighborhood.trim(),
                 description: draft.description.trim(),
@@ -399,7 +397,7 @@ function PublicationVerificationFlow() {
                     <h2 className="mt-2 font-bold">{draft.title}</h2>
 
                     <p className="mt-2 text-sm text-foreground-secondary">
-                        {draft.neighborhood} · {draft.city}
+                        {draft.neighborhood} · {draft.city} / {draft.state}
                     </p>
 
                     <p className="mt-2 text-sm font-semibold text-primary-soft-foreground">

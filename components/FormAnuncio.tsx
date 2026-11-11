@@ -6,9 +6,12 @@ import { useRef, useState } from "react";
 import type { FormEvent, ReactNode } from "react";
 import { addDays, formatPhone, getToday } from "@/lib/utils";
 import Icon from "./Icon";
+import { loadCities } from "@/lib/locations";
+import { isStateCode } from "@/lib/location-state";
 
 import { PAYMENT_UNITS } from "@/types/Opportunity";
 import type { AnuncioFormValues, PaymentUnit } from "@/types/Opportunity";
+import LocationFields from "./LocationFields";
 export { PAYMENT_UNITS } from "@/types/Opportunity";
 export type { PaymentUnit, AnuncioFormValues } from "@/types/Opportunity";
 
@@ -18,7 +21,7 @@ type FormAnuncioProps = {
     mode: "create" | "edit";
     values: AnuncioFormValues;
     categories: readonly string[];
-    cities: readonly string[];
+    cities?: readonly string[]; // Compatibilidade com chamadas antigas; as cidades vêm da API.
     onChange: (values: AnuncioFormValues) => void;
     onSubmit: (values: AnuncioFormValues) => void;
     submitting?: boolean;
@@ -37,6 +40,7 @@ export const EMPTY_ANUNCIO: AnuncioFormValues = {
     endTime: "",
     value: "",
     unit: "pelo serviço",
+    state: "",
     city: "",
     neighborhood: "",
     description: "",
@@ -123,6 +127,8 @@ function validate(
     if (!PAYMENT_UNITS.includes(values.unit)) {
         errors.unit = "Selecione uma unidade de pagamento.";
     }
+
+    if (!isStateCode(values.state)) errors.state = "Selecione o estado.";
 
     if (!cities.includes(values.city)) {
         errors.city = "Selecione a cidade.";
@@ -211,7 +217,6 @@ export default function FormAnuncio({
     mode,
     values,
     categories,
-    cities,
     onChange,
     onSubmit,
     submitting = false,
@@ -225,7 +230,9 @@ export default function FormAnuncio({
     const dateInput = useRef<HTMLInputElement>(null);
 
     const isCreate = mode === "create";
-    const blocked = submitting || disabled;
+    const [checkingLocation, setCheckingLocation] = useState(false);
+    const checking = useRef(false);
+    const blocked = submitting || disabled || checkingLocation;
 
     const today = getToday();
     const tomorrow = addDays(today, 1);
@@ -248,11 +255,13 @@ export default function FormAnuncio({
         onChange({
             ...values,
             [key]: value,
+            ...(key === "state" ? { city: "" } : {}),
         });
 
         setErrors((current) => ({
             ...current,
             [key]: undefined,
+            ...(key === "state" ? { city: undefined } : {}),
             // Esses campos possuem validações relacionadas.
             ...(key === "date" || key === "startTime"
                 ? { startTime: undefined, endTime: undefined }
@@ -282,34 +291,40 @@ export default function FormAnuncio({
         };
     }
 
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
-
-        if (blocked) return;
-
-        const nextErrors = validate(values, mode, cities, categories);
-        setErrors(nextErrors);
-
-        const firstError = Object.keys(nextErrors)[0];
-
-        if (firstError) {
-            const field = event.currentTarget.elements.namedItem(firstError);
-
-            if (field instanceof HTMLElement) {
-                field.focus();
+        if (blocked || checking.current) return;
+        const formElement = event.currentTarget;
+        checking.current = true;
+        setCheckingLocation(true);
+        let cities: string[] = [];
+        let locationError = "";
+        if (isStateCode(values.state)) {
+            try {
+                cities = (await loadCities(values.state)).map((item) => item.nome);
+            } catch {
+                locationError = "Não foi possível validar a cidade. Tente enviar novamente.";
             }
-
+        }
+        const nextErrors = validate(values, mode, cities, categories);
+        if (locationError) nextErrors.city = locationError;
+        setErrors(nextErrors);
+        checking.current = false;
+        setCheckingLocation(false);
+        const firstError = Object.keys(nextErrors)[0];
+        if (firstError) {
+            requestAnimationFrame(() => {
+                const field = formElement.elements.namedItem(firstError);
+                if (field instanceof HTMLElement) field.focus();
+            });
             return;
         }
-
         onSubmit({
             ...values,
             title: values.title.trim(),
             neighborhood: values.neighborhood.trim(),
             description: values.description.trim(),
-            advertiser: isCreate
-                ? values.advertiser.trim()
-                : values.advertiser,
+            advertiser: isCreate ? values.advertiser.trim() : values.advertiser,
         });
     }
 
@@ -519,23 +534,16 @@ export default function FormAnuncio({
                         <h3 className="text-sm font-semibold">Onde será?</h3>
 
                         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                            <Field name="city" label="Cidade" error={errors.city}>
-                                <select
-                                    {...inputProps("city")}
-                                    required
-                                    value={values.city}
-                                    onChange={(event) =>
-                                        updateField("city", event.target.value)
-                                    }
-                                >
-                                    <option value="">Selecione a cidade</option>
-                                    {cities.map((city) => (
-                                        <option key={city} value={city}>
-                                            {city}
-                                        </option>
-                                    ))}
-                                </select>
-                            </Field>
+                            <LocationFields
+                                required
+                                state={values.state}
+                                city={values.city}
+                                onStateChange={(state) => updateField("state", state)}
+                                onCityChange={(city) => updateField("city", city)}
+                                inputClass={inputProps("city").className}
+                                stateError={errors.state}
+                                cityError={errors.city}
+                            />
 
                             <Field
                                 name="neighborhood"
@@ -696,7 +704,7 @@ export default function FormAnuncio({
                 )}
 
                 <div className="flex flex-col-reverse gap-3 sm:flex-row">
-                    {onCancel && !submitting ? (
+                    {onCancel && !blocked ? (
                         <button
                             type="button"
                             onClick={onCancel}
@@ -704,7 +712,7 @@ export default function FormAnuncio({
                         >
                             Voltar sem salvar
                         </button>
-                    ) : cancelHref && !submitting && (
+                    ) : cancelHref && !blocked && (
                         <Link
                             href={cancelHref}
                             className="inline-flex min-h-12 items-center justify-center rounded-xl border border-border px-5 py-3 text-sm font-semibold text-foreground-secondary hover:bg-surface-subtle"
@@ -718,7 +726,7 @@ export default function FormAnuncio({
                         disabled={blocked}
                         className="inline-flex min-h-12 flex-1 cursor-pointer focus-visible:outline-focus items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                        {submitting
+                        {checkingLocation ? "Conferindo localização..." : submitting
                             ? isCreate
                                 ? "Continuando..."
                                 : "Salvando..."

@@ -1,16 +1,24 @@
 {
-    "cities": [
-        "Itaquaquecetuba",
-        "Poá",
-        "Suzano",
-        "Mogi das Cruzes"
-    ],
     "categories": [
-        "Atendimento",
-        "Limpeza",
+        "Atendimento e vendas",
+        "Recepção",
+        "Limpeza e faxina",
         "Carga e mudança",
         "Cozinha",
-        "Eventos",
+        "Garçom e garçonete",
+        "Eventos e festas",
+        "Estoque e reposição",
+        "Entregas e transporte",
+        "Construção e reforma",
+        "Pintura",
+        "Elétrica",
+        "Hidráulica",
+        "Montagem de móveis",
+        "Jardinagem",
+        "Cuidados com animais",
+        "Beleza e estética",
+        "Aulas particulares",
+        "Informática e suporte técnico",
         "Serviços gerais"
     ],
     "opportunities": [
@@ -26,7 +34,8 @@
             "endTime": "23:00",
             "neighborhood": "Centro",
             "city": "Itaquaquecetuba",
-            "advertiser": "Bar do João"
+            "advertiser": "Bar do João",
+            "state": "SP"
         },
         {
             "id": "2",
@@ -41,7 +50,8 @@
             "neighborhood": "Vila Monte Belo",
             "city": "Itaquaquecetuba",
             "advertiser": "Marcos",
-            "status": "filled"
+            "status": "filled",
+            "state": "SP"
         },
         {
             "id": "3",
@@ -55,7 +65,8 @@
             "endTime": "22:00",
             "neighborhood": "Centro",
             "city": "Poá",
-            "advertiser": "Loja Primavera"
+            "advertiser": "Loja Primavera",
+            "state": "SP"
         },
         {
             "id": "4",
@@ -70,7 +81,8 @@
             "neighborhood": "Vila Amorim",
             "city": "Suzano",
             "advertiser": "Restaurante da Praça",
-            "whatsapp": "11913282205"
+            "whatsapp": "11913282205",
+            "state": "SP"
         },
         {
             "id": "5",
@@ -84,7 +96,8 @@
             "endTime": "22:00",
             "neighborhood": "Centro",
             "city": "Mogi das Cruzes",
-            "advertiser": "Espaço Celebra"
+            "advertiser": "Espaço Celebra",
+            "state": "SP"
         },
         {
             "id": "6",
@@ -98,7 +111,8 @@
             "endTime": "17:00",
             "neighborhood": "Jardim Caiuby",
             "city": "Itaquaquecetuba",
-            "advertiser": "Mercado do Bairro"
+            "advertiser": "Mercado do Bairro",
+            "state": "SP"
         },
         {
             "id": "7",
@@ -113,7 +127,8 @@
             "neighborhood": "Centro",
             "city": "Poá",
             "advertiser": "Padaria Dois Irmãos",
-            "status": "open"
+            "status": "open",
+            "state": "SP"
         },
         {
             "id": "8",
@@ -128,7 +143,8 @@
             "neighborhood": "Vila Oliveira",
             "city": "Mogi das Cruzes",
             "advertiser": "Salão Girassol",
-            "status": "open"
+            "status": "open",
+            "state": "SP"
         },
         {
             "id": "9",
@@ -143,7 +159,8 @@
             "neighborhood": "Vila Amorim",
             "city": "Suzano",
             "advertiser": "Cantina da Rosa",
-            "status": "open"
+            "status": "open",
+            "state": "SP"
         },
         {
             "id": "10",
@@ -158,7 +175,8 @@
             "neighborhood": "Jardim Caiuby",
             "city": "Itaquaquecetuba",
             "advertiser": "Bazar das Cores",
-            "status": "open"
+            "status": "open",
+            "state": "SP"
         },
         {
             "id": "11",
@@ -173,7 +191,8 @@
             "neighborhood": "Centro",
             "city": "Itaquaquecetuba",
             "advertiser": "Espaço Ipê",
-            "status": "open"
+            "status": "open",
+            "state": "SP"
         },
         {
             "id": "12",
@@ -188,7 +207,8 @@
             "neighborhood": "Centro",
             "city": "Mogi das Cruzes",
             "advertiser": "Ateliê Linha e Cor",
-            "status": "open"
+            "status": "open",
+            "state": "SP"
         },
         {
             "id": "13",
@@ -203,7 +223,8 @@
             "neighborhood": "Calmon Viana",
             "city": "Poá",
             "advertiser": "Papelaria Pingo de Tinta",
-            "status": "open"
+            "status": "open",
+            "state": "SP"
         },
         {
             "id": "14",
@@ -218,7 +239,8 @@
             "neighborhood": "Centro",
             "city": "Suzano",
             "advertiser": "Buffet Lua Nova",
-            "status": "open"
+            "status": "open",
+            "state": "SP"
         },
         {
             "id": "15",
@@ -233,7 +255,8 @@
             "neighborhood": "Calmon Viana",
             "city": "Poá",
             "advertiser": "Escritório Horizonte",
-            "status": "open"
+            "status": "open",
+            "state": "SP"
         },
         {
             "id": "16",
@@ -248,7 +271,8 @@
             "neighborhood": "Centro",
             "city": "Itaquaquecetuba",
             "advertiser": "Marmitas da Cida",
-            "status": "open"
+            "status": "open",
+            "state": "SP"
         },
         {
             "id": "17",
@@ -263,7 +287,8 @@
             "neighborhood": "Vila Amorim",
             "city": "Suzano",
             "advertiser": "Loja Folha Verde",
-            "status": "open"
+            "status": "open",
+            "state": "SP"
         },
         {
             "id": "18",
@@ -278,7 +303,8 @@
             "neighborhood": "Vila Oliveira",
             "city": "Mogi das Cruzes",
             "advertiser": "Renata",
-            "status": "open"
+            "status": "open",
+            "state": "SP"
         },
         {
             "id": "19",
@@ -293,7 +319,8 @@
             "neighborhood": "Vila Monte Belo",
             "city": "Itaquaquecetuba",
             "advertiser": "Salão Bela Flor",
-            "status": "open"
+            "status": "open",
+            "state": "SP"
         },
         {
             "id": "20",
@@ -308,7 +335,8 @@
             "neighborhood": "Centro",
             "city": "Poá",
             "advertiser": "Encontros do Alto Tietê",
-            "status": "open"
+            "status": "open",
+            "state": "SP"
         },
         {
             "id": "21",
@@ -323,7 +351,8 @@
             "neighborhood": "Centro",
             "city": "Suzano",
             "advertiser": "Bistrô da Esquina",
-            "status": "open"
+            "status": "open",
+            "state": "SP"
         },
         {
             "id": "22",
@@ -338,7 +367,8 @@
             "neighborhood": "Centro",
             "city": "Mogi das Cruzes",
             "advertiser": "Ótica Cristal",
-            "status": "open"
+            "status": "open",
+            "state": "SP"
         },
         {
             "id": "23",
@@ -353,7 +383,8 @@
             "neighborhood": "Jardim Caiuby",
             "city": "Itaquaquecetuba",
             "advertiser": "Mercearia Três Irmãs",
-            "status": "open"
+            "status": "open",
+            "state": "SP"
         },
         {
             "id": "24",
@@ -368,7 +399,8 @@
             "neighborhood": "Centro",
             "city": "Poá",
             "advertiser": "Sebo Página Aberta",
-            "status": "open"
+            "status": "open",
+            "state": "SP"
         },
         {
             "id": "25",
@@ -383,7 +415,8 @@
             "neighborhood": "Centro",
             "city": "Suzano",
             "advertiser": "Oficinas do Bairro",
-            "status": "open"
+            "status": "open",
+            "state": "SP"
         },
         {
             "id": "26",
@@ -398,7 +431,8 @@
             "neighborhood": "Vila Oliveira",
             "city": "Mogi das Cruzes",
             "advertiser": "Sorveteria Doce Verão",
-            "status": "open"
+            "status": "open",
+            "state": "SP"
         }
     ]
 }

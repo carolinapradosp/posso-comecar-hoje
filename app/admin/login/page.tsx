@@ -6,9 +6,9 @@ import { saveAdminSession } from "@/lib/admin-session";
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import adminMock from "@/mock/admin.json";
+import { PRIMARY_BUTTON } from "@/lib/constants";
 
-const PRIMARY_BUTTON =
-    "inline-flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-wait disabled:opacity-60";
+
 const INPUT_CLASS =
     "min-h-12 w-full rounded-xl border bg-surface px-4 py-3 text-base text-foreground outline-none transition placeholder:text-foreground-muted disabled:opacity-60";
 

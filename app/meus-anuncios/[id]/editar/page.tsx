@@ -9,25 +9,34 @@ import {
     useSyncExternalStore,
     Suspense
 } from "react";
+import { getOpportunityState } from "@/lib/location-state";
 import mockData from "../../../../mock/data.json";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import { OPPORTUNITIES_KEY, SESSION_KEY } from "@/lib/constants";
+import { OPPORTUNITIES_KEY, PRIMARY_BUTTON, SESSION_KEY } from "@/lib/constants";
 import ModalStructure from "@/components/ModalStructure";
 import FormAnuncio from "@/components/FormAnuncio";
 import { isLocalOpportunity, type AnuncioFormValues, type LocalOpportunity } from "@/types/Opportunity";
 import Icon from "@/components/Icon";
 import { getClientSnapshot, getServerSnapshot, normalizePhone, subscribeToHydration } from "@/lib/utils";
 
+import { ADMIN_DATA_EVENT, ADMIN_REMOVALS_KEY, readRemovals, type Removal } from "@/lib/admin-opportunities";
+
+function readModeration(id: string) {
+    try {
+        return { removal: readRemovals().find((record) => record.id === id && record.source === "local"), error: "" };
+    } catch {
+        return { removal: undefined, error: "Não foi possível conferir a situação deste anúncio. Tente novamente antes de salvar." };
+    }
+}
+
 type LoadResult =
     | { kind: "ready"; opportunity: LocalOpportunity; phone: string }
     | { kind: "login" }
     | { kind: "missing" }
     | { kind: "closed" }
+    | { kind: "removed"; reason: string }
     | { kind: "error" };
-
-const PRIMARY_BUTTON =
-    "inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-focus";
 
 
 function getStartTime(opportunity: LocalOpportunity) {
@@ -87,6 +96,9 @@ function loadOpportunity(id: string): LoadResult {
         );
 
         if (!opportunity) return { kind: "missing" };
+        const moderation = readModeration(id);
+        if (moderation.error) return { kind: "error" };
+        if (moderation.removal) return { kind: "removed", reason: moderation.removal.reason };
 
         if (
             opportunity.status !== "open" ||
@@ -190,6 +202,10 @@ function EditLoader({ id }: { id: string }) {
             title: "Este anúncio já foi encerrado.",
             text: "Somente anúncios abertos podem ser editados. Você pode duplicá-lo em Meus anúncios para escolher uma nova data.",
         },
+        removed: {
+            title: "Anúncio removido pela administração.",
+            text: result.kind === "removed" ? result.reason : "Este anúncio não pode ser editado.",
+        },
         error: {
             title: "Não foi possível carregar o anúncio.",
             text: "Os dados deste navegador não puderam ser lidos. Nenhuma alteração foi realizada.",
@@ -245,6 +261,7 @@ function EditForm({
         endTime: initialOpportunity.endTime,
         value: String(initialOpportunity.value),
         unit: initialOpportunity.unit,
+        state: getOpportunityState(initialOpportunity),
         city: initialOpportunity.city,
         neighborhood: initialOpportunity.neighborhood,
         description: initialOpportunity.description,
@@ -259,6 +276,7 @@ function EditForm({
     const [saving, setSaving] = useState(false);
     const [saved, setSaved] = useState(false);
     const [now, setNow] = useState(() => Date.now());
+    const [moderation, setModeration] = useState(() => readModeration(initialOpportunity.id));
     const hasChanges = (Object.keys(initialForm) as (keyof AnuncioFormValues)[])
         .some((key) => form[key] !== initialForm[key]);
     const shouldWarn = hasChanges && !saved && !leaving;
@@ -290,12 +308,24 @@ function EditForm({
 
 
     useEffect(() => {
-        const interval = window.setInterval(() => {
+        function refresh() {
             setNow(Date.now());
-        }, 1000);
-
-        return () => window.clearInterval(interval);
-    }, []);
+            setModeration(readModeration(initialOpportunity.id));
+        }
+        function onStorage(event: StorageEvent) {
+            if (event.key === ADMIN_REMOVALS_KEY || event.key === null) refresh();
+        }
+        const interval = window.setInterval(refresh, 1000);
+        window.addEventListener("storage", onStorage);
+        window.addEventListener(ADMIN_DATA_EVENT, refresh);
+        window.addEventListener("focus", refresh);
+        return () => {
+            window.clearInterval(interval);
+            window.removeEventListener("storage", onStorage);
+            window.removeEventListener(ADMIN_DATA_EVENT, refresh);
+            window.removeEventListener("focus", refresh);
+        };
+    }, [initialOpportunity.id]);
 
     const expired = getStartTime(initialOpportunity) <= now;
 
@@ -320,6 +350,12 @@ function EditForm({
                 return;
             }
 
+            const latestModeration = readModeration(initialOpportunity.id);
+            setModeration(latestModeration);
+            if (latestModeration.error || latestModeration.removal) {
+                setSaveError(latestModeration.error || "Este anúncio foi removido pela administração e não pode ser editado.");
+                return;
+            }
             const latest = readOpportunities();
 
             const current = latest.find(
@@ -361,6 +397,7 @@ function EditForm({
                 endTime: values.endTime,
                 value: Number(values.value),
                 unit: values.unit,
+                state: values.state,
                 city: values.city,
                 neighborhood: values.neighborhood,
                 description: values.description,
@@ -436,7 +473,14 @@ function EditForm({
                 </p>
             </div>
 
-            {expired && (
+            {(moderation.removal || moderation.error) && (
+                <div role="alert" className="mb-5 rounded-xl border border-danger-border bg-danger-soft p-4 text-sm text-danger-soft-foreground">
+                    <p className="font-bold">{moderation.removal ? "Anúncio removido pela administração" : "Não foi possível verificar o anúncio"}</p>
+                    <p className="mt-2 whitespace-pre-line break-words leading-6">{moderation.removal?.reason || moderation.error}</p>
+                    <p className="mt-2">O salvamento está bloqueado. Seus ajustes continuam no formulário.</p>
+                </div>
+            )}
+            {expired && !moderation.removal && (
                 <p
                     role="alert"
                     className="mb-5 rounded-xl border border-warning-border bg-warning-soft p-4 text-sm leading-7 text-warning-foreground"
@@ -450,11 +494,10 @@ function EditForm({
                 mode="edit"
                 values={form}
                 categories={mockData.categories}
-                cities={mockData.cities}
                 onChange={handleChange}
                 onSubmit={handleSave}
                 submitting={saving}
-                disabled={expired}
+                disabled={expired || Boolean(moderation.removal) || Boolean(moderation.error)}
                 error={saveError}
                 onCancel={requestLeave}
             />
