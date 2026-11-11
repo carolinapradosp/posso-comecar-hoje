@@ -10,6 +10,4 @@ function required(name: string, value: string | undefined): string {
 export const LEGAL = {
     controller: required("LEGAL_CONTROLLER", process.env.LEGAL_CONTROLLER),
     email: required("LEGAL_PRIVACY_EMAIL", process.env.LEGAL_PRIVACY_EMAIL),
-    // retention: required("LEGAL_RETENTION_NOTICE", process.env.LEGAL_RETENTION_NOTICE),
-    // transfers: required("LEGAL_TRANSFERS_NOTICE", process.env.LEGAL_TRANSFERS_NOTICE),
 };

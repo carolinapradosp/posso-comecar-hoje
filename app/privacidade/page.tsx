@@ -59,7 +59,6 @@ const SECTIONS: { id: string; title: string; paragraphs: string[]; items?: strin
         "paragraphs": [
             "O preenchimento, cancelamento ou vencimento de um anúncio encerra sua disponibilidade para novos contatos, mas não significa a exclusão imediata de todos os registros. O histórico, a apuração de denúncias e obrigações específicas podem justificar conservação restrita.",
             "Quando aplicável a obrigação do art. 15 do Marco Civil da Internet, os registros de acesso à aplicação são conservados por seis meses, sob sigilo. A conservação poderá ser estendida nas hipóteses legalmente previstas, inclusive em razão de requisição de preservação ou ordem judicial.",
-            // LEGAL.retention,
             "Ao término da finalidade e do prazo aplicável, os dados devem ser eliminados ou anonimizados, ressalvadas as hipóteses de conservação autorizadas pela LGPD. Solicitações de exclusão são avaliadas considerando essas exceções, com informação ao titular sobre eventual retenção necessária."
         ]
     },
