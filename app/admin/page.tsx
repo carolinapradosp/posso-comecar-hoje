@@ -1,3 +1,4 @@
+// app\admin\page.tsx
 "use client";
 
 import Link from "next/link";
@@ -117,7 +118,10 @@ function Dashboard() {
                                     {visible.map((item) => {
                                         const itemStatus = effectiveStatus(item, now);
                                         return <tr key={item.id}>
-                                            <td className="p-4"><p className="font-bold">{item.title}</p><p className="mt-1 text-xs text-foreground-secondary">{item.advertiser} · {item.city}</p><p className="mt-1 text-xs text-foreground-muted">{item.source === "local" ? "Publicado neste navegador" : "Exemplo do JSON"}</p></td>
+                                            <td className="p-4"><p className="font-bold">{item.title}</p>
+                                                <p className="mt-1 text-xs text-foreground-secondary">{item.advertiser} · {item.state} · {item.city}</p>
+                                                {/* <p className="mt-1 text-xs text-foreground-muted">{item.source === "local" ? "Publicado neste navegador" : "Exemplo do JSON"}</p> */}
+                                            </td>
                                             <td className="p-4"><p>{formatDate(item.date)} · {item.startTime}</p><p className="mt-1 text-xs text-foreground-secondary">{formatCurrency(item.value)} {item.unit}</p></td>
                                             <td className="p-4"><span className={`inline-flex rounded-lg border px-2.5 py-1 text-xs font-semibold ${STATUS_STYLES[itemStatus]}`}>{({ open: "Aberto", filled: "Preenchido", cancelled: "Cancelado", expired: "Expirado", removed: "Removido" })[itemStatus]}</span></td>
                                             <td className="p-4"><Link href={item.removal ? "/admin/anuncios" : `/bicos/${encodeURIComponent(item.id)}`} aria-label={`Ver anúncio: ${item.title}`} className="inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-3 font-semibold text-primary hover:bg-primary-soft focus-visible:outline-focus">{item.removal ? "Gerenciar" : "Ver anúncio"}</Link></td>

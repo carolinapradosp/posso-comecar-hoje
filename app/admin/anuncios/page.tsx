@@ -1,3 +1,4 @@
+// app\admin\anuncios\page.tsx
 "use client";
 
 import Link from "next/link";
@@ -97,7 +98,6 @@ function Announcements() {
             <div><p className="text-xs font-bold uppercase tracking-wider text-primary">Administração</p><h1 className="mt-2 text-3xl font-extrabold tracking-tight">Gerenciar anúncios</h1><p className="mt-3 text-sm leading-7 text-foreground-secondary">Encontre oportunidades, confira os dados e teste as ações de moderação.</p></div>
             <button type="button" onClick={refresh} className={SECONDARY}>Atualizar</button>
         </div>
-        <p className="mb-5 rounded-xl border border-info-border bg-info-soft p-4 text-sm leading-6 text-info-foreground">Nesta etapa, as remoções são simuladas na área administrativa. A aplicação dessas decisões na home e nas páginas públicas será conectada posteriormente.</p>
         {data.error && <p role="alert" className="mb-5 rounded-xl border border-warning-border bg-warning-soft p-4 text-sm leading-6 text-warning-foreground">{data.error} As ações de remoção estão desabilitadas.</p>}
         <p role="status" className="mb-4 text-sm font-semibold text-success-foreground">{notice}</p>
 
@@ -108,7 +108,6 @@ function Announcements() {
                 <div><label htmlFor="ads-status" className="mb-2 block text-sm font-semibold">Situação</label><select id="ads-status" value={status} onChange={(e) => { setStatus(e.target.value as AdminStatus | "all"); setPage(1); }} className={INPUT}><option value="all">Todas</option>{Object.entries(ADMIN_STATUS_LABELS).map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></div>
                 <div><label htmlFor="ads-city" className="mb-2 block text-sm font-semibold">Cidade</label><select id="ads-city" value={city} onChange={(e) => { setCity(e.target.value); setPage(1); }} className={INPUT}><option value="">Todas</option>{cities.map((value) => <option key={value}>{value}</option>)}</select></div>
                 <div><label htmlFor="ads-category" className="mb-2 block text-sm font-semibold">Categoria</label><select id="ads-category" value={category} onChange={(e) => { setCategory(e.target.value); setPage(1); }} className={INPUT}><option value="">Todas</option>{categories.map((value) => <option key={value}>{value}</option>)}</select></div>
-                <div><label htmlFor="ads-source" className="mb-2 block text-sm font-semibold">Origem</label><select id="ads-source" value={source} onChange={(e) => { setSource(e.target.value as typeof source); setPage(1); }} className={INPUT}><option value="all">Todas</option><option value="mock">Exemplos do JSON</option><option value="local">Publicados neste navegador</option></select></div>
             </div>
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3"><p role="status" className="text-sm text-foreground-muted">{filtered.length} anúncio(s) encontrado(s)</p><button type="button" onClick={clearFilters} className={SECONDARY}>Limpar filtros</button></div>
             {visible.length > 0 ? <>
@@ -117,7 +116,7 @@ function Announcements() {
                     <thead className="bg-surface-subtle text-xs text-foreground-secondary"><tr>{["Anúncio", "Data e valor", "Situação", "Ações"].map((label) => <th key={label} scope="col" className="p-4">{label}</th>)}</tr></thead>
                     <tbody className="divide-y divide-border-subtle">{visible.map((item) => {
                         const currentStatus = getAdminStatus(item, now);
-                        return <tr key={item.id}><td className="p-4"><p className="font-bold">{item.title}</p><p className="mt-1 text-xs text-foreground-secondary">{item.advertiser} · {item.city}</p><p className="mt-1 text-xs text-foreground-muted">{item.category} · {item.source === "mock" ? "Exemplo" : "Local"}</p></td>
+                        return <tr key={item.id}><td className="p-4"><p className="font-bold">{item.title}</p><p className="mt-1 text-xs text-foreground-secondary">Anunciante: {item.advertiser}</p><p className="mt-1 text-xs text-foreground-secondary">Local: {item.state} · {item.city} · {item.neighborhood}</p><p className="mt-1 text-xs text-foreground-muted">Categoria: {item.category}</p></td>
                             <td className="p-4"><p>{formatDate(item.date)} · {item.startTime}</p><p className="mt-1 text-xs text-foreground-secondary">{formatCurrency(item.value)} {item.unit}</p></td>
                             <td className="p-4"><span className={`inline-flex rounded-lg border px-2.5 py-1 text-xs font-semibold ${ADMIN_STATUS_STYLES[currentStatus]}`}>{ADMIN_STATUS_LABELS[currentStatus]}</span></td>
                             <td className="p-4"><div className="flex flex-col gap-2"><button type="button" onClick={() => setPreviewId(item.id)} aria-label={`Conferir anúncio: ${item.title}`} className={SECONDARY}>Conferir</button>{!item.removal && <button type="button" disabled={!data.canModerate} onClick={() => startRemoval(item)} aria-label={`Remover anúncio: ${item.title}`} className="min-h-11 cursor-pointer rounded-xl px-3 text-sm font-semibold text-danger-soft-foreground hover:bg-danger-soft focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-50">Remover</button>}</div></td></tr>;
@@ -131,8 +130,9 @@ function Announcements() {
             {preview ? <>
                 <dl className="space-y-4 text-sm">
                     <div><dt className="font-bold">Anunciante</dt><dd className="mt-1 text-foreground-secondary">{preview.advertiser}</dd></div>
-                    <div><dt className="font-bold">WhatsApp</dt><dd className="mt-1 text-foreground-secondary">{preview.whatsapp || "Não informado no exemplo"}</dd></div>
-                    <div><dt className="font-bold">Categoria e local</dt><dd className="mt-1 text-foreground-secondary">{preview.category} · {preview.neighborhood} · {preview.city}</dd></div>
+                    <div><dt className="font-bold">WhatsApp</dt><dd className="mt-1 text-foreground-secondary">{preview.whatsapp || "Não informado"}</dd></div>
+                    <div><dt className="font-bold">Categoria</dt><dd className="mt-1 text-foreground-secondary">{preview.category}</dd></div>
+                    <div><dt className="font-bold">Local</dt><dd className="mt-1 text-foreground-secondary">{preview.state} · {preview.city} · {preview.neighborhood}</dd></div>
                     <div><dt className="font-bold">Data e horário</dt><dd className="mt-1 text-foreground-secondary">{formatDate(preview.date)} · {preview.startTime} às {preview.endTime}{preview.endTime < preview.startTime ? " (término no dia seguinte)" : ""}</dd></div>
                     <div><dt className="font-bold">Valor</dt><dd className="mt-1 text-primary">{formatCurrency(preview.value)} {preview.unit}</dd></div>
                     <div><dt className="font-bold">Descrição</dt><dd className="mt-1 whitespace-pre-line break-words leading-7 text-foreground-secondary">{preview.description}</dd></div>
