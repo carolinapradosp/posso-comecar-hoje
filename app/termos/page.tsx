@@ -2,9 +2,11 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Icon from "@/components/Icon";
+import { LEGAL } from "@/lib/legal-config";
 import Link from "next/link";
 
 const SECTIONS = [
+    { id: "responsavel", title: "Responsável pela plataforma", paragraphs: [`O Posso Começar Hoje é operado por ${LEGAL.controller}. Contato: ${LEGAL.email}. O acesso, a busca de bicos e a publicação de anúncios são gratuitos. Não cobramos taxas para candidatura ou contratação. Eventuais formas futuras de financiamento não alteram automaticamente esta condição nem autorizam novos usos dos dados pessoais.`] },
     {
         id: "sobre",
         title: "1. Sobre a plataforma",
@@ -27,7 +29,7 @@ const SECTIONS = [
         id: "publicar",
         title: "3. Publicação de anúncios",
         paragraphs: [
-            "O anunciante deve informar de maneira clara e verdadeira o trabalho solicitado, a data, os horários, o valor, a unidade de pagamento, a cidade e o bairro.",
+            "O anunciante deve informar de maneira clara e verdadeira o trabalho solicitado, a data, os horários, o valor, a unidade de pagamento, estado, cidade e o bairro.",
             "O nome da pessoa ou do estabelecimento será exibido no anúncio, e o telefone informado será disponibilizado aos interessados para iniciar o contato.",
             "O anunciante deve utilizar um número sob seu controle e ter autorização para agir em nome do estabelecimento, quando aplicável.",
             "Não inclua documentos pessoais, dados sensíveis ou endereço residencial completo na descrição pública. O endereço exato deve ser combinado diretamente entre as partes.",
@@ -40,7 +42,7 @@ const SECTIONS = [
         paragraphs: [
             "O anunciante pode editar uma oportunidade enquanto ela estiver aberta e antes do horário de início. Quando encontrar alguém, deve marcar o anúncio como preenchido. Se o trabalho não for mais necessário, deve cancelá-lo.",
             "As oportunidades são encerradas automaticamente no horário de início programado. Se ainda precisar de ajuda, o anunciante deve atualizar esse horário antes do encerramento.",
-            "Anúncios encerrados não devem aceitar novos contatos de interesse. A duplicação indevida de anúncios é proibida e sujeita a remoção.",
+            "Anúncios encerrados não devem aceitar novos contatos de interesse. A duplicação abusiva de anúncios é proibida e sujeita a remoção. O encerramento não equivale à exclusão de todos os registros; a retenção é explicada no Aviso de Privacidade.",
         ],
     },
     {
@@ -75,7 +77,7 @@ const SECTIONS = [
         paragraphs: [
             "Não faça pagamentos para se candidatar. Desconfie de pedidos de documentos, senhas, códigos de acesso ou transferências financeiras sem justificativa.",
             "A plataforma disponibiliza um canal de denúncia para sinalizar anúncios suspeitos, fraudulentos ou incompatíveis com estas regras.",
-            "A equipe de moderação poderá adotar medidas proporcionais a cada caso, incluindo análise de conteúdos, remoção de anúncios e bloqueio ou restrição de acesso de usuários infratores.",
+            "A equipe de moderação poderá adotar medidas proporcionais a cada caso, incluindo análise de conteúdos, remoção de anúncios e bloqueio ou restrição de acesso de usuários infratores. A pessoa afetada poderá solicitar esclarecimentos e revisão pelo canal de contato da plataforma, sem prejuízo de medidas urgentes ou das obrigações legais aplicáveis.",
         ],
     },
     {
@@ -132,8 +134,8 @@ export default function TermsPage() {
                     </p>
 
                     <p className="mt-4 text-xs text-foreground-muted">
-                        Versão 0.1 — Atualização:{" "}
-                        <time dateTime="2026-11-05">5 de novembro de 2026</time>
+                        Versão 1.0 — Atualização:{" "}
+                        <time dateTime="2026-11-11">11 de novembro de 2026</time>
                     </p>
                 </div>
 

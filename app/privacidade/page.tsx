@@ -1,132 +1,166 @@
 // app\privacidade\page.tsx
+import { LEGAL } from "@/lib/legal-config";
+// app\privacidade\page.tsx
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Icon from "@/components/Icon";
 import Link from "next/link";
 
-const SECTIONS = [
+const SECTIONS: { id: string; title: string; paragraphs: string[]; items?: string[] }[] = [
     {
-        id: "sobre",
-        title: "1. Sobre este aviso",
-        paragraphs: [
-            "Este Aviso de Privacidade explica como o Posso Começar Hoje coleta, utiliza, armazena e protege os dados pessoais dos usuários da plataforma, em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018).",
-            "Ao utilizar nossa plataforma para anunciar ou buscar oportunidades de trabalho pontual, você concorda com as práticas descritas neste documento.",
-        ],
+        "id": "sobre",
+        "title": "1. Responsável e alcance deste aviso",
+        "paragraphs": [
+            "Este aviso explica o tratamento de dados pessoais no Posso Começar Hoje, plataforma gratuita para divulgação de trabalhos pontuais e contato direto entre anunciantes e interessados.",
+            `O responsável pelo tratamento é ${LEGAL.controller}. Contato: ${LEGAL.email}.`,
+            "Este documento presta informações sobre o tratamento de dados. Sua leitura ou o uso do site não representa consentimento genérico para qualquer finalidade. Quando necessário, o consentimento será solicitado separadamente, de forma específica."
+        ]
     },
     {
-        id: "informacoes",
-        title: "2. Dados pessoais coletados",
-        paragraphs: [
-            "Coletamos apenas os dados necessários para o funcionamento e a segurança do serviço, divididos por perfil de uso:",
-        ],
-        items: [
-            "Dados de Anunciantes: Nome completo ou nome do estabelecimento, número de telefone com DDD (WhatsApp) e dados da vaga (Estado, cidade, bairro, data, horários, valor e descrição da atividade).",
-            "Dados de Interessados/Candidatos: Nome pelo qual deseja ser chamado ao iniciar o contato direto com o anunciante.",
-            "Dados de Navegação e Dispositivo: Endereço IP, registros de acesso (logs com data e hora), tipo de navegador, sistema operacional e preferências de busca armazenadas localmente no seu dispositivo.",
-            "Dados de Denúncias: Informações fornecidas no formulário de denúncia, como motivo, detalhes da ocorrência e número de telefone/e-mail do denunciante, se informado.",
-        ],
+        "id": "informacoes",
+        "title": "2. Informações utilizadas",
+        "paragraphs": [],
+        "items": [
+            "Anunciantes: nome informado ou nome do estabelecimento, telefone com DDD, dados de acesso à conta e informações do anúncio, incluindo estado, cidade, bairro, atividade, data, horários e remuneração.",
+            "Interessados: nome pelo qual desejam ser chamados, utilizado para preparar a mensagem de contato com o anunciante. Não é necessário criar conta para pesquisar bicos.",
+            "Denúncias: motivo, observação, identificação do anúncio, data e hora do registro e informações da análise administrativa. O formulário não exige telefone ou e-mail do denunciante. Evite inserir dados pessoais desnecessários, documentos ou informações sensíveis na observação.",
+            "Solicitações de privacidade e suporte: informações fornecidas ao entrar em contato e dados estritamente necessários para verificar a identidade do solicitante e atender ao pedido.",
+            "Dados técnicos: endereço IP e data e hora de acesso para registros da aplicação; metadados das requisições, como informações do navegador, podem ser processados pela infraestrutura para entregar e proteger o serviço. Não utilizamos esses registros para traçar perfis publicitários.",
+            "Armazenamento no dispositivo: filtros de pesquisa, rascunhos de anúncios e nome informado para a mensagem de interesse. Os rascunhos podem conter telefone e demais dados preenchidos no formulário."
+        ]
     },
     {
-        id: "finalidades",
-        title: "3. Finalidade e bases legais do tratamento",
-        paragraphs: [
-            "Seus dados pessoais são tratados para finalidades específicas e fundamentados nas bases legais da LGPD:",
+        "id": "finalidades",
+        "title": "3. Finalidades e bases legais",
+        "paragraphs": [
+            "Cada operação deve estar vinculada a uma finalidade específica. O tratamento é limitado às informações necessárias para essa finalidade."
         ],
-        items: [
-            "Publicação e aproximação: Exibir anúncios e disponibilizar o número de WhatsApp do anunciante aos interessados (Execução de contrato / Procedimentos preliminares).",
-            "Verificação de segurança: Validar a posse do número de telefone informado pelo anunciante via código de verificação para prevenir fraudes e spams (Legítimo interesse e Proteção ao crédito/segurança).",
-            "Atendimento a denúncias e moderação: Analisar relatos de maus usos, fraudes ou infrações aos Termos de Uso (Cumprimento de obrigação legal e Legítimo interesse).",
-            "Registros de acesso: Guardar logs de conexão para cumprir exigências do Marco Civil da Internet (Lei nº 12.965/2014) (Cumprimento de obrigação legal).",
-            "Melhoria da experiência: Salvar suas preferências de pesquisa (filtros, cidade e categoria) no navegador para facilitações técnicas de navegação.",
-        ],
+        "items": [
+            "Prestação do serviço: publicar e gerenciar anúncios, autenticar anunciantes e facilitar o contato solicitado pelo usuário, com fundamento na execução do contrato de uso ou de procedimentos preliminares a pedido do titular.",
+            "Segurança e moderação: prevenir abusos, verificar ocorrências e analisar denúncias, com fundamento no legítimo interesse, mediante avaliação da necessidade, das expectativas dos titulares e das salvaguardas aplicáveis. Obrigações específicas ou processos podem justificar, respectivamente, obrigação legal ou exercício regular de direitos.",
+            "Registros de acesso à aplicação: cumprir as obrigações de guarda aplicáveis, inclusive o art. 15 do Marco Civil da Internet, quando a operação estiver enquadrada em seus requisitos. Esses registros não se confundem com registros de conexão de provedores de internet.",
+            "Preferências e continuidade do preenchimento: recuperar escolhas e rascunhos para facilitar o uso do serviço, com fundamento no legítimo interesse, limitado a funcionalidades esperadas pelo usuário.",
+            "Solicitações de titulares: atender direitos e deveres previstos na LGPD, com fundamento no cumprimento de obrigação legal."
+        ]
     },
     {
-        id: "armazenamento",
-        title: "4. Armazenamento, segurança e retenção de dados",
-        paragraphs: [
-            "Os dados pessoais necessários para o funcionamento da plataforma são armazenados em servidores seguros, com controle de acesso estrito e medidas técnicas adequadas de proteção.",
-            "Utilizamos também o armazenamento local do navegador (localStorage) exclusivamente para guardar preferências funcionais do usuário, tais como filtros de pesquisa recente e rascunhos de formulários.",
-            "Os dados de anúncios permanecem ativos até o preenchimento ou encerramento da oportunidade. Registros de acesso (IP, data e hora) são retidos pelo prazo legal mínimo de 6 (seis) meses, conforme exige o Marco Civil da Internet.",
-        ],
+        "id": "armazenamento",
+        "title": "4. Armazenamento e segurança",
+        "paragraphs": [
+            "Os dados necessários à operação são armazenados pela plataforma com apoio de prestadores de hospedagem e armazenamento. Algumas informações de preferência e preenchimento permanecem também no seu navegador.",
+            "O acesso administrativo deve ser limitado às pessoas autorizadas e às suas funções. A proteção dos dados envolve controles de autenticação e autorização, proteção das comunicações, gestão de credenciais e acompanhamento de incidentes. Nenhum sistema oferece garantia absoluta de invulnerabilidade.",
+            "Em dispositivos compartilhados, encerre sua sessão e evite deixar rascunhos com dados pessoais. A limpeza dos dados do site no navegador remove informações locais, mas não elimina automaticamente os registros mantidos no servidor.",
+            "Incidentes de segurança serão avaliados e, quando exigido pela legislação, comunicados à ANPD e aos titulares afetados."
+        ]
     },
     {
-        id: "visibilidade",
-        title: "5. Compartilhamento e visibilidade dos dados",
-        paragraphs: [
-            "Visibilidade pública no anúncio: Título, descrição, valor, data, horários, cidade, bairro, nome do anunciante e seu número de telefone comercial/WhatsApp ficam visíveis aos usuários para possibilitar o contato sobre o bico.",
-            "Mensagem do candidato: O nome informado pelo interessado é utilizado para montar a mensagem enviada diretamente ao anunciante via WhatsApp. A plataforma não cria perfis públicos para candidatos.",
-            "Serviços de terceiros: Para viabilizar a comunicação e o envio de mensagens (como o WhatsApp), aplicam-se também os termos e políticas de privacidade dessas plataformas externas.",
-            "Autoridades públicas: Seus dados poderão ser compartilhados com autoridades judiciais ou administrativas caso haja determinação legal, ordem judicial ou requisição formal respaldada por lei.",
-        ],
+        "id": "retencao",
+        "title": "5. Prazos de conservação e exclusão",
+        "paragraphs": [
+            "O preenchimento, cancelamento ou vencimento de um anúncio encerra sua disponibilidade para novos contatos, mas não significa a exclusão imediata de todos os registros. O histórico, a apuração de denúncias e obrigações específicas podem justificar conservação restrita.",
+            "Quando aplicável a obrigação do art. 15 do Marco Civil da Internet, os registros de acesso à aplicação são conservados por seis meses, sob sigilo. A conservação poderá ser estendida nas hipóteses legalmente previstas, inclusive em razão de requisição de preservação ou ordem judicial.",
+            // LEGAL.retention,
+            "Ao término da finalidade e do prazo aplicável, os dados devem ser eliminados ou anonimizados, ressalvadas as hipóteses de conservação autorizadas pela LGPD. Solicitações de exclusão são avaliadas considerando essas exceções, com informação ao titular sobre eventual retenção necessária."
+        ]
     },
     {
-        id: "direitos",
-        title: "6. Direitos do titular dos dados (LGPD)",
-        paragraphs: [
-            "Nos termos do artigo 18 da LGPD, você possui os seguintes direitos em relação aos seus dados pessoais:",
-        ],
-        items: [
-            "Confirmar a existência de tratamento de dados pessoais.",
-            "Acessar seus dados e solicitar a correção de dados incompletos, inexatos ou desatualizados.",
-            "Solicitar a exclusão ou anonimização de dados desnecessários ou tratados em desconformidade com a lei.",
-            "Revogar o consentimento fornecido a qualquer momento, quando aplicável.",
-            "Solicitar o encerramento do seu anúncio e a remoção dos seus dados de contato públicos da plataforma.",
-        ],
+        "id": "visibilidade",
+        "title": "6. Visibilidade e compartilhamento",
+        "paragraphs": [],
+        "items": [
+            "Anúncios: título, descrição, remuneração, datas, horários, estado, cidade, bairro e nome do anunciante são apresentados aos usuários. O WhatsApp informado fica acessível para permitir o contato, mesmo quando disponibilizado por um botão. Não utilize telefone de terceiros sem autorização.",
+            "WhatsApp: o nome do interessado e os dados necessários do bico compõem uma mensagem preparada para envio. Abrir o aplicativo não envia a mensagem automaticamente; o próprio usuário confirma o envio. A plataforma não acompanha o conteúdo das conversas privadas.",
+            "Prestadores de serviço: dados necessários podem ser tratados por fornecedores de hospedagem, armazenamento e envio de códigos de verificação, para executar essas funções e proteger o serviço. O compartilhamento deve ser limitado à finalidade contratada.",
+            "IBGE: a consulta de estados e cidades é realizada pelo navegador à API de Localidades. O serviço externo recebe a requisição e informações técnicas de conexão, como IP, mas essa consulta não envia os dados do anúncio ou o telefone preenchido.",
+
+            "Autoridades: pedidos serão avaliados quanto à competência, fundamento legal e alcance. A preservação de registros não equivale à entrega de seu conteúdo. A disponibilização de registros de acesso observará a exigência de autorização judicial prevista no Marco Civil da Internet.",
+            "As informações fornecidas em denúncias não são publicadas como parte do anúncio. O tratamento é restrito à análise e às providências cabíveis, observadas as hipóteses legais de compartilhamento."
+        ]
     },
     {
-        id: "cuidados",
-        title: "7. Recomendações de segurança para os usuários",
-        paragraphs: [
-            "Não inclua números de CPF, RG, dados bancários, senhas nas descrições públicas dos anúncios.",
-            "Ao publicar um anúncio, informe apenas o estado, cidade e o bairro. O endereço residencial exato deve ser combinado de forma privada e direta com o prestador contratado.",
-            "A plataforma nunca solicitará senhas, códigos de confirmação recebidos por SMS ou depósitos bancários para liberar acesso aos bicos.",
-        ],
+        "id": "transferencias",
+        "title": "7. Tratamento em outros países",
+        "paragraphs": [
+            // LEGAL.transfers,
+            "Quando houver transferência internacional, sua realização depende de mecanismo válido nos termos da LGPD e da regulamentação da ANPD. O uso de um fornecedor estrangeiro, por si só, não dispensa a avaliação e as garantias exigidas. Pelo canal de privacidade, o titular pode solicitar informações sobre as transferências e as garantias utilizadas, resguardados os segredos comercial e industrial."
+        ]
     },
     {
-        id: "contato",
-        title: "8. Contato e Encarregado de Dados (DPO)",
-        paragraphs: [
-            "Para exercer seus direitos de titular de dados, tirar dúvidas sobre este Aviso de Privacidade ou enviar solicitações relacionadas à LGPD, entre em contato com a nossa equipe pelo e-mail: privacidade@possocomecarhoje.com.br.",
-        ],
+        "id": "tecnologias",
+        "title": "8. Armazenamento no navegador e publicidade",
+        "paragraphs": [
+            "Preferências e rascunhos podem permanecer no armazenamento local até serem substituídos ou removidos. O nome usado para contato é guardado durante a sessão do navegador. Essas informações podem ser removidas pelas configurações do navegador.",
+            "O serviço é gratuito para os usuários. Uma eventual fonte futura de receita será avaliada separadamente e não autoriza automaticamente novas finalidades de uso ou compartilhamento de dados.",
+            "Caso sejam introduzidos publicidade, medição de audiência ou rastreadores adicionais, este aviso deverá informar previamente as respectivas finalidades, fornecedores e bases legais. Tecnologias que dependam de consentimento somente poderão ser ativadas após a escolha válida do usuário, com possibilidade de recusa e revogação."
+        ]
     },
     {
-        id: "atualizacoes",
-        title: "9. Atualizações deste aviso",
-        paragraphs: [
-            "Este Aviso de Privacidade poderá ser atualizado periodicamente para refletir alterações nas funcionalidades da plataforma, melhorias de segurança ou novas exigências legais.",
-            "A versão mais recente estará sempre disponível nesta página, indicando a data da última revisão.",
+        "id": "direitos",
+        "title": "9. Direitos e atendimento ao titular",
+        "paragraphs": [
+            "Você pode exercer seus direitos gratuitamente pelo canal de privacidade. Poderemos solicitar informações proporcionais para confirmar sua identidade e evitar a divulgação de dados a terceiros. A resposta observará os prazos legais aplicáveis, e eventual impossibilidade de atendimento será explicada."
         ],
+        "items": [
+            "Confirmar a existência de tratamento, acessar os dados e corrigir informações incompletas, inexatas ou desatualizadas.",
+            "Solicitar anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados em desconformidade com a LGPD.",
+            "Solicitar portabilidade, observada a regulamentação aplicável e os segredos comercial e industrial.",
+            "Obter informações sobre compartilhamento e, quando o tratamento depender de consentimento, sobre a possibilidade de recusá-lo e suas consequências; revogar o consentimento e solicitar a eliminação dos dados tratados com esse fundamento, ressalvadas as exceções legais.",
+            "Opor-se ao tratamento realizado sem consentimento quando houver descumprimento da LGPD e solicitar revisão de decisões tomadas unicamente com base em tratamento automatizado que afetem seus interesses, quando aplicável.",
+            "Peticionar à ANPD e aos órgãos de defesa do consumidor, quando cabível."
+        ]
     },
+    {
+        "id": "cuidados",
+        "title": "10. Cuidados com informações pessoais",
+        "paragraphs": [
+            "Não inclua CPF, RG, dados bancários, senhas, dados sensíveis ou endereço residencial completo em anúncios ou denúncias. Combine o endereço exato diretamente com a outra parte quando necessário.",
+            "Digite códigos de verificação apenas no fluxo oficial que você iniciou. Não compartilhe códigos com anunciantes, interessados ou pessoas que se apresentem como atendimento. Não faça pagamentos para se candidatar."
+        ]
+    },
+    {
+        "id": "contato",
+        "title": "11. Canal de privacidade",
+        "paragraphs": [
+            `Para dúvidas e solicitações sobre seus dados: ${LEGAL.email}.`,
+            "Ao escrever, descreva sua solicitação e indique apenas os dados necessários para localizar a conta ou o anúncio. Não envie senhas ou códigos de autenticação."
+        ]
+    },
+    {
+        "id": "atualizacoes",
+        "title": "12. Atualizações",
+        "paragraphs": [
+            "Mudanças relevantes neste aviso serão informadas de forma clara. Uma nova versão não substitui o consentimento quando ele for exigido para uma nova finalidade. A data de atualização aparece no início desta página."
+        ]
+    }
 ];
 
 const STORAGE_ITEMS = [
     {
-        information: "Filtros e preferências de busca",
-        location: "localStorage",
-        purpose: "Recuperar suas preferências de pesquisa entre acessos.",
+        "information": "Filtros e preferências",
+        "location": "Seu navegador",
+        "purpose": "Recuperar escolhas de pesquisa."
     },
     {
-        information: "Rascunho de anúncio",
-        location: "localStorage",
-        purpose: "Permitir que o anunciante continue o preenchimento da vaga sem perder informações.",
+        "information": "Rascunho de anúncio",
+        "location": "Seu navegador",
+        "purpose": "Continuar o preenchimento; pode incluir dados pessoais."
     },
     {
-        information: "Nome do interessado",
-        location: "sessionStorage",
-        purpose: "Preencher a prévia da mensagem de contato para envio via WhatsApp durante a sessão.",
+        "information": "Nome do interessado",
+        "location": "Seu navegador, durante a sessão",
+        "purpose": "Preparar a mensagem para o WhatsApp."
     },
     {
-        information: "Sessão de autenticação do anunciante",
-        location: "Servidor / Cookie seguro",
-        purpose: "Manter o anunciante autenticado para gerenciar, editar ou encerrar seus anúncios.",
+        "information": "Anúncios e denúncias",
+        "location": "Armazenamento da plataforma",
+        "purpose": "Operar o serviço e analisar ocorrências."
     },
     {
-        information: "Registros de acesso (Logs / IP)",
-        location: "Banco de Dados do Servidor",
-        purpose: "Cumprimento de obrigação legal prevista no Marco Civil da Internet e segurança da plataforma.",
-    },
+        "information": "Registros de acesso",
+        "location": "Armazenamento restrito da plataforma",
+        "purpose": "Guarda legal quando aplicável e proteção do serviço."
+    }
 ];
-
 
 export default function PrivacyPage() {
     return (
@@ -165,8 +199,8 @@ export default function PrivacyPage() {
                     </p>
 
                     <p className="mt-4 text-xs text-foreground-muted">
-                        Versão 0.1 — Atualização:{" "}
-                        <time dateTime="2026-11-05">5 de novembro de 2026</time>
+                        Versão 1.0 — Atualização:{" "}
+                        <time dateTime="2026-11-11">11 de novembro de 2026</time>
                     </p>
                 </div>
 

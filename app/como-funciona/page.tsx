@@ -1,3 +1,4 @@
+// app\como-funciona\page.tsx
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Icon from "@/components/Icon";
@@ -17,10 +18,10 @@ const SECTIONS = [
         title: "2. Para quem procura bicos",
         paragraphs: [
             "Encontrar e se candidatar a uma oportunidade é totalmente livre e direto.",
-            "• Navegue pela lista inicial ou utilize os filtros por cidade, categoria e data (Hoje, Amanhã ou data específica).",
-            "• Abra o anúncio para conferir os detalhes, valores, horários e o bairro do serviço.",
+            "• Navegue pela lista inicial ou utilize os filtros por estado, cidade, categoria e data (Hoje, Amanhã ou data específica).",
+            "• Abra o anúncio para conferir os detalhes, valores e horários do serviço.",
             "• Toque em \"Tenho interesse\", digite apenas o seu primeiro nome e clique em \"Continuar no WhatsApp\".",
-            "Sua conversa com o anunciante já abre com uma mensagem preenchida contendo os dados do bico. Você pode editá-la antes de enviar no próprio aplicativo do WhatsApp.",
+            "Sua conversa com o anunciante já abre com uma mensagem preenchida contendo os dados do bico.",
         ],
     },
     {
@@ -28,7 +29,7 @@ const SECTIONS = [
         title: "3. Para quem precisa publicar um bico",
         paragraphs: [
             "Empresas e pessoas físicas podem divulgar oportunidades de forma simples e ágil:",
-            "• Clique em \"Publicar um bico\" e preencha as informações básicas: o que precisa, quando, horários, valor, cidade, bairro e detalhes opcionais.",
+            "• Clique em \"Publicar um bico\" e preencha as informações básicas: o que precisa, quando, horários, valor, estado, cidade, bairro e detalhes opcionais.",
             "• Informe seu nome ou o do estabelecimento e o seu WhatsApp para contato.",
             "• Faça a verificação rápida do número de telefone para garantir a segurança da plataforma e reduzir spam.",
         ],
@@ -59,29 +60,6 @@ const SECTIONS = [
             "Para facilitar a navegação e permitir o funcionamento, o sistema utiliza o armazenamento do seu navegador (localStorage e sessionStorage).",
             "Isso permite salvar suas preferências de busca, rascunhos de anúncios e o nome informado para contato, sem exigir a criação de contas ou senhas.",
         ],
-    },
-];
-
-const STORAGE_ITEMS = [
-    {
-        information: "Filtros de busca",
-        location: "localStorage",
-        purpose: "Lembrar a cidade e os filtros escolhidos na última pesquisa.",
-    },
-    {
-        information: "Rascunho de anúncios",
-        location: "localStorage",
-        purpose: "Evitar a perda de dados durante o preenchimento ou verificação.",
-    },
-    {
-        information: "Nome do interessado",
-        location: "sessionStorage",
-        purpose: "Preencher automaticamente a mensagem de contato no WhatsApp.",
-    },
-    {
-        information: "Acesso do anunciante",
-        location: "sessionStorage",
-        purpose: "Manter a sessão ativa para gerenciar os anúncios publicados.",
     },
 ];
 
