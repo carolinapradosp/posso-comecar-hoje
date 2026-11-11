@@ -287,6 +287,7 @@ function PublicationVerificationFlow() {
                 endTime: draft.endTime,
                 value: Number(draft.value),
                 unit: draft.unit,
+                state: draft.state,
                 city: draft.city,
                 neighborhood: draft.neighborhood.trim(),
                 description: draft.description.trim(),
@@ -396,7 +397,7 @@ function PublicationVerificationFlow() {
                     <h2 className="mt-2 font-bold">{draft.title}</h2>
 
                     <p className="mt-2 text-sm text-foreground-secondary">
-                        {draft.neighborhood} · {draft.city}
+                        {draft.neighborhood} · {draft.city} / {draft.state}
                     </p>
 
                     <p className="mt-2 text-sm font-semibold text-primary-soft-foreground">

@@ -1,3 +1,5 @@
+// app\publicar\page.tsx
+// app/publicar/page.tsx
 "use client";
 
 import Link from "next/link";
@@ -9,6 +11,7 @@ import Header from "@/components/Header";
 import { formatPhone, getClientSnapshot, getServerSnapshot, getToday, subscribeToHydration } from "@/lib/utils";
 import { DRAFT_STORAGE_KEY } from "@/lib/constants";
 import FormAnuncio, { type AnuncioFormValues, EMPTY_ANUNCIO, isValidDate, PAYMENT_UNITS } from "@/components/FormAnuncio";
+import { getOpportunityState } from "@/lib/location-state";
 import Icon from "@/components/Icon";
 import { getAdvertiserPhone, useAdvertiserPhone } from "@/lib/advertiser-session";
 
@@ -37,7 +40,8 @@ function readDraft(): AnuncioFormValues {
             endTime: stringValue("endTime"),
             value: stringValue("value"),
             unit: unit ?? "pelo serviço",
-            city: mockData.cities.includes(stringValue("city")) ? stringValue("city") : "",
+            state: getOpportunityState(data),
+            city: getOpportunityState(data) ? stringValue("city") : "",
             neighborhood: stringValue("neighborhood"),
             description: stringValue("description"),
             advertiser: stringValue("advertiser"),
@@ -136,7 +140,6 @@ function PublishContent() {
                 values={formValues}
                 whatsappReadOnly={Boolean(sessionPhone)}
                 categories={mockData.categories}
-                cities={mockData.cities}
                 onChange={handleChange}
                 onSubmit={handleSubmit}
                 submitting={submitting}

@@ -1,8 +1,10 @@
+// components\SearchResults.tsx
 "use client";
 import { ADMIN_DATA_EVENT, ADMIN_REMOVALS_KEY, getAdminStatus, readAdminOpportunities } from "@/lib/admin-opportunities";
 import { OPPORTUNITIES_KEY, STORAGE_KEY } from "@/lib/constants";
 import { addDays } from "@/lib/utils";
-import { DateFilter, Filters } from "@/types/Filters";
+import { getOpportunityState } from "@/lib/location-state";
+import type { DateFilter, Filters } from "@/types/Filters";
 import { useEffect, useMemo, useState } from "react";
 import SearchFilters from "./SearchFilters";
 import Icon from "./Icon";
@@ -13,6 +15,7 @@ import mockData from "@/mock/data.json";
 
 const INITIAL_FILTERS: Filters = {
     search: "",
+    state: "",
     city: "",
     category: "",
     dateFilter: "all",
@@ -25,7 +28,6 @@ const PAGE_BUTTON_CLASS =
 const PAGE_CONTROL_CLASS =
     PAGE_BUTTON_CLASS + " border-border bg-surface text-foreground-secondary enabled:hover:border-primary disabled:cursor-not-allowed disabled:opacity-50";
 
-const CITIES = mockData.cities;
 const CATEGORIES = mockData.categories;
 
 // Compartilha a leitura dos exemplos, anúncios locais e remoções com o admin.
@@ -80,10 +82,8 @@ function readSavedFilters(): Filters {
         return {
             search: typeof data.search === "string" ? data.search : "",
 
-            city:
-                typeof data.city === "string" && CITIES.includes(data.city)
-                    ? data.city
-                    : "",
+            state: getOpportunityState(data),
+            city: getOpportunityState(data) && typeof data.city === "string" ? data.city : "",
 
             category:
                 typeof data.category === "string" &&
@@ -153,6 +153,7 @@ export default function SearchResults() {
         setFilters((current) => ({
             ...current,
             [key]: value,
+            ...(key === "state" ? { city: "" } : {}),
         }));
     }
 
@@ -190,6 +191,7 @@ export default function SearchResults() {
 
                 return (
                     (!search || searchableText.includes(search)) &&
+                    (!filters.state || getOpportunityState(opportunity) === filters.state) &&
                     (!filters.city || opportunity.city === filters.city) &&
                     (!filters.category || opportunity.category === filters.category) &&
                     (!selectedDate || opportunity.date === selectedDate)
@@ -218,6 +220,7 @@ export default function SearchResults() {
 
     const hasFilters =
         filters.search !== "" ||
+        filters.state !== "" ||
         filters.city !== "" ||
         filters.category !== "" ||
         filters.dateFilter !== "all";
@@ -250,7 +253,6 @@ export default function SearchResults() {
                     updateFilter={updateFilter}
                     clearFilters={clearFilters}
                     hasFilters={hasFilters}
-                    cities={CITIES}
                     categories={CATEGORIES}
                     dateFilters={DATE_FILTERS}
                     inputClass={inputClass}
@@ -270,8 +272,8 @@ export default function SearchResults() {
                             className="text-xl font-bold tracking-tight sm:text-2xl"
                         >
                             {filters.city
-                                ? `Bicos em ${filters.city}`
-                                : "Encontre uma oportunidade"}
+                                ? `Bicos em ${filters.city} / ${filters.state}`
+                                : filters.state ? `Bicos em ${filters.state}` : "Encontre uma oportunidade"}
                         </h2>
 
                         <p

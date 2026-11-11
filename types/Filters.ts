@@ -1,9 +1,11 @@
+// types\Filters.ts
 export type DateFilter = "all" | "today" | "tomorrow" | "custom";
 
 export type Filters = {
-  search: string;
-  city: string;
-  category: string;
-  dateFilter: DateFilter;
-  customDate: string;
+    search: string;
+    state: string;
+    city: string;
+    category: string;
+    dateFilter: DateFilter;
+    customDate: string;
 };

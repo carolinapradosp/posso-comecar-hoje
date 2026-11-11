@@ -9,6 +9,7 @@ import {
     useSyncExternalStore,
     Suspense
 } from "react";
+import { getOpportunityState } from "@/lib/location-state";
 import mockData from "../../../../mock/data.json";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -260,6 +261,7 @@ function EditForm({
         endTime: initialOpportunity.endTime,
         value: String(initialOpportunity.value),
         unit: initialOpportunity.unit,
+        state: getOpportunityState(initialOpportunity),
         city: initialOpportunity.city,
         neighborhood: initialOpportunity.neighborhood,
         description: initialOpportunity.description,
@@ -395,6 +397,7 @@ function EditForm({
                 endTime: values.endTime,
                 value: Number(values.value),
                 unit: values.unit,
+                state: values.state,
                 city: values.city,
                 neighborhood: values.neighborhood,
                 description: values.description,
@@ -491,7 +494,6 @@ function EditForm({
                 mode="edit"
                 values={form}
                 categories={mockData.categories}
-                cities={mockData.cities}
                 onChange={handleChange}
                 onSubmit={handleSave}
                 submitting={saving}
