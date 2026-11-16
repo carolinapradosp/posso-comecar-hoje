@@ -590,7 +590,7 @@ function MyAdvertisementsContent() {
                                         </h2>
 
                                         <p className="mt-2 text-sm text-foreground-muted">
-                                            {opportunity.neighborhood} · {opportunity.city}
+                                            {opportunity.state} · {opportunity.city} · {opportunity.neighborhood}
                                         </p>
                                     </div>
 
